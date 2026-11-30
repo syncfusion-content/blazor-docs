@@ -199,7 +199,7 @@ Follow these guidelines to get the best results:
 ## FAQ
 
 **Which agents and IDEs are supported?**
-The package provides APM targets for Copilot, Cursor, Codex, and Claude. Any other agent that reads skill files can use the installed files, and Syncfusion® Code Studio uses the Copilot target. See the [Agent Skills standard](https://agentskills.io/home).
+Blazor UI Builder supports GitHub Copilot (including in VS Code), Cursor, Codex, Claude Code, and Syncfusion® Code Studio. Use the install command for your agent in the [Installation](#install-the-syncfusion-agentic-blazor-ui-builder-package-using-apm) section. Code Studio uses the Copilot command. Other AI agents that follow the [Agent Skills standard](https://agentskills.io/home) might also work, but the install commands in this page cover only the agents listed above.
 
 **Are skills loaded automatically?**
 Generally yes. The `syncfusion-blazor-ui-builder` agent uses the skill files installed in your project. You only need to select the agent from the Agent dropdown to start the workflow.
