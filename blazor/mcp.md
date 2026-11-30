@@ -253,7 +253,7 @@ After configuring the server, validate that the MCP server processes queries and
 
     > **JetBrains:** AI Assistant can call MCP tools automatically while processing a request, or you can type `/` in the chat and select the command for the tool. Tools are not guaranteed to run for every prompt, so if the response shows no tool activity, invoke the tool with `/`.
 
-    > **GitHub Copilot in JetBrains:** The steps above apply to JetBrains AI Assistant. Copilot has its own MCP configuration. In Copilot Chat, switch to **Agent** mode, click the tools icon, and select **Add MCP Tools** to edit its `mcp.json`. That file defines servers under a `servers` key instead of `mcpServers`. Use the same `command`, `args`, and `env` values, then confirm `search_docs` appears in the tools list.
+    > **GitHub Copilot in JetBrains:** The steps above apply to JetBrains AI Assistant. Copilot has its own MCP configuration. In Copilot Chat, switch to **Agent** mode, click the tools icon, and select **Add MCP Tools** to edit its `mcp.json`. That file defines servers under a `servers` key instead of `mcpServers`. Define `sf-blazor-mcp` with the same `command` and `args` values, add the API key setting as required, then confirm `search_docs` appears in the tools list.
 
 ## Common use cases
 
