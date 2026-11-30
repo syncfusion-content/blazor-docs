@@ -73,8 +73,8 @@ Place the license key according to the project type:
 | Blazor project type | Project to update | File |
 |---|---|---|
 | Blazor Web App, Interactive Server | Server project | `Program.cs` |
-| Blazor Web App, Interactive WebAssembly | Server and client projects | `Server/Program.cs` and `Client/Program.cs` |
-| Blazor Web App, Interactive Auto | Server and client projects | `Server/Program.cs` and `Client/Program.cs` |
+| Blazor Web App, Interactive WebAssembly | Server and client projects | `{ProjectName}/Program.cs` and `{ProjectName}.Client/Program.cs` |
+| Blazor Web App, Interactive Auto | Server and client projects | `{ProjectName}/Program.cs` and `{ProjectName}.Client/Program.cs` |
 | Standalone Blazor WebAssembly app | Client project | `Program.cs` |
 
 For the complete registration steps, see [Register a Syncfusion license key in a Blazor application](https://blazor.syncfusion.com/documentation/getting-started/license-key/how-to-register-in-an-application).
