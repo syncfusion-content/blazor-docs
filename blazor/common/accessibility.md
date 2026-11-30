@@ -53,10 +53,10 @@ Blazor components are designed with accessibility and implement [WAI-ARIA](https
 
 The following screen readers are supported and validated with Blazor components:
 
-[JAWS](https://vispero.com/lp/download-jaws/) for Windows
-[NVDA](https://download.nvaccess.org/documentation/userGuide.html#Introduction) for Windows
-[Narrator](https://support.microsoft.com/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1) for Windows
-[VoiceOver](https://support.apple.com/guide/voiceover/vo2706/mac) for macOS
+* [JAWS](https://vispero.com/lp/download-jaws/) for Windows
+* [NVDA](https://download.nvaccess.org/documentation/userGuide.html#Introduction) for Windows
+* [Narrator](https://support.microsoft.com/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1) for Windows
+* [VoiceOver](https://support.apple.com/guide/voiceover/vo2706/mac) for macOS
 
 ### Right-to-left support
 
@@ -124,7 +124,7 @@ Consult the component-specific documents below for details on how Blazor compone
 </td>
 <td>
 <b>Keyboard Navigation</b>
-</td>  
+</td>
 <td>
 <b>Accessibility Example</b>
 </td>
@@ -166,7 +166,7 @@ AA
 </tr>
 <tr>
 <td>
-Accordion 
+Accordion
 </td>
 <td>
 AA
@@ -504,7 +504,7 @@ AA
 <img src="https://cdn.syncfusion.com/content/images/landing-page/yes.png" alt="Yes">
 </td>
 <td>
-<img src="https://cdn.syncfusion.com/content/images/landing-page/yes.png" alt="Yes"> 
+<img src="https://cdn.syncfusion.com/content/images/landing-page/yes.png" alt="Yes">
 </td>
 <td>
 <img src="https://cdn.syncfusion.com/content/images/landing-page/yes.png" alt="Yes">
