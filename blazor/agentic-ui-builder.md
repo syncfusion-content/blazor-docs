@@ -112,7 +112,7 @@ APM installs the UI Builder package together with the Blazor component skills it
 | `.cursor/` | Agent files for the Cursor target |
 | `.codex/` | Agent files for the Codex target |
 
-Each target writes only to its own folders. For example, the Copilot target creates `.agents/skills/` and `.github/agents/`. See the APM [targets matrix](https://microsoft.github.io/apm/reference/targets-matrix/) for the full list of deployment locations.
+Each target writes only to its own folders. See the APM [targets matrix](https://microsoft.github.io/apm/reference/targets-matrix/) for the full list of deployment locations.
 
 ### Verify the installation
 
@@ -134,15 +134,19 @@ The skill follows an 8-stage workflow:
    - Light or dark mode
    - Core design basics such as colors, spacing, typography, and responsiveness
 5. **Code Generation**: Produces Blazor `.razor` components and styling.
-6. **Dependencies**: Identifies the required NuGet packages and prepares `dotnet add package` commands. Package installation is optional and requires your confirmation.
-7. **Validation**: Checks the generated code for accessibility, security, performance, and responsiveness, and asks you to confirm the result.
-8. **Code Insertion**: Creates files or patches existing files to match your project structure.
+6. **Dependencies**: Identifies the required NuGet packages and installs them with `dotnet add package`. It also registers Syncfusion® services in `Program.cs` and adds the `@using` directives to `_Imports.razor`.
+7. **Validation**: Checks the generated code for accessibility, security, performance, and responsiveness, and fixes issues where possible. It reports a pass or fail result.
+8. **Code Insertion**: Adds page components to `Components/Pages/` and reusable components to `Components/Shared/`. It adds the Syncfusion® theme and script references alongside your existing ones, then runs `dotnet build` to check the result.
 
-> The assistant completes most stages automatically and asks for your confirmation at the decision points.
+> The assistant completes most stages automatically and asks for your confirmation at the decision points. If a build error occurs, the agent consults the matching component skill to fix it instead of replacing Syncfusion® components with plain HTML.
+
+### When to use the agent
+
+Use the `syncfusion-blazor-ui-builder` agent to build a complete page, form, or dashboard that needs design decisions. For a single-component question, such as configuring one component or fixing one component issue, the agent directs you to the matching [component skill](https://blazor.syncfusion.com/documentation/skills) instead. If you request a component that is not in the Syncfusion® Blazor library, the agent asks whether to check the documentation, suggest an alternative, or get more details.
 
 ### Default theme
 
-The UI Builder uses the **Fluent 2 Light** theme unless you choose another one. The theme comes from the [Syncfusion.Blazor.Themes](https://www.nuget.org/packages/Syncfusion.Blazor.Themes) NuGet package, which the skill adds when needed. You can switch to Fluent 2 Dark, Bootstrap5, Material3, or Tailwind3 when the skill asks you to confirm the design choices, or by naming the theme in your prompt. For more information, see [Themes in Blazor](https://blazor.syncfusion.com/documentation/appearance/themes).
+The UI Builder uses the **Fluent 2 Light** theme unless you choose another one. The theme comes from the [Syncfusion.Blazor.Themes](https://www.nuget.org/packages/Syncfusion.Blazor.Themes) NuGet package, which the skill adds when needed. Choose Fluent 2 Dark, Bootstrap5, Material3, or Tailwind3 by naming the theme in your prompt or when the skill asks you to confirm the design choices, and the agent asks you to confirm your choice. The theme stylesheet is added next to your existing stylesheets, which stay in place. For more information, see [Themes in Blazor](https://blazor.syncfusion.com/documentation/appearance/themes).
 
 ## Generate UIs using the Agentic UI Builder
 
@@ -151,7 +155,7 @@ To start using the skill:
 1. Open your Blazor project in a supported IDE.
 2. In the chat panel, select the `syncfusion-blazor-ui-builder` agent from the **Agent dropdown**.
   ![Set Agent](images/blazor-ui-builder.png)
-3. Describe your UI requirements and answer the confirmation questions as the workflow runs.
+3. Describe the complete page or dashboard you want and answer the confirmation questions as the workflow runs.
 
 Example prompts:
 
@@ -184,7 +188,7 @@ Follow these guidelines to get the best results:
 
 - **Skills not loading**: Check that `.agents/skills/` exists (or `.claude/` for the Claude target) and that `apm deps list` shows the package. Confirm that you selected the `syncfusion-blazor-ui-builder` agent. For skill usage details, see [Blazor Agent Skills](https://blazor.syncfusion.com/documentation/skills).
 
-- **Theme is not applied or looks different from expected**: The default theme is Fluent 2 Light. Name the theme in your prompt or choose it when the skill asks for design decisions. Confirm that the `Syncfusion.Blazor.Themes` NuGet package is installed and that the theme stylesheet reference was added to your project. See [Themes in Blazor](https://blazor.syncfusion.com/documentation/appearance/themes).
+- **Theme is not applied or looks different from expected**: If you expected a different theme, name it in your prompt or choose it when the skill asks for design decisions. Confirm that the `Syncfusion.Blazor.Themes` NuGet package is installed and that the theme stylesheet reference was added to your project. See [Themes in Blazor](https://blazor.syncfusion.com/documentation/appearance/themes).
 
 - **Package or build errors after generation**: Confirm that all `Syncfusion.Blazor.*` packages in the project use the same version, and run `dotnet restore`. See [Install Syncfusion® Blazor packages](https://blazor.syncfusion.com/documentation/nuget-packages).
 
@@ -195,19 +199,19 @@ Follow these guidelines to get the best results:
 ## FAQ
 
 **Which agents and IDEs are supported?**
-The APM targets for this package are Copilot, Cursor, Codex, and Claude. Any other agent that reads skill files can use the installed files, and Syncfusion® Code Studio uses the Copilot target. See the [Agent Skills standard](https://agentskills.io/home).
+The package provides APM targets for Copilot, Cursor, Codex, and Claude. Any other agent that reads skill files can use the installed files, and Syncfusion® Code Studio uses the Copilot target. See the [Agent Skills standard](https://agentskills.io/home).
 
 **Are skills loaded automatically?**
-The `syncfusion-blazor-ui-builder` agent uses the skill files installed in your project. Select the agent from the Agent dropdown to start the workflow.
+Generally yes. The `syncfusion-blazor-ui-builder` agent uses the skill files installed in your project. You only need to select the agent from the Agent dropdown to start the workflow.
 
 **Can I customize the generated styles?**
-Yes. You can choose Tailwind, Bootstrap, Material, or a custom design system, and pick a Syncfusion® theme during the theming stage. The generated code is regular Blazor markup and CSS that you can edit afterward.
+Yes. You can choose Tailwind, Bootstrap, Material, or a custom design system, and pick a Syncfusion® theme during the theming stage. Fluent 2 Light is used when you do not choose one. The generated code is regular Blazor markup and CSS that you can edit afterward.
 
 **Does it modify files automatically?**
-The skill asks for confirmation at its decision points, including component selection, design choices, and validation results. Installing NuGet packages is optional and also needs your confirmation. Depending on your agent's permission settings, the agent may also ask before it runs commands or writes files.
+Generally yes, after you confirm the design. The skill asks for confirmation at its decision points, including component selection, design choices, and validation results. It then adds the generated files, installs the required NuGet packages, and updates `Program.cs` and `_Imports.razor`. Depending on your agent's permission settings, the agent may also ask before it runs commands or writes files.
 
 **Should I commit the installed files?**
-`apm.yml` and `apm.lock.yaml` record the installed version, so committing them lets teammates run `apm install` to get the same setup. See the [APM documentation](https://microsoft.github.io/apm/quickstart/) for details.
+Generally yes. `apm.yml` and `apm.lock.yaml` record the installed version, so committing them lets teammates run `apm install` to get the same setup. See the [APM documentation](https://microsoft.github.io/apm/quickstart/) for details.
 
 **How do I update or reinstall the UI Builder?**
 Run the same `apm install` command again from the project root. To refresh the installed packages to the latest version, see [apm update](https://microsoft.github.io/apm/reference/cli/update/).
