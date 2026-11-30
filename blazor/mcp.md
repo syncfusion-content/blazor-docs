@@ -126,9 +126,10 @@ Create a configuration file in your project folder to configure the server for y
 {% endhighlight %}
 {% highlight bash tabtitle="JetBrains" %}
 
-// Open AI Assistant chat, type /, and select Add Command.
-// Click ➕ Add on the MCP settings page.
-// Choose STDIO and select JSON configuration:
+// Go to Settings | Tools | AI Assistant | Model Context Protocol (MCP).
+// Alternatively, open AI Assistant chat, type /, and select Add Command.
+// Click Add, choose STDIO, and enter the JSON configuration below.
+// Set the server level to this project or global, as required.
 
 {
   "mcpServers": {
@@ -144,7 +145,7 @@ Create a configuration file in your project folder to configure the server for y
   }
 }
 
-// Click OK, then click Apply to register the MCP server.
+// Click OK, then click Apply. Applying starts the server and connects to it.
 
 {% endhighlight %}
 {% endtabs %}
@@ -215,6 +216,8 @@ You can install the [Syncfusion.Blazor.MCP](https://www.nuget.org/packages/Syncf
 2. If the server is disabled, enable it using its toggle.
 3. Verify that `search_docs` is listed among the available tools for the server.
 
+**JetBrains:** Go to **Settings | Tools | AI Assistant | Model Context Protocol (MCP)** and check the **Status** column for `sf-blazor-mcp`. After the connection is established, click the icon in the **Status** column to list the available tools and confirm that `search_docs` is present. To review server logs, select **Help | Show Log in Explorer** (**Show Log in Finder** on macOS) and open the `mcp` folder.
+
 ### Handling MCP Permission Prompts
 
 When running an MCP tool like `search_docs` for the first time in a session, your IDE may prompt for permission to execute the tool:
@@ -247,6 +250,10 @@ After configuring the server, validate that the MCP server processes queries and
     - An MCP permission prompt appears (if running for the first time). Select **Allow in this Session**.
     - Syncfusion-specific component code, configuration properties, and usage guidance are returned.
     - Tool activity in the chat confirms that `sf-blazor-mcp` is being queried. In Cursor, the `search_docs` tool call appears in the chat with expandable details, including the arguments and response. If no tool call appears, the response did not use the MCP server.
+
+    > **JetBrains:** AI Assistant can call MCP tools automatically while processing a request, or you can type `/` in the chat and select the command for the tool. Tools are not guaranteed to run for every prompt, so if the response shows no tool activity, invoke the tool with `/`.
+
+    > **GitHub Copilot in JetBrains:** The steps above apply to JetBrains AI Assistant. Copilot has its own MCP configuration. In Copilot Chat, switch to **Agent** mode, click the tools icon, and select **Add MCP Tools** to edit its `mcp.json`. That file defines servers under a `servers` key instead of `mcpServers`. Use the same `command`, `args`, and `env` values, then confirm `search_docs` appears in the tools list.
 
 ## Common use cases
 
@@ -346,7 +353,8 @@ The table below lists frequently encountered issues and suggested resolutions to
 | **Cursor lists the server but it is not active** | In **Settings > Customize > MCPs**, enable the toggle for `sf-blazor-mcp`. If the server still does not start, run `dnx Syncfusion.Blazor.MCP --yes` in a terminal and review the MCP logs. |
 | **Cursor shows no `search_docs` tool** | Disabled servers do not load their tools. Enable the server in **Settings > Customize > MCPs**. If the tool is still unavailable, review the MCP logs and run `dnx Syncfusion.Blazor.MCP --yes` in a terminal. |
 | **Tool does not run in Cursor** | By default, Cursor requests approval before running MCP tools. Approve the pending `search_docs` tool call in the chat. If no tool call appears, explicitly invoke the tool, for example by starting the prompt with `#search_docs`. |
-| **Check IDE logs** | VS Code / Code Studio: Output panel → **MCP** • Cursor: Output panel (`Ctrl+Shift+U` or `Cmd+Shift+U`) → **MCP Logs** |
+| **JetBrains does not list or connect `sf-blazor-mcp`** | Add the server in **Settings | Tools | AI Assistant | Model Context Protocol (MCP)**, click **Apply**, and check the **Status** column. Verify the JSON, the API key path, and that `dnx Syncfusion.Blazor.MCP --yes` runs in a terminal. Servers added with a project server level are available only in that project. |
+| **Check IDE logs** | JetBrains: **Help | Show Log in Explorer** (**Show Log in Finder** on macOS), then the `mcp` folder • VS Code / Code Studio: Output panel → **MCP** • Cursor: Output panel (`Ctrl+Shift+U` or `Cmd+Shift+U`) → **MCP Logs** |
 
 ## Privacy & Security
 
