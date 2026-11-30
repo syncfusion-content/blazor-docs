@@ -123,7 +123,7 @@ Consult the component-specific documents below for details on how Blazor compone
 <b>Mobile Device</b>
 </td>
 <td>
-<b>Keyboard Navigation</b>
+<b>Keyboard Navigation</b> 
 </td>
 <td>
 <b>Accessibility Example</b>
@@ -166,7 +166,7 @@ AA
 </tr>
 <tr>
 <td>
-Accordion
+Accordion 
 </td>
 <td>
 AA
@@ -504,7 +504,7 @@ AA
 <img src="https://cdn.syncfusion.com/content/images/landing-page/yes.png" alt="Yes">
 </td>
 <td>
-<img src="https://cdn.syncfusion.com/content/images/landing-page/yes.png" alt="Yes">
+<img src="https://cdn.syncfusion.com/content/images/landing-page/yes.png" alt="Yes"> 
 </td>
 <td>
 <img src="https://cdn.syncfusion.com/content/images/landing-page/yes.png" alt="Yes">
