@@ -9,7 +9,7 @@ documentation: ug
 
 # Syncfusion Blazor MCP Server
 
-Syncfusion<sup style="font-size:70%">&reg;</sup> MCP Server accelerates Blazor application development by providing deep knowledge directly in your AI-powered IDE. [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) integration enables quick access to documentation, [API references](https://help.syncfusion.com/cr/blazor), and code-generation features from within the development environment.
+Syncfusion<sup style="font-size:70%">&reg;</sup> MCP Server accelerates Blazor application development by providing deep knowledge directly in your AI-powered IDE. [Model Context Protocol](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) (MCP) integration enables quick access to documentation, [API references](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.html), and code-generation features from within the development environment.
 
 These tools speed up development and reinforce best practices for Syncfusion component integration.
 
