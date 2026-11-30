@@ -199,7 +199,7 @@ Follow these guidelines to get the best results:
 ## FAQ
 
 **Which agents and IDEs are supported?**
-Blazor UI Builder supports GitHub Copilot (including in VS Code), Cursor, Codex, Claude Code, and Syncfusion® Code Studio. Use the install command for your agent in the [Installation](#install-the-syncfusion-agentic-blazor-ui-builder-package-using-apm) section. Code Studio uses the Copilot command. Other AI agents that follow the [Agent Skills standard](https://agentskills.io/home) might also work, but the install commands in this page cover only the agents listed above.
+Any AI agent or IDE that supports Agent Skills and reads local skill files, such as Syncfusion® Code Studio, Visual Studio Code, and Cursor.
 
 **Are skills loaded automatically?**
 Generally yes. The `syncfusion-blazor-ui-builder` agent uses the skill files installed in your project. You only need to select the agent from the Agent dropdown to start the workflow.
@@ -210,15 +210,12 @@ Yes. You can choose Tailwind, Bootstrap, Material, or a custom design system, an
 **Does it modify files automatically?**
 Generally yes, after you confirm the design. The skill asks for confirmation at its decision points, including component selection, design choices, and validation results. It then adds the generated files, installs the required NuGet packages, and updates `Program.cs` and `_Imports.razor`. Depending on your agent's permission settings, the agent may also ask before it runs commands or writes files.
 
-**Should I commit the installed files?**
-Generally yes. `apm.yml` and `apm.lock.yaml` record the installed version, so committing them lets teammates run `apm install` to get the same setup. See the [APM documentation](https://microsoft.github.io/apm/quickstart/) for details.
-
 **How do I update or reinstall the UI Builder?**
 Run the same `apm install` command again from the project root. To refresh the installed packages to the latest version, see [apm update](https://microsoft.github.io/apm/reference/cli/update/).
 
 ## See also
 
-- [Blazor Skills](https://blazor.syncfusion.com/documentation/skills)
+- [Blazor Agent Skills](https://blazor.syncfusion.com/documentation/skills)
 - [Syncfusion® Blazor MCP Server](https://blazor.syncfusion.com/documentation/mcp)
 - [Blazor UI Builder on GitHub](https://github.com/syncfusion/blazor-ui-builder)
 - [Syncfusion® Blazor components](https://www.syncfusion.com/blazor-components)
