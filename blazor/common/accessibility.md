@@ -124,7 +124,7 @@ Consult the component-specific documents below for details on how Blazor compone
 </td>
 <td>
 <b>Keyboard Navigation</b>
-</td> 
+</td>  
 <td>
 <b>Accessibility Example</b>
 </td>
