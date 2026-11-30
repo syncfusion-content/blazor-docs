@@ -123,8 +123,8 @@ Consult the component-specific documents below for details on how Blazor compone
 <b>Mobile Device</b>
 </td>
 <td>
-<b>Keyboard Navigation</b> 
-</td>
+<b>Keyboard Navigation</b>
+</td> 
 <td>
 <b>Accessibility Example</b>
 </td>
