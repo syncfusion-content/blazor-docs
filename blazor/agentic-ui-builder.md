@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Blazor UI Builder Skill for AI Assistants | Syncfusion®
-description: Install Syncfusion® Agentic Blazor UI Builder to generate Blazor UI with Syncfusion® components from natural-language prompts.
+description: Install Syncfusion® Agentic Blazor UI Builder to generate production-ready Blazor components from natural-language prompts.
 control: Skills
 platform: Blazor
 documentation: ug
@@ -9,9 +9,10 @@ documentation: ug
 
 # Syncfusion® Agentic Blazor UI Builder Skill for AI Assistants
 
-**Syncfusion® Agentic Blazor UI Builder** is an AI-powered skill and companion agent that turns natural-language UI requirements into Blazor components built with [Syncfusion® Blazor components](https://www.syncfusion.com/blazor-components).
+**Syncfusion® Agentic Blazor UI Builder** is an AI-powered skill and companion agent that turns natural-language UI requirements into production-ready components built with [Syncfusion® Blazor components](https://www.syncfusion.com/blazor-components).
 
-The skill runs inside your AI-powered IDE, so you can build dashboards and other user interfaces without leaving your development workflow. It combines component knowledge, theming guidance, and accessibility and security checks to produce code that is ready for your review.
+Integrated with your AI-powered IDE, it leverages deep knowledge of **Blazor components** to deliver accurate and ready-to-use code.
+By combining intelligent code generation with best practices, accessibility standards, and design-system consistency, Blazor UI Builder helps you rapidly build scalable dashboards and user interfaces without leaving your development workflow.
 
 ## Prerequisites
 
@@ -19,7 +20,7 @@ Before installing Blazor UI Builder, ensure the following:
 
 | Requirement | Description |
 |-------------|-------------|
-| **Blazor Project** | Active Blazor WebAssembly or Blazor Server project (.NET 8+). The skill can also offer to create a project if none is found. |
+| **Blazor Project** | Active Blazor WebAssembly or Blazor Server project (.NET 8+). |
 | **Microsoft .NET SDK 8.0 or later** | .NET CLI tools installed. Run `dotnet --version` to verify. |
 | **Node.js version 18 or later** | npm package manager installed |
 | **Git** | Required by APM, which downloads packages from Git repositories |
@@ -29,21 +30,22 @@ Before installing Blazor UI Builder, ensure the following:
 
 ## Key Benefits
 
-### **AI-Driven UI Generation**
+### AI-Driven UI Generation
 - Converts prompts into complete Blazor components, not just snippets.
 - Selects appropriate Syncfusion® components and features, and asks you to confirm the selection.
 - Produces structured, maintainable code.
 
-### **Component Usage and API Accuracy**
+### Component Usage and API Accuracy
 - Uses [Syncfusion® Blazor component](https://blazor.syncfusion.com/documentation/introduction) APIs, backed by the [Blazor component skills](https://blazor.syncfusion.com/documentation/skills) that are installed with it.
 - Identifies the required Syncfusion® NuGet packages and prepares the install commands.
+- Avoids unsupported or deprecated patterns
 
-### **Accessibility and Responsiveness**
+### Accessibility and Responsiveness
 - Validates generated code against WCAG 2.1 AA guidelines.
 - Uses semantic HTML with ARIA attributes.
 - Uses mobile-first responsive layouts.
 
-### **Design-System Integration**
+### Design-System Integration
 - Works with Tailwind, Bootstrap, Material, or a custom (greenfield) design system.
 - Uses the Syncfusion® theme that matches your choice, with Fluent 2 Light as the default.
 
@@ -132,8 +134,8 @@ The skill follows an 8-stage workflow:
    - Light or dark mode
    - Core design basics such as colors, spacing, typography, and responsiveness
 5. **Code Generation**: Produces Blazor `.razor` components and styling.
-6. **Validation**: Checks the generated code for accessibility, security, performance, and responsiveness, and asks you to confirm the result.
-7. **Dependencies**: Identifies the required NuGet packages and prepares `dotnet add package` commands. Package installation is optional and requires your confirmation.
+6. **Dependencies**: Identifies the required NuGet packages and prepares `dotnet add package` commands. Package installation is optional and requires your confirmation.
+7. **Validation**: Checks the generated code for accessibility, security, performance, and responsiveness, and asks you to confirm the result.
 8. **Code Insertion**: Creates files or patches existing files to match your project structure.
 
 > The assistant completes most stages automatically and asks for your confirmation at the decision points.
@@ -213,7 +215,7 @@ Run the same `apm install` command again from the project root. To refresh the i
 ## See also
 
 - [Blazor Skills](https://blazor.syncfusion.com/documentation/skills)
-- [Syncfusion® Blazor MCP Server](https://blazor.syncfusion.com/documentation/mcp-server/overview)
+- [Syncfusion® Blazor MCP Server](https://blazor.syncfusion.com/documentation/mcp)
 - [Blazor UI Builder on GitHub](https://github.com/syncfusion/blazor-ui-builder)
 - [Syncfusion® Blazor components](https://www.syncfusion.com/blazor-components)
 - [Agent Skills standard](https://agentskills.io/home)
