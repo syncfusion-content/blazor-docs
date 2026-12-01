@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Install Syncfusion Blazor NuGet packages | Syncfusion®
-description:  Learn how to install Syncfusion Blazor NuGet packages using Visual Studio, Package Manager Console, .NET CLI, Visual Studio Code, and Command Prompt.
+description: Learn how to install Syncfusion Blazor NuGet packages using Visual Studio, Package Manager Console, .NET CLI, Visual Studio Code, and Command Prompt.
 platform: Blazor
 control: Common
 documentation: ug
@@ -9,7 +9,7 @@ documentation: ug
 
 # Install Syncfusion® Blazor NuGet packages
 
-Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor components as individual NuGet packages on [NuGet.org](https://www.nuget.org/packages?q=Tag%3A%22Blazor%22+Syncfusion). You can use the Syncfusion Blazor NuGet packages in your Blazor application without installing the Syncfusion installer.
+Syncfusion<sup style="font-size:70%">&reg;</sup> provides Blazor components as individual NuGet packages on [NuGet.org](https://www.nuget.org/packages?q=Tag%3A%22Blazor%22+Syncfusion). You can use the Syncfusion Blazor NuGet packages in your Blazor application without installing the Syncfusion installer.
 
 This article explains how to install Syncfusion Blazor NuGet packages using the following methods:
 
@@ -35,8 +35,8 @@ Before you begin, confirm the following:
 
 NuGet is a package management system for Visual Studio and the .NET SDK. It makes it easy to add, update, and remove external libraries in your application.
 
->Syncfusion recommends using [Individual NuGet packages](https://blazor.syncfusion.com/documentation/nuget-packages). These packages are organized by component and namespace, allowing applications to install only the required components. Individual packages have been available since v18.4.0.30 (Essential Studio 2020 Volume 4).
->The [Syncfusion.Blazor](https://www.nuget.org/packages/Syncfusion.Blazor/) consolidated package, which contains all Syncfusion Blazor components in a single package, is deprecated and is maintained only for backward compatibility with existing applications. New applications should use individual component packages instead.
+N>Syncfusion recommends using [Individual NuGet packages](https://blazor.syncfusion.com/documentation/nuget-packages). These packages are organized by component and namespace, allowing applications to install only the required components. Individual packages have been available since v18.4.0.30 (Essential Studio 2020 Volume 4).
+N>The [Syncfusion.Blazor](https://www.nuget.org/packages/Syncfusion.Blazor/) consolidated package contains all Syncfusion Blazor components in a single package. Starting with the Volume 2 2026 release, the overall `Syncfusion.Blazor` package was unlisted from [NuGet.org](https://www.nuget.org/packages?q=Tag%3A%22Blazor%22+Syncfusion) and no longer receives updates or new releases. New applications should use individual component packages instead.
 
 For more information, see [Individual NuGet packages](https://blazor.syncfusion.com/documentation/nuget-packages).
 
@@ -61,7 +61,7 @@ Follow the steps below to locate and install the Syncfusion Blazor NuGet package
 
    Select the package that matches your component requirements and install it.
 
-   N> By default, the [NuGet.org](https://api.nuget.org/v3/index.json) package source is configured in Visual Studio. If `NuGet.org` is not available, see the [Microsoft package sources documentation](https://learn.microsoft.com/nuget/consume-packages/install-use-packages-visual-studio#package-sources) to configure the `NuGet.org` feed URL.
+   N> By default, the [NuGet.org](https://api.nuget.org/v3/index.json) package source is configured in Visual Studio. If `NuGet.org` is not available, see the [Microsoft package sources documentation](https://learn.microsoft.com/en-us/nuget/consume-packages/install-use-packages-visual-studio#package-sources) to configure the `NuGet.org` feed URL.
 
    ![Search for Syncfusion Blazor packages in the Browse tab](images/nugetsearch.webp)
 
@@ -151,7 +151,7 @@ Follow the steps below to install Syncfusion Blazor NuGet packages using the .NE
 5. After installation, the required Syncfusion assemblies are available in your application. Build and run the application to start developing with the [Syncfusion Blazor components](https://www.syncfusion.com/blazor-components). See the [Blazor documentation](https://blazor.syncfusion.com/documentation/introduction) for further development assistance.
 
 
-## Install using Visual Studio Code
+## Installation using the Visual Studio Code
 
 You can install Syncfusion Blazor component NuGet packages while developing in Visual Studio Code by using the integrated terminal.
 
@@ -183,27 +183,9 @@ Follow the steps below to install Syncfusion Blazor NuGet packages using the Vis
    dotnet add package Syncfusion.Blazor.Grid --version {{ site.releaseversion }}
    ```
 
-5. Restore project dependencies:
+After the dotnet add package command completes successfully, the Syncfusion Blazor package reference is added to the project file.
 
-   ```bash
-   dotnet restore
-   ```
-
-6. Build the project to verify the installation:
-
-   ```bash
-   dotnet build
-   ```
-
-7. Run the application:
-
-   ```bash
-   dotnet run
-   ```
-
-After the build completes successfully, the Syncfusion Blazor package reference is added to the project and is available for use.
-
-## Install using Command Prompt (CMD)
+## Installation using the Command Prompt (CMD)
 
 You can use Windows Command Prompt to install Syncfusion Blazor component NuGet packages without using Visual Studio.
 
