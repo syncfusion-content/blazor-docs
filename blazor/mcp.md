@@ -126,10 +126,8 @@ Create a configuration file in your project folder to configure the server for y
 {% endhighlight %}
 {% highlight bash tabtitle="JetBrains" %}
 
-// Go to Settings > Tools > AI Assistant > Model Context Protocol (MCP).
-// Alternatively, open AI Assistant chat, type /, and select Add Command.
-// Click Add, choose STDIO, and enter the JSON configuration below.
-// Set the server level to this project or global, as required.
+// Go to Settings > AI > Air > MCP Servers (or Settings > Tools > AI Assistant > Model Context Protocol (MCP) in AI Assistant).
+// Click Add, choose STDIO, and enter the JSON configuration below:
 
 {
   "mcpServers": {
@@ -145,7 +143,8 @@ Create a configuration file in your project folder to configure the server for y
   }
 }
 
-// Click OK, then click Apply. Applying starts the server and connects to it.
+// Click OK, then click Apply (or refresh the server list in Air) to start and connect the server.
+// In JetBrains Air, definitions are stored in ~/.jetbrains/mcp/mcp.json (on Windows: C:\Users\<username>\.jetbrains\mcp\mcp.json).
 
 {% endhighlight %}
 {% endtabs %}
@@ -216,7 +215,7 @@ You can install the [Syncfusion.Blazor.MCP](https://www.nuget.org/packages/Syncf
 2. If the server is disabled, enable it using its toggle.
 3. Verify that `search_docs` is listed among the available tools for the server.
 
-**JetBrains:** Go to **Settings > Tools > AI Assistant > Model Context Protocol (MCP)** and check the **Status** column for `sf-blazor-mcp`. After the connection is established, click the icon in the **Status** column to list the available tools and confirm that `search_docs` is present. To review server logs, select **Help > Show Log in Explorer** (**Show Log in Finder** on macOS) and open the `mcp` folder.
+**JetBrains:** In JetBrains Air (**Settings > AI > Air > MCP Servers**), refresh the server list and confirm `sf-blazor-mcp` appears under **Your servers** (`dnx Syncfusion.Blazor.MCP --yes`). In AI Assistant (**Settings > Tools > AI Assistant > Model Context Protocol (MCP)**), check the **Status** column for `sf-blazor-mcp` and click its icon to confirm `search_docs` is listed. To review server logs, select **Help > Show Log in Explorer** (**Show Log in Finder** on macOS) and open the `mcp` folder.
 
 ### Handling MCP Permission Prompts
 
@@ -249,9 +248,9 @@ After configuring the server, validate that the MCP server processes queries and
     - The `search_docs` tool is invoked by the assistant.
     - An MCP permission prompt appears (if running for the first time). Select **Allow in this Session**.
     - Syncfusion-specific component code, configuration properties, and usage guidance are returned.
-    - Tool activity in the chat confirms that `sf-blazor-mcp` is being queried. In Cursor, the `search_docs` tool call appears in the chat with expandable details, including the arguments and response. If no tool call appears, the response did not use the MCP server.
+    - Tool activity in the chat confirms that `sf-blazor-mcp` is being queried. In Cursor, the `search_docs` tool call appears in the chat with expandable details, including the arguments and response. In JetBrains Rider (with Air), the chat shows `Made 1 MCP call`, `Used 1 tool`, and `Called sf-blazor-mcp/search_docs`. If no tool call appears, the response did not use the MCP server.
 
-    > **JetBrains:** AI Assistant can call MCP tools automatically while processing a request, or you can type `/` in the chat and select the command for the tool. Tools are not guaranteed to run for every prompt, so if the response shows no tool activity, invoke the tool with `/`.
+    > **JetBrains:** AI Assistant and JetBrains Air can call MCP tools automatically when appropriate, but tools are not guaranteed to run for every prompt. Explicit invocation with `#search_docs` (or `/` in AI Assistant) is the most reliable way to trigger `search_docs`.
 
     > **GitHub Copilot in JetBrains:** The steps above apply to JetBrains AI Assistant. Copilot has its own MCP configuration. In Copilot Chat, switch to **Agent** mode, click the tools icon, and select **Add MCP Tools** to edit its `mcp.json`. That file defines servers under a `servers` key instead of `mcpServers`. Define `sf-blazor-mcp` with the same `command` and `args` values, add the API key setting as required, then confirm `search_docs` appears in the tools list.
 
@@ -353,7 +352,7 @@ The table below lists frequently encountered issues and suggested resolutions to
 | **Cursor lists the server but it is not active** | In **Settings > Customize > MCPs**, enable the toggle for `sf-blazor-mcp`. If the server still does not start, run `dnx Syncfusion.Blazor.MCP --yes` in a terminal and review the MCP logs. |
 | **Cursor shows no `search_docs` tool** | Disabled servers do not load their tools. Enable the server in **Settings > Customize > MCPs**. If the tool is still unavailable, review the MCP logs and run `dnx Syncfusion.Blazor.MCP --yes` in a terminal. |
 | **Tool does not run in Cursor** | By default, Cursor requests approval before running MCP tools. Approve the pending `search_docs` tool call in the chat. If no tool call appears, explicitly invoke the tool, for example by starting the prompt with `#search_docs`. |
-| **JetBrains does not list or connect `sf-blazor-mcp`** | Add the server in **Settings > Tools > AI Assistant > Model Context Protocol (MCP)**, click **Apply**, and check the **Status** column. Verify the JSON, the API key path, and that `dnx Syncfusion.Blazor.MCP --yes` runs in a terminal. Servers added with a project server level are available only in that project. |
+| **JetBrains does not list or connect `sf-blazor-mcp`** | In JetBrains Air (**Settings > AI > Air > MCP Servers**), verify `~/.jetbrains/mcp/mcp.json` (`C:\Users\<username>\.jetbrains\mcp\mcp.json` on Windows) and refresh the server list. In AI Assistant (**Settings > Tools > AI Assistant > Model Context Protocol (MCP)**), click **Apply** and check the **Status** column. Verify the JSON, the API key path, and that `dnx Syncfusion.Blazor.MCP --yes` runs in a terminal. |
 | **Check IDE logs** | JetBrains: **Help > Show Log in Explorer** (**Show Log in Finder** on macOS), then the `mcp` folder • VS Code / Code Studio: Output panel → **MCP** • Cursor: Output panel (`Ctrl+Shift+U` or `Cmd+Shift+U`) → **MCP Logs** |
 
 ## Privacy & Security
