@@ -40,11 +40,11 @@ Before beginning, ensure the following prerequisites are met:
 
 Generate the Syncfusion<sup style="font-size:70%">&reg;</sup> API key from the [API Key page](https://www.syncfusion.com/account/api-key) and store it in a `.txt` or `.key` file. The saved file will be referenced in the MCP configuration:
 
-````json
+```json
 "env": {
   "Syncfusion_API_Key_Path": "D:\\syncfusion-key.txt"
 }
-````
+```
 
 > Alternatively, the API key can also be set directly using `"Syncfusion_API_Key": "YOUR_API_KEY"` in the env configuration. Using a file path is recommended to keep the key out of source control.
 
@@ -158,21 +158,21 @@ You can install the [Syncfusion.Blazor.MCP](https://www.nuget.org/packages/Syncf
 
 1. If the project does not already have a tool manifest, create one in the project root:
 
-    ````bash
+    ```bash
     dotnet new tool-manifest
-    ````
+    ```
 
     This generates a `dotnet-tools.json` file that tracks local .NET tools for the workspace.
 
 2. Install the `Syncfusion.Blazor.MCP` NuGet package locally:
 
-    ````bash
+    ```bash
     dotnet tool install Syncfusion.Blazor.MCP
-    ````
+    ```
 
 3. Configure the MCP client by creating or updating `.vscode/mcp.json`:
 
-    ````json
+    ```json
     {
       "servers": {
         "sf-blazor-mcp": {
@@ -187,7 +187,7 @@ You can install the [Syncfusion.Blazor.MCP](https://www.nuget.org/packages/Syncf
         }
       }
     }
-    ````
+    ```
 
 4. Save the file and reload the IDE window to start the server.
 
@@ -251,9 +251,8 @@ After configuring the server, validate that the MCP server processes queries and
     - The `search_docs` tool is invoked by the assistant.
     - An MCP permission prompt appears (if running for the first time). Select **Allow in this Session**.
     - Syncfusion-specific component code, configuration properties, and usage guidance are returned.
-    - Tool activity in the chat confirms that `sf-blazor-mcp` is being queried. In Cursor, the `search_docs` tool call appears in the chat with expandable details, including the arguments and response. In JetBrains Rider, the chat shows `Made 1 MCP call`, `Used 1 tool`, and `Called sf-blazor-mcp/search_docs`. If no tool call appears, the response did not use the MCP server.
-
-    > **JetBrains:** The agent can call MCP tools automatically when it finds them useful, but tools are not guaranteed to run for every prompt. Explicit invocation with `#search_docs` is the most reliable way to trigger `search_docs`.
+    - Tool activity in the chat confirms that `sf-blazor-mcp` is being queried.
+    - In Cursor, the `search_docs` tool call appears in the chat with expandable details, including the arguments and response. In JetBrains Rider, the chat may display MCP tool activity indicating that the `sf-blazor-mcp` server and `search_docs` tool were used. If no MCP tool activity appears, the response may not have used the MCP server.
 
 ## Common use cases
 
