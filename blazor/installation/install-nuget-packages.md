@@ -37,7 +37,7 @@ NuGet is a package management system for Visual Studio and the .NET SDK. It make
 
 N> Syncfusion recommends using [Individual NuGet packages](https://blazor.syncfusion.com/documentation/nuget-packages). These packages are organized by component and namespace, allowing applications to install only the required components. Individual packages have been available since v18.4.0.30 (Essential Studio 2020 Volume 4).
 
-> The [Syncfusion.Blazor](https://www.nuget.org/packages/Syncfusion.Blazor/) consolidated package contains all Syncfusion Blazor components in a single package. Starting with the Volume 2 2026 release, the overall `Syncfusion.Blazor` package was unlisted from [NuGet.org](https://www.nuget.org/packages?q=Tag%3A%22Blazor%22+Syncfusion) and no longer receives updates or new releases. New applications should use individual component packages instead.
+> The [Syncfusion.Blazor](https://www.nuget.org/packages/Syncfusion.Blazor/) consolidated package contains all Syncfusion Blazor components in a single package. Starting with the Volume 2 2026 release, the overall `Syncfusion.Blazor` package was unlisted from [NuGet.org](https://www.nuget.org) and no longer receives updates or new releases. New applications should use individual component packages instead.
 
 For more information, see [Individual NuGet packages](https://blazor.syncfusion.com/documentation/nuget-packages).
 
