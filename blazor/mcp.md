@@ -124,11 +124,11 @@ Create a configuration file in your project folder to configure the server for y
 }
 
 {% endhighlight %}
-{% highlight bash tabtitle="JetBrains" %}
+{% highlight bash tabtitle="JetBrains Rider" %}
 
-// In JetBrains Rider, go to Settings > AI > Air > MCP Servers and click Edit MCPs.
-// Add the server to the mcpServers object in mcp.json and save the file.
-// On Windows, the file is C:\Users\<username>\.jetbrains\mcp\mcp.json.
+// In JetBrains Rider, go to Settings > AI > Air > MCP Servers.
+// The JetBrains Air MCP configuration file is located at: C:\Users\<username>\.jetbrains\mcp\mcp.json
+// Add the following configuration to the mcpServers object in mcp.json:
 
 {
   "mcpServers": {
@@ -144,8 +144,10 @@ Create a configuration file in your project folder to configure the server for y
   }
 }
 
-// Back on the MCP Servers page, reload the Your servers list and keep the sf-blazor-mcp checkbox selected.
-// Click OK. A change applies to the next session that you start.
+// After updating the file:
+// 1. Save the file and reload the Your servers list.
+// 2. Ensure sf-blazor-mcp is enabled and click OK.
+// The updated configuration is applied to new AI sessions.
 
 {% endhighlight %}
 {% endtabs %}
