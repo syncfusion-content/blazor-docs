@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Syncfusion Blazor MCP Server | AI Coding Assistant
-description: Accelerate Blazor development with the Syncfusion Blazor MCP Server. Access documentation, APIs, code snippets, and release history directly in your AI-powered IDE.
+description: Accelerate Blazor development with the Syncfusion Blazor MCP Server. Access documentation, APIs, code examples, and release history in your AI-powered IDE.
 platform: Blazor
 control: Syncfusion Blazor MCP Server
 documentation: ug
