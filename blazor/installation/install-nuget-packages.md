@@ -25,7 +25,7 @@ After installing the required package, you can configure Syncfusion services, re
 
 Before you begin, confirm the following:
 
-* [.NET SDK](https://dotnet.microsoft.com/en-us/download/visual-studio-sdks) (version 8.0 or later)
+* [.NET SDK](https://dotnet.microsoft.com/en-us/download) (version 8.0 or later)
 * [Visual Studio](https://visualstudio.microsoft.com/downloads/) 2022 or later, or [Visual Studio Code](https://code.visualstudio.com/) with the [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) extension
 * A Blazor project is created. See [Get started with ASP.NET Core Blazor](https://learn.microsoft.com/en-us/aspnet/core/blazor) for details.
 * The `NuGet.org` feed is configured in your environment. See [Microsoft package sources documentation](https://learn.microsoft.com/en-us/nuget/consume-packages/install-use-packages-visual-studio#package-sources) for details.
@@ -37,7 +37,7 @@ NuGet is a package management system for Visual Studio and the .NET SDK. It make
 
 N> Syncfusion recommends using [Individual NuGet packages](https://blazor.syncfusion.com/documentation/nuget-packages). These packages are organized by component and namespace, allowing applications to install only the required components. Individual packages have been available since v18.4.0.30 (Essential Studio 2020 Volume 4).
 
-> The [Syncfusion.Blazor](https://www.nuget.org/packages/Syncfusion.Blazor/) consolidated package contains all Syncfusion Blazor components in a single package. Starting with the Volume 2 2026 release, the overall `Syncfusion.Blazor` package was unlisted from [NuGet.org](https://www.nuget.org) and no longer receives updates or new releases. New applications should use individual component packages instead.
+N> The [Syncfusion.Blazor](https://www.nuget.org/packages/Syncfusion.Blazor/) consolidated package contains all Syncfusion Blazor components in a single package. Starting with the Volume 2 2026 release, the overall `Syncfusion.Blazor` package was unlisted from [NuGet.org](https://www.nuget.org) and no longer receives updates or new releases. New applications should use individual component packages instead.
 
 For more information, see [Individual NuGet packages](https://blazor.syncfusion.com/documentation/nuget-packages).
 
