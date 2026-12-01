@@ -9,7 +9,7 @@ documentation: ug
 
 # Install Syncfusion® Blazor NuGet packages
 
-Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor components as individual NuGet packages on [nuget.org](https://www.nuget.org/packages?q=Tag%3A%22Blazor%22+Syncfusion). You can use the Syncfusion Blazor NuGet packages in your Blazor application without installing the Syncfusion installer.
+Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor components as individual NuGet packages on [NuGet.org](https://www.nuget.org/packages?q=Tag%3A%22Blazor%22+Syncfusion). You can use the Syncfusion Blazor NuGet packages in your Blazor application without installing the Syncfusion installer.
 
 This article explains how to install Syncfusion Blazor NuGet packages using the following methods:
 
@@ -25,10 +25,10 @@ After installing the required package, you can configure Syncfusion services, re
 
 Before you begin, confirm the following:
 
-* [.NET SDK](https://dotnet.microsoft.com/en-us/download/visual-studio-sdks) (version 10.0 or later)
+* [.NET SDK](https://dotnet.microsoft.com/en-us/download/visual-studio-sdks) (version 8.0 or later)
 * [Visual Studio](https://visualstudio.microsoft.com/downloads/) 2022 or later, or [Visual Studio Code](https://code.visualstudio.com/) with the [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) extension
 * A Blazor project is created. See [Get started with ASP.NET Core Blazor](https://learn.microsoft.com/en-us/aspnet/core/blazor) for details.
-* The `nuget.org` feed is configured in your environment. See [Microsoft package sources documentation](https://learn.microsoft.com/en-us/nuget/consume-packages/install-use-packages-visual-studio#package-sources) for details.
+* The `NuGet.org` feed is configured in your environment. See [Microsoft package sources documentation](https://learn.microsoft.com/en-us/nuget/consume-packages/install-use-packages-visual-studio#package-sources) for details.
 * A valid Syncfusion license key is available for development. See the [licensing overview](https://help.syncfusion.com/common/essential-studio/licensing/overview) for details.
 
 ## Overview
@@ -61,7 +61,7 @@ Follow the steps below to locate and install the Syncfusion Blazor NuGet package
 
    Select the package that matches your component requirements and install it.
 
-   N> By default, the [nuget.org](https://api.nuget.org/v3/index.json) package source is configured in Visual Studio. If `nuget.org` is not available, see the [Microsoft package sources documentation](https://learn.microsoft.com/nuget/consume-packages/install-use-packages-visual-studio#package-sources) to configure the `nuget.org` feed URL.
+   N> By default, the [NuGet.org](https://api.nuget.org/v3/index.json) package source is configured in Visual Studio. If `NuGet.org` is not available, see the [Microsoft package sources documentation](https://learn.microsoft.com/nuget/consume-packages/install-use-packages-visual-studio#package-sources) to configure the `NuGet.org` feed URL.
 
    ![Search for Syncfusion Blazor packages in the Browse tab](images/nugetsearch.webp)
 
@@ -89,7 +89,7 @@ The **Package Manager Console** lets you install NuGet packages by typing a comm
    Install-Package <PackageName>
    ```
 
-   **For example:**
+   **For example, install the [Syncfusion.Blazor.Grid](https://www.nuget.org/packages/Syncfusion.Blazor.Grid) package:**
 
    ```powershell
    Install-Package Syncfusion.Blazor.Grid
@@ -103,7 +103,7 @@ The **Package Manager Console** lets you install NuGet packages by typing a comm
    Install-Package <PackageName> -ProjectName <ProjectName>
    ```
 
-   **For example:**
+   **For example, install the [Syncfusion.Blazor.Grid](https://www.nuget.org/packages/Syncfusion.Blazor.Grid) package into the `SyncfusionBlazorApp` project:**
 
    ```powershell
    Install-Package Syncfusion.Blazor.Grid -ProjectName SyncfusionBlazorApp
@@ -127,14 +127,14 @@ The [.NET CLI](https://learn.microsoft.com/en-us/nuget/consume-packages/install-
 
 Follow the steps below to install Syncfusion Blazor NuGet packages using the .NET CLI.
 
-1. Open a command prompt and navigate to the directory that contains the Blazor application file.
+1. Open a command prompt and navigate to the directory that contains the Blazor application's `.csproj` file.
 2. Run the following command to install the NuGet package.
 
    ```bash
    dotnet add package <PackageName>
    ```
 
-   **For example:**
+   **For example, install the [Syncfusion.Blazor.Grid](https://www.nuget.org/packages/Syncfusion.Blazor.Grid) package:**
 
    ```bash
    dotnet add package Syncfusion.Blazor.Grid
@@ -146,7 +146,7 @@ Follow the steps below to install Syncfusion Blazor NuGet packages using the .NE
 
    ![Blazor Package Entry](images/packageentry.webp)
 
-4. Run the [dotnet restore](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-restore?tabs=netcore2x) command to restore all required packages to the application file.
+4. Run the [dotnet restore](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-restore) command to restore all required packages to the application file.
 
 5. After installation, the required Syncfusion assemblies are available in your application. Build and run the application to start developing with the [Syncfusion Blazor components](https://www.syncfusion.com/blazor-components). See the [Blazor documentation](https://blazor.syncfusion.com/documentation/introduction) for further development assistance.
 
@@ -167,33 +167,39 @@ Follow the steps below to install Syncfusion Blazor NuGet packages using the Vis
 
 4. Install the required Syncfusion Blazor package:
 
-```bash
-dotnet add package <PackageName>
-```
+   ```bash
+   dotnet add package <PackageName>
+   ```
 
-Example:
+   **Example for the [Syncfusion.Blazor.Grid](https://www.nuget.org/packages/Syncfusion.Blazor.Grid) package:**
 
-```bash
-dotnet add package Syncfusion.Blazor.Grid
-```
+   ```bash
+   dotnet add package Syncfusion.Blazor.Grid
+   ```
 
-To install a specific version:
+   **To install a specific version:**
 
-```bash
-dotnet add package Syncfusion.Blazor.Grid --version {{ site.releaseversion }}
-```
+   ```bash
+   dotnet add package Syncfusion.Blazor.Grid --version {{ site.releaseversion }}
+   ```
 
 5. Restore project dependencies:
 
-```bash
-dotnet restore
-```
+   ```bash
+   dotnet restore
+   ```
 
 6. Build the project to verify the installation:
 
-```bash
-dotnet build
-```
+   ```bash
+   dotnet build
+   ```
+
+7. Run the application:
+
+   ```bash
+   dotnet run
+   ```
 
 After the build completes successfully, the Syncfusion Blazor package reference is added to the project and is available for use.
 
@@ -207,50 +213,44 @@ You can use Windows Command Prompt to install Syncfusion Blazor component NuGet 
 
 2. Navigate to the project folder that contains the `.csproj` file:
 
-```cmd
-cd C:\Projects\MyBlazorApp
-```
+   ```cmd
+   cd C:\Projects\MyBlazorApp
+   ```
 
 3. Install the required Syncfusion Blazor package:
 
-```cmd
-dotnet add package <PackageName>
-```
+   ```cmd
+   dotnet add package <PackageName>
+   ```
 
-Example:
+   **Example for the [Syncfusion.Blazor.Grid](https://www.nuget.org/packages/Syncfusion.Blazor.Grid) package:**
 
-```cmd
-dotnet add package Syncfusion.Blazor.Grid
-```
+   ```cmd
+   dotnet add package Syncfusion.Blazor.Grid
+   ```
 
-To install a specific version:
+   To install a specific version:
 
-```cmd
-dotnet add package Syncfusion.Blazor.Grid --version {{ site.releaseversion }}
-```
+   ```cmd
+   dotnet add package Syncfusion.Blazor.Grid --version {{ site.releaseversion }}
+   ```
 
 4. Restore project dependencies:
 
-```cmd
-dotnet restore
-```
+   ```cmd
+   dotnet restore
+   ```
 
 5. Build the application:
 
-```cmd
-dotnet build
-```
+   ```cmd
+   dotnet build
+   ```
 
 6. Verify that the package reference has been added to the project file:
 
-```cmd
-type MyBlazorApp.csproj
-```
-
-Verify that a package reference similar to the following appears:
-
-```xml
-<PackageReference Include="Syncfusion.Blazor.Grid" Version="<Version>" />
-```
+   ```cmd
+   type MyBlazorApp.csproj
+   ```
 
 The selected Syncfusion Blazor component package and its dependencies are installed and ready for development.
