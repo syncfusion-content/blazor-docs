@@ -174,7 +174,6 @@ Follow these guidelines to get the most out of UI Builder and ensure high-qualit
 
 - **Syncfusion license banner appears**: Use the licensing skill to correctly register and validate your Syncfusion® license key in the application.
 
-
 ## FAQ
 
 **Which agents/IDEs are supported?**
