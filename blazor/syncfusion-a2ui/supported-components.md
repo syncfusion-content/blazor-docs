@@ -271,7 +271,7 @@ The exact adapter count grows as new component families land in `SyncfusionCompo
 
 | Source | Adapter count | Notes |
 | --- | --- | --- |
-| `SyncfusionComponentFactory.AllSchemas` | **99** | Syncfusion Blazor Components. |
+| `SyncfusionComponentFactory.AllSchemas` | **100** | Syncfusion Blazor Components. |
 | `BasicComponentFactory.All` | **18** | A2UI v0.9 primitives as HTML render fragments. |
 | Total in a `BlazorSyncfusionCatalog.Combine(...)` registry | **117** | The combined catalog the agent sees under id `"syncfusion-a2ui-catalog"`. |
 
