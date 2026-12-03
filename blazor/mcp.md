@@ -28,7 +28,7 @@ These tools speed up development and reinforce best practices for Syncfusion com
 Before beginning, ensure the following prerequisites are met:
 
 - Microsoft [.NET SDK 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) or later
-- A **compatible MCP client** (VS Code, Syncfusion<sup style="font-size:70%">&reg;</sup> Code Studio, Cursor, JetBrains, etc.)
+- A **compatible MCP client** (VS Code, Syncfusion<sup style="font-size:70%">&reg;</sup> BoldCreate, Cursor, JetBrains, etc.)
 - An active [Syncfusion<sup style="font-size:70%">&reg;</sup> API key](https://www.syncfusion.com/account/api-key)
 - A **Blazor application** (existing or new). See [Quick Start](https://blazor.syncfusion.com/documentation/getting-started/blazor-web-app)
 - An active Syncfusion<sup style="font-size:70%">&reg;</sup> license (any of the following):
@@ -83,14 +83,14 @@ Create a configuration file in your project folder to configure the server for y
 // The MCP client automatically resolves and starts the configured server.
 
 {% endhighlight %}
-{% highlight bash tabtitle="Code Studio" %}
+{% highlight bash tabtitle="BoldCreate" %}
 
-// Create a `.codestudio/mcp.json` file in your workspace:
+// Go to Customize > MCPs > This computer and click Edit mcp.json.
+// Add the server to `C:\Users\<username>\.boldcreate\mcp.json` and save the file:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-blazor-mcp": {
-      "type": "stdio",
       "command": "dnx",
       "args": ["Syncfusion.Blazor.MCP", "--yes"],
       "env": {
@@ -102,7 +102,7 @@ Create a configuration file in your project folder to configure the server for y
   }
 }
 
-// After creating the file, click Start in the inline action to install the server.
+// Click Check to reload and discover the MCP server.
 
 {% endhighlight %}
 {% highlight bash tabtitle="Cursor" %}
@@ -220,6 +220,8 @@ You can install the [Syncfusion.Blazor.MCP](https://www.nuget.org/packages/Syncf
 
 **JetBrains:** Go to **Settings -> AI -> Air -> MCP Servers**, reload the list, and confirm that `sf-blazor-mcp` (`dnx Syncfusion.Blazor.MCP --yes`) appears under **Your servers** with its checkbox selected. Start a new session to use the server.
 
+**BoldCreate:** Go to **Customize > MCPs > This computer**, click **Check**, and confirm that `sf-blazor-mcp` appears as `Connected · 1 tool`.
+
 ### Handling MCP Permission Prompts
 
 When running an MCP tool like `search_docs` for the first time in a session, your IDE may prompt for permission to execute the tool:
@@ -235,6 +237,8 @@ Options:
 This prompt is expected MCP security behavior. Select **Allow in this Session** to proceed and allow the AI assistant to retrieve documentation and code guidance from the Syncfusion Blazor MCP server.
 
 By default, Cursor requests approval before running an MCP tool. To review a tool call, expand the tool entry in the chat to inspect its arguments, and then approve the request. The tool does not execute until approval is granted.
+
+In BoldCreate, running `search_docs` may display an approval prompt such as `Approve: mcp_sf_blazor_mcp_search_docs`. Select **Allow** to execute the tool.
 
 ### Validating MCP Server Functionality
 
@@ -252,7 +256,7 @@ After configuring the server, validate that the MCP server processes queries and
     - An MCP permission prompt appears (if running for the first time). Select **Allow in this Session**.
     - Syncfusion-specific component code, configuration properties, and usage guidance are returned.
     - Tool activity in the chat confirms that `sf-blazor-mcp` is being queried.
-    - In Cursor, the `search_docs` tool call appears in the chat with expandable details, including the arguments and response. In JetBrains Rider, the chat may display MCP tool activity indicating that the `sf-blazor-mcp` server and `search_docs` tool were used. If no MCP tool activity appears, the response may not have used the MCP server.
+    - In Cursor, the `search_docs` tool call appears in the chat with expandable details, including the arguments and response. In JetBrains Rider, the chat may display MCP tool activity indicating that the `sf-blazor-mcp` server and `search_docs` tool were used. In BoldCreate, `sf_blazor_mcp · search_docs` appears after you approve the tool call. If no MCP tool activity appears, the response may not have used the MCP server.
 
 ## Common use cases
 
@@ -347,13 +351,13 @@ The table below lists frequently encountered issues and suggested resolutions to
 | **Server failed to start** | Update to .NET 8 SDK or higher, verify JSON syntax in the config file, and restart your IDE. Run `dnx Syncfusion.Blazor.MCP --yes` in a terminal to verify NuGet package restore and startup. |
 | **Invalid API key** | Verify your key is active at the [Syncfusion Account Page](https://www.syncfusion.com/account/api-key). |
 | **Incorrect API key config** | For the file path: verify file location and content. For inline key: check the key is correctly updated. |
-| **Wrong config file location** | VS Code: `.vscode/mcp.json` • CodeStudio: `.codestudio/mcp.json` • Cursor: `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` in your home directory for all projects. |
+| **Wrong config file location** | VS Code: `.vscode/mcp.json` • BoldCreate: `C:\Users\<username>\.boldcreate\mcp.json` • Cursor: `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` in your home directory for all projects. |
 | **Cursor does not list `sf-blazor-mcp`** | Confirm that `.cursor/mcp.json` is located in the Cursor workspace root, the JSON is valid, and `sf-blazor-mcp` is defined under `mcpServers`. Restart Cursor, then check **Settings -> Customize -> MCPs** again. |
 | **Cursor lists the server but it is not active** | In **Settings -> Customize -> MCPs**, enable the toggle for `sf-blazor-mcp`. If the server still does not start, run `dnx Syncfusion.Blazor.MCP --yes` in a terminal and review the MCP logs. |
 | **Cursor shows no `search_docs` tool** | Disabled servers do not load their tools. Enable the server in **Settings -> Customize -> MCPs**. If the tool is still unavailable, review the MCP logs and run `dnx Syncfusion.Blazor.MCP --yes` in a terminal. |
 | **Tool does not run in Cursor** | By default, Cursor requests approval before running MCP tools. Approve the pending `search_docs` tool call in the chat. If no tool call appears, explicitly invoke the tool, for example by starting the prompt with `#search_docs`. |
 | **JetBrains does not list `sf-blazor-mcp` or `search_docs` is unavailable** | Go to **Settings -> AI -> Air -> MCP Servers**, click **Edit MCPs**, and verify that `mcp.json` is valid JSON with `sf-blazor-mcp` under `mcpServers`. Save the file, reload the list, make sure the server checkbox is selected, and start a new session. If the server is listed but does not work, check the API key path and run `dnx Syncfusion.Blazor.MCP --yes` in a terminal. |
-| **Check IDE logs** | VS Code / Code Studio: Output panel → **MCP** • Cursor: Output panel (`Ctrl+Shift+U` or `Cmd+Shift+U`) → **MCP Logs** |
+| **Check IDE logs** | VS Code: Output panel → **MCP** • Cursor: Output panel (`Ctrl+Shift+U` or `Cmd+Shift+U`) → **MCP Logs** |
 
 ## Privacy & Security
 
