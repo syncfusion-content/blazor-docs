@@ -115,13 +115,13 @@ Confirm that the skills are installed and that your AI assistant uses them.
 
 1. Run the following command to list the installed skills:
 
-   {% tabs %}
-   {% highlight bash tabtitle="NPM" %}
+      {% tabs %}
+      {% highlight bash tabtitle="NPM" %}
 
-   npx skills list
+      npx skills list
 
-   {% endhighlight %}
-   {% endtabs %}
+      {% endhighlight %}
+      {% endtabs %}
 
    The output includes the `syncfusion-blazor-*` skills you selected. Use `npx skills list -g` to list global skills.
 
