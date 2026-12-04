@@ -3,7 +3,7 @@ layout: post
 title: Blazor Dropdown Menu Server App Getting Started | Syncfusion®
 description: Learn how to get started with the Syncfusion Blazor Dropdown Menu control. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: Dropdown Menu
+control: Dropdown Menu
 documentation: ug
 ---
 

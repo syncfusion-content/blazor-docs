@@ -3,7 +3,7 @@ layout: post
 title: Change Theme Dynamically in Blazor Applications | Syncfusion®
 description: Learn how to switch Blazor themes dynamically in Web App and WebAssembly apps using a dropdown, query strings, and JavaScript interop.
 platform: Blazor
-component: Appearance
+control: Appearance
 documentation: ug
 ---
 

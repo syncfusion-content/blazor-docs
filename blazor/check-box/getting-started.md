@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor CheckBox in Blazor WASM App | Syncfusion®
 description: Learn how to get started with the Syncfusion Blazor CheckBox control. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: Checkbox
+control: Checkbox
 documentation: ug
 ---
 

@@ -3,7 +3,7 @@ layout: post
 title: Blazor Button Group Server App Getting Started | Syncfusion®
 description: Learn how to get started with the Syncfusion Blazor Button Group control. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: Button Group
+control: Button Group
 documentation: ug
 ---
 

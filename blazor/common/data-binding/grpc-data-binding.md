@@ -3,7 +3,7 @@ layout: post
 title: "Bind data to the Blazor components using gRPC service | Syncfusion"
 description: "Checkout and learn here all about how to consume data from gRPC service and bind it to the Blazor Component."
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 

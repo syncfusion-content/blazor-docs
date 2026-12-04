@@ -3,7 +3,7 @@ layout: post
 title: Blazor CheckBox Server App Getting Started | Syncfusion®
 description: Learn how to get started with the Syncfusion Blazor CheckBox control. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: Checkbox
+control: Checkbox
 documentation: ug
 ---
 

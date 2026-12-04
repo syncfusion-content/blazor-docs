@@ -3,7 +3,7 @@ layout: post
 title: Blazor Breadcrumb Server App Getting Started | Syncfusion®
 description: Learn how to get started with the Syncfusion Blazor Breadcrumb control. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: Breadcrumb
+control: Breadcrumb
 documentation: ug
 ---
 

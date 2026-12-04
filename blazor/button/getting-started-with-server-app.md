@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor Button in Blazor Server App | Syncfusion®
 description: Learn how to get started with the Syncfusion Blazor Button control. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: Button
+control: Button
 documentation: ug
 ---
 

@@ -3,7 +3,7 @@ layout: post
 title: ObservableCollection and INotifyPropertyChanged in Blazor | Syncfusion
 description: Learn how Blazor components react to changes from ObservableCollection and INotifyPropertyChanged without manual refresh. Explore to more details.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 
