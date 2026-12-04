@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor Spinner in Blazor WASM App | Syncfusion
 description: Learn how to get started with the Syncfusion Blazor Spinner in a Blazor WebAssembly app with setup steps.
 platform: Blazor
-component: Spinner
+control: Spinner
 documentation: ug
 ---
 

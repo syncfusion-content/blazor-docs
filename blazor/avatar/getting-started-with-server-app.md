@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor Avatar in Blazor Server App | Syncfusion®
 description: Learn how to add the Syncfusion Blazor Avatar control to a Blazor Server App, with setup steps, an example, and customization options.
 platform: Blazor
-component: Avatar
+control: Avatar
 documentation: ug
 ---
 

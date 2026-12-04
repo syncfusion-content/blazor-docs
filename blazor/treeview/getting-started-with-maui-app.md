@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor TreeView in Blazor MAUI App | Syncfusion®
 description: Check out and learn about the documentation for getting started with Blazor TreeView Component in Blazor MAUI App.
 platform: Blazor
-component: TreeView
+control: TreeView
 documentation: ug
 ---
 

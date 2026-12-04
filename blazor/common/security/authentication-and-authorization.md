@@ -3,7 +3,7 @@ layout: post
 title: Authentication and Authorization in Blazor Components | Syncfusion®
 description: Learn how to secure Blazor components with authentication and authorization in Blazor Server and WebAssembly applications.
 platform: blazor
-component: common
+control: common
 documentation: ug
 ---
 
@@ -168,7 +168,7 @@ The [Blazor DataGrid](https://www.syncfusion.com/blazor-components/blazor-datagr
     </Authorized>
     <NotAuthorized>
         <p>Please log in to view the DataGrid.</p>
-        <a href="Identity/Account/Login">Log in</a>
+        <a href="Identity/Account/Login" aria-label="Log in to your account">Log in</a>
     </NotAuthorized>
 </AuthorizeView>
 
@@ -219,7 +219,7 @@ The [Blazor Scheduler](https://www.syncfusion.com/scheduler-sdk/blazor-scheduler
     </Authorized>
     <NotAuthorized>
         <p>Authentication required to view schedule.</p>
-        <a href="Identity/Account/Login">Log in</a>
+        <a href="Identity/Account/Login" aria-label="Log in to your account">Log in</a>
     </NotAuthorized>
 </AuthorizeView>
 
@@ -274,8 +274,8 @@ The following example demonstrates UI-level authorization using `<AuthorizeView>
     </Authorized>
     <NotAuthorized>
         <p>Log in to access the TreeView.</p>
-        <a href="Identity/Account/Login">Log in</a>
-        <a href="Identity/Account/Register">Register</a>
+        <a href="Identity/Account/Login" aria-label="Log in to your account">Log in</a>
+        <a href="Identity/Account/Register" aria-label="Register a new account">Register</a>
     </NotAuthorized>
 </AuthorizeView>
 

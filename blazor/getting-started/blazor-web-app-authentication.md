@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor Web App Authentication | Syncfusion®
 description: Check out the documentation for getting started with Blazor Web App and Blazor Components with Authentication.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 

@@ -13,7 +13,7 @@ The `Attachment` support in AI AssistView specifies user to include file attachm
 
 You can use the `AttachmentSettings` property to configure the attachments in the AI AssistView.
 
-### Enabling attachment
+## Enabling attachment
 
 You can use the `Enable` property to enable the attachment in the AI AssistView. By default, the value is `false`.
 
@@ -41,7 +41,7 @@ You can use the `Enable` property to enable the attachment in the AI AssistView.
 ```
 ![Blazor AI AssistView Attachment Enable](./images/enableAttachment.webp)
 
-### Setting SaveUrl and RemoveUrl
+## Setting SaveUrl and RemoveUrl
 
 You can use the `SaveUrl` and `RemoveUrl` property to add the save and remove the URL for the file uploaded in the AI AssistView.
 
@@ -69,7 +69,7 @@ You can use the `SaveUrl` and `RemoveUrl` property to add the save and remove th
 ```
 ![Blazor AI AssistView Attachment Enable](./images/attachment.webp)
 
-### Setting file type
+## Setting file type
 
 You can use the `AllowedFileTypes` property to upload the specific file types in the attachment.
 
@@ -98,7 +98,7 @@ You can use the `AllowedFileTypes` property to upload the specific file types in
 ```
 ![Blazor AI AssistView Attachment Enable](./images/fileType.webp)
 
-### Setting file size
+## Setting file size
 
 You can use the `MaxFileSize` property to allow the maximum file size of the upload file in the AI AssistView. By default, its value is `2000000` bytes.
 
@@ -128,7 +128,7 @@ You can use the `MaxFileSize` property to allow the maximum file size of the upl
 
 ![Blazor AI AssistView Attachment Enable](./images/fileSizeFailure.webp)
 
-### Setting maximum count
+## Setting maximum count
 
 Restrict how many files can be attached at once using `MaximumCount` property. The default value is `10`. If users select more than the allowed count, the maximum count reached error will be displayed.
 

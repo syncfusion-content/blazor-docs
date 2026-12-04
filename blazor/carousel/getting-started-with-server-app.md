@@ -3,7 +3,7 @@ layout: post
 title: Blazor Carousel Server App Getting Started | Syncfusion®
 description: Learn how to get started with the Syncfusion Blazor Carousel control. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: Carousel
+control: Carousel
 documentation: ug
 ---
 

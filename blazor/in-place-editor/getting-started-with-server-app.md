@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor In-place Editor in Server App | Syncfusion
 description: Learn how to get started with the Syncfusion Blazor In-place Editor in a Blazor Server app with installation and setup steps.
 platform: Blazor
-component: In-place Editor
+control: In-place Editor
 documentation: ug
 ---
 
