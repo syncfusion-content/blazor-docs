@@ -9,9 +9,17 @@ documentation: ug
 
 # Localization in Blazor Query Builder
 
-The [Blazor Query Builder](https://www.syncfusion.com/blazor-components/blazor-query-builder) component supports localization. The Query Builder localizes button labels, tooltips, condition and operator names, placeholders, and validation messages. Dates and numbers follow the current culture. Localization uses the common Syncfusion® Blazor localization infrastructure, in which the component reads its UI strings from a shared resource file (`SfResources.resx`) through the `ISyncfusionStringLocalizer` service.
+The [Blazor Query Builder](https://www.syncfusion.com/blazor-components/blazor-query-builder) component supports localization. The Query Builder component contains static text in various features, such as button labels, operator names, placeholders, tooltips, validation messages, and other built-in UI elements that can be translated into different cultures and languages (such as Arabic, German, French, and more).
 
-## Localization keys
+## Localization Using `.resx`
+
+Resource file (.resx) is used to translate the static text of the Query Builder.
+
+A resource file is an XML file that contains key-value pairs representing localized text. Refer to [Localization](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization?view=aspnetcore-11.0&viewFallbackFrom=aspnetcore-7.0) to learn how to configure and use localization in ASP.NET Core applications.
+
+Add `.resx` file to [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
+
+### Localization keys
 
 The Query Builder uses the following keys from `SfResources.resx`.
 
@@ -65,8 +73,19 @@ N> Download the default and culture-specific resource files from the [blazor-loc
 
 ## Set up localization
 
-1. Add the default `SfResources.resx` file and the culture-specific files (for example, `SfResources.de.resx`) to the **Resources** folder of the application, and set **Access Modifier** of `SfResources.resx` to **Public**.
-2. Create a class that implements `ISyncfusionStringLocalizer` and returns the `ResourceManager` of `SfResources`.
+In this guide, we used Blazor Web App with **IneteractiveMode** as **Auto**
+
+If you haven’t created your Blazor app yet, follow the [Blazor getting started guide](https://blazor.syncfusion.com/documentation/query-builder/getting-started-webapp) to create a project.
+
+**Step 1: Adding culture-based .resx files**
+
+Blazor components can be localized using Resource `.resx` files. Default and culture-specific localization files are available in the following [GitHub repository](https://github.com/syncfusion/blazor-locale).
+
+Add the default `SfResources.resx` file and the culture-specific files (for example, `SfResources.de.resx`) to the **Resources** folder of the application, and set **Access Modifier** of `SfResources.resx` to **Public**.
+
+**Step 2: Create localization service**
+
+Create a class that implements `ISyncfusionStringLocalizer` and returns the `ResourceManager` of `SfResources`.
 
 {% tabs %}
 
@@ -95,14 +114,27 @@ public class SyncfusionLocalizer : ISyncfusionStringLocalizer
 
 {% endtabs %}
 
-3. Register the localizer and the Syncfusion® Blazor services in the **Program.cs** file.
+**Step 3: Configure `Program.cs`**
+
+* Set the culture of the application
+* Register services: Register the `SyncfusionLocalizer` and Blazor services in `~/Program.cs`.
 
 {% tabs %}
 
 {% highlight c# tabtitle="Program.cs" %}
 
 using Syncfusion.Blazor;
+using BlazorWebApp.Client;
+using System.Globalization;
 
+CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("de-DE");
+CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("de-DE");
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddRazorComponents()
+    .AddInteractiveServerComponents()
+    .AddInteractiveWebAssemblyComponents();
 builder.Services.AddSyncfusionBlazor();
 builder.Services.AddSingleton(typeof(ISyncfusionStringLocalizer), typeof(SyncfusionLocalizer));
 
@@ -110,29 +142,119 @@ builder.Services.AddSingleton(typeof(ISyncfusionStringLocalizer), typeof(Syncfus
 
 {% endtabs %}
 
-4. Set the application culture, for example by using `CultureInfo.DefaultThreadCurrentCulture` and `CultureInfo.DefaultThreadCurrentUICulture` in **Program.cs**. To switch the culture at runtime, see [Dynamically set the culture](https://blazor.syncfusion.com/documentation/common/localization#dynamically-set-the-culture).
+**Step 4: Update project file**
 
-## Customize the strings in a .resx file
-
-Override the text for a key in the culture-specific file. The following example shows the `QueryBuilder_AddCondition` entry in `SfResources.de.resx`.
+Add the following property to the project file (e.g., LocalizationSample.csproj):
 
 {% tabs %}
 
-{% highlight xml tabtitle="SfResources.de.resx" %}
+{% highlight c# tabtitle=".csproj" %}
 
-<data name="QueryBuilder_AddCondition" xml:space="preserve">
-  <value>Bedingung hinzufügen</value>
-</data>
+<PropertyGroup>
+    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
+</PropertyGroup>
 
 {% endhighlight %}
 
 {% endtabs %}
 
+**Step 5: Add Query Builder component**
 
-## Expected behavior
+Open a Razor file and add the Blazor Query Builder component.
 
-* When the current UI culture has a matching `.resx` file, the component displays the translated strings.
-* When a key is missing from the culture-specific file, the string from the default `SfResources.resx` file (English) is used.
-* Operator names shown in the operator drop-down use the localized strings, while the operator values stored in the rule model and the generated SQL or predicate remain unchanged.
+{% tabs %}
 
-N> You can also explore our [Blazor Query Builder example](https://blazor.syncfusion.com/demos/query-builder/default-functionalities?theme=fluent2) to know how to render and configure the query builder.
+{% highlight razor tabtitle="Home.razor" %}
+
+@page "/"
+@rendermode InteractiveAuto
+@using Syncfusion.Blazor.QueryBuilder
+
+<SfQueryBuilder DataSource="@EmployeeData">
+    <QueryBuilderRule Condition="or" Rules="@Rules"></QueryBuilderRule>
+    <QueryBuilderColumns>
+        <QueryBuilderColumn Field="EmployeeID" Label="Employee ID" />
+        <QueryBuilderColumn Field="FirstName" Label="First Name" />
+        <QueryBuilderColumn Field="HireDate" Label="Hire Date" />
+        <QueryBuilderColumn Field="Country" Label="Country" />
+    </QueryBuilderColumns>
+</SfQueryBuilder>
+
+@code {
+    List<RuleModel> Rules = new List<RuleModel>()
+    {
+            new RuleModel {
+                Field="Country",
+                Label="Country",
+                Type="String",
+                Operator="equal",
+                Value = "England"
+            },
+            new RuleModel {
+                Field="EmployeeID",
+                Label="EmployeeID",
+                Type="Number",
+                Operator="notequal",
+                Value = 1001
+            }
+    };
+
+    public List<EmployeeDetails> EmployeeData = new List<EmployeeDetails>
+    {
+        new EmployeeDetails {
+            FirstName = "Martin",
+            EmployeeID = 1001,
+            Country = "England",
+            City = "Manchester",
+            HireDate = new DateTime(2014, 4, 23)
+        },
+        new EmployeeDetails {
+            FirstName = "Benjamin",
+            EmployeeID = 1002,
+            Country = "England",
+            City = "Birmingham",
+            HireDate = new DateTime(2014, 6, 19)
+        },
+        new EmployeeDetails {
+            FirstName = "Stuart",
+            EmployeeID = 1003,
+            Country = "England",
+            City = "London",
+            HireDate = new DateTime(2014, 7, 4)
+        },
+        new EmployeeDetails {
+            FirstName = "Ben",
+            EmployeeID = 1004,
+            Country = "USA",
+            City = "California",
+            HireDate = new DateTime(2014, 8, 15)
+        },
+        new EmployeeDetails {
+            FirstName = "Joseph",
+            EmployeeID = 1005,
+            Country = "Spain",
+            City = "Madrid",
+            HireDate = new DateTime(2014, 8, 29)
+        }
+    };
+
+    public class EmployeeDetails
+    {
+        public string FirstName { get; set; }
+        public int EmployeeID { get; set; }
+        public string Country { get; set; }
+        public string City { get; set; }
+        public DateTime HireDate { get; set; }
+    }
+}
+
+{% endhighlight %}
+
+{% endtabs %}
+
+**Step 6: Run the application**
+
+Run the application using <kbd>Ctrl</kbd>+<kbd>F5</kbd> (Windows) or <kbd>⌘</kbd>+<kbd>F5</kbd> (macOS) to display the Blazor Query Builder with the selected culture.
+
+![Blazor Localization Query Builder component](./images/blazor-localization-querybuilder-component.webp)
+
