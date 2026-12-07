@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Localization in Blazor Query Builder | Syncfusion
-description: Localize Blazor Query Builder button labels, operators, placeholders and messages using resource files and culture settings.
+description: Localize Blazor Query Builder button labels, operators, placeholders, and messages using resource files and culture settings.
 platform: Blazor
 control: QueryBuilder
 documentation: ug
@@ -79,13 +79,11 @@ If you haven’t created your Blazor app yet, follow the [Blazor getting started
 
 **Step 1: Adding culture-based .resx files**
 
-Blazor components can be localized using Resource `.resx` files. Default and culture-specific localization files are available in the following [GitHub repository](https://github.com/syncfusion/blazor-locale).
-
 Add the default `SfResources.resx` file and the culture-specific files (for example, `SfResources.de.resx`) to the **Resources** folder of the application, and set **Access Modifier** of `SfResources.resx` to **Public**.
 
 **Step 2: Create localization service**
 
-Create a class that implements `ISyncfusionStringLocalizer` and returns the `ResourceManager` of `SfResources`.
+Create a class that implements [ISyncfusionStringLocalizer](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ISyncfusionStringLocalizer.html) and returns the `ResourceManager` of `SfResources`.
 
 {% tabs %}
 
