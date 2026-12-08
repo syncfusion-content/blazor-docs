@@ -195,43 +195,43 @@ Follow the steps below to install Syncfusion Blazor NuGet packages using the com
 
 2. Navigate to the project folder that contains the `.csproj` file:
 
-   ```cmd
+   ```bash
    cd C:\Projects\MyBlazorApp
    ```
 
 3. Install the required Syncfusion Blazor package:
 
-   ```cmd
+   ```bash
    dotnet add package <PackageName>
    ```
 
    **Example for the [Syncfusion.Blazor.Grid](https://www.nuget.org/packages/Syncfusion.Blazor.Grid) package:**
 
-   ```cmd
+   ```bash
    dotnet add package Syncfusion.Blazor.Grid
    ```
 
    To install a specific version:
 
-   ```cmd
+   ```bash
    dotnet add package Syncfusion.Blazor.Grid --version {{ site.releaseversion }}
    ```
 
 4. Restore project dependencies:
 
-   ```cmd
+   ```bash
    dotnet restore
    ```
 
 5. Build the application:
 
-   ```cmd
+   ```bash
    dotnet build
    ```
 
 6. Verify that the package reference has been added to the project file:
 
-   ```cmd
+   ```bash
    type MyBlazorApp.csproj
    ```
 
