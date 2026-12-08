@@ -9,7 +9,7 @@ documentation: ug
 
 # Syncfusion® Agentic Blazor UI Builder Skill for AI Assistants
 
-**Syncfusion® Agentic Blazor UI Builder** is an AI-powered skill and companion agent that turns natural-language UI requirements into production-ready components built with [Syncfusion® Blazor components](https://www.syncfusion.com/blazor-components).
+**Syncfusion® Agentic Blazor UI Builder** is an AI-powered skill and companion agent that turns natural-language UI requirements into production-ready components built with [Syncfusion Blazor components](https://www.syncfusion.com/blazor-components).
 
 Integrated with your AI-powered IDE, it leverages deep knowledge of **Blazor components** to deliver accurate and ready-to-use code.
 By combining intelligent code generation with best practices, accessibility standards, and design-system consistency, Blazor UI Builder helps you rapidly build scalable dashboards and user interfaces without leaving your development workflow.
@@ -25,19 +25,19 @@ Before installing Blazor UI Builder, ensure the following:
 | **Node.js version 18 or later** | npm package manager installed |
 | **Git** | Required by APM, which downloads packages from Git repositories |
 | **Agent Package Manager (APM)** | APM installed. See the [APM installation guide](https://microsoft.github.io/apm/getting-started/installation/). |
-| **Syncfusion® License** | [Commercial](https://www.syncfusion.com/sales/pricing?category=ui-components), [Free Community](https://www.syncfusion.com/products/communitylicense), or [Free Trial](https://www.syncfusion.com/account/manage-trials/start-trials) |
-| **Supported AI Agent / IDE** | An AI agent or IDE that supports agent skills, such as VS Code with GitHub Copilot, Cursor, Claude Code, Codex, or Syncfusion® Code Studio |
+| **Syncfusion License** | [Commercial](https://www.syncfusion.com/sales/pricing?category=ui-components), [Free Community](https://www.syncfusion.com/products/communitylicense), or [Free Trial](https://www.syncfusion.com/account/manage-trials/start-trials) |
+| **Supported AI Agent / IDE** | An AI agent or IDE that supports agent skills, such as [Visual Studio Code](https://code.visualstudio.com/) with [GitHub Copilot](https://github.com/features/copilot), [Syncfusion BoldCreate](https://boldcreate.ai/), [Cursor](https://cursor.com/), [Claude Code](https://claude.com/product/claude-code), or [Codex](https://openai.com/codex/) |
 
 ## Key Benefits
 
 ### AI-Driven UI Generation
 - Converts prompts into complete Blazor components, not just snippets.
-- Selects appropriate Syncfusion® components and features, and asks you to confirm the selection.
+- Selects appropriate Syncfusion components and features, and asks you to confirm the selection.
 - Produces structured, maintainable code.
 
 ### Component Usage and API Accuracy
-- Uses [Syncfusion® Blazor component](https://blazor.syncfusion.com/documentation/introduction) APIs, backed by the [Blazor component skills](https://blazor.syncfusion.com/documentation/skills) that are installed with it.
-- Identifies the required Syncfusion® NuGet packages and prepares the install commands.
+- Uses [Syncfusion Blazor component](https://blazor.syncfusion.com/documentation/introduction) APIs, backed by the [Blazor component skills](https://blazor.syncfusion.com/documentation/skills) that are installed with it.
+- Identifies the required Syncfusion NuGet packages and prepares the install commands.
 - Avoids unsupported or deprecated patterns
 
 ### Accessibility and Responsiveness
@@ -47,7 +47,7 @@ Before installing Blazor UI Builder, ensure the following:
 
 ### Design-System Integration
 - Works with Tailwind, Bootstrap, Material, or a custom (greenfield) design system.
-- Uses the Syncfusion® theme that matches your choice, with Fluent 2 Light as the default.
+- Uses the Syncfusion theme that matches your choice, with Fluent 2 Light as the default.
 
 ## Installation
 
@@ -65,7 +65,7 @@ apm --version
 
 If the terminal reports `apm: command not found`, open a new terminal window. If the error remains, follow the [APM installation guide](https://microsoft.github.io/apm/getting-started/installation/#verify-the-install).
 
-### Install the Syncfusion® Agentic Blazor UI Builder package using APM
+### Install the Syncfusion Agentic Blazor UI Builder package using APM
 
 Run the command for the AI agent you use. The `-t` option sets the APM target, which decides where APM writes the files.
 
@@ -95,7 +95,7 @@ apm install syncfusion/blazor-ui-builder -t claude
 {% endhighlight %}
 {% endtabs %}
 
-> For Syncfusion® Code Studio, use the Copilot command.
+> For Syncfusion BoldCreate , use the Copilot command.
 
 ### What the installation adds
 
@@ -121,28 +121,28 @@ Each target writes only to its own folders. See the APM [targets matrix](https:/
 3. Run `apm targets` to see which AI agents APM detects in the project.
 4. Open your IDE and check that `syncfusion-blazor-ui-builder` appears in the **Agent dropdown** of the chat panel. Restart the IDE if it does not appear.
 
-## How the Syncfusion® Agentic Blazor UI Builder Skill Works
+## How the Syncfusion Agentic Blazor UI Builder Skill Works
 
 The skill follows an 8-stage workflow:
 
 1. **Intent Analysis**: Parses your prompt to identify component types and the high-level layout.
 2. **Project Detection**: Detects the project framework, Blazor project type, and existing CSS framework, and asks you to confirm the settings. If no project exists, it offers to create one.
-3. **Layout Analysis and Component Mapping**: Maps your intent to Syncfusion® components and asks you to confirm the selection.
+3. **Layout Analysis and Component Mapping**: Maps your intent to Syncfusion components and asks you to confirm the selection.
 4. **Theming and Design System**: Loads the theming guidelines and confirms your design choices:
    - CSS framework (Tailwind, Bootstrap, Material, or Greenfield for a custom design system)
-   - Syncfusion® theme (Fluent 2, Tailwind3, Bootstrap5, or Material3)
+   - Syncfusion theme (Fluent 2, Tailwind3, Bootstrap5, or Material3)
    - Light or dark mode
    - Core design basics such as colors, spacing, typography, and responsiveness
 5. **Code Generation**: Produces Blazor `.razor` components and styling.
-6. **Dependencies**: Identifies the required NuGet packages and installs them with `dotnet add package`. It also registers Syncfusion® services in `Program.cs` and adds the `@using` directives to `_Imports.razor`.
+6. **Dependencies**: Identifies the required NuGet packages and installs them with `dotnet add package`. It also registers Syncfusion services in `Program.cs` and adds the `@using` directives to `_Imports.razor`.
 7. **Validation**: Checks the generated code for accessibility, security, performance, and responsiveness, and fixes issues where possible. It reports a pass or fail result.
-8. **Code Insertion**: Adds page components to `Components/Pages/` and reusable components to `Components/Shared/`. It adds the Syncfusion® theme and script references alongside your existing ones, then runs `dotnet build` to check the result.
+8. **Code Insertion**: Adds page components to `Components/Pages/` and reusable components to `Components/Shared/`. It adds the Syncfusion theme and script references alongside your existing ones, then runs `dotnet build` to check the result.
 
-> The assistant completes most stages automatically and asks for your confirmation at the decision points. If a build error occurs, the agent consults the matching component skill to fix it instead of replacing Syncfusion® components with plain HTML.
+> The assistant completes most stages automatically and asks for your confirmation at the decision points. If a build error occurs, the agent consults the matching component skill to fix it instead of replacing Syncfusion components with plain HTML.
 
 ### When to use the agent
 
-Use the `syncfusion-blazor-ui-builder` agent to build a complete page, form, or dashboard that needs design decisions. For a single-component question, such as configuring one component or fixing one component issue, the agent directs you to the matching [component skill](https://blazor.syncfusion.com/documentation/skills) instead. If you request a component that is not in the Syncfusion® Blazor library, the agent asks whether to check the documentation, suggest an alternative, or get more details.
+Use the `syncfusion-blazor-ui-builder` agent to build a complete page, form, or dashboard that needs design decisions. For a single-component question, such as configuring one component or fixing one component issue, the agent directs you to the matching [component skill](https://blazor.syncfusion.com/documentation/skills) instead. If you request a component that is not in the Syncfusion Blazor library, the agent asks whether to check the documentation, suggest an alternative, or get more details.
 
 ### Default theme
 
@@ -190,22 +190,22 @@ Follow these guidelines to get the best results:
 
 - **Theme is not applied or looks different from expected**: If you expected a different theme, name it in your prompt or choose it when the skill asks for design decisions. Confirm that the `Syncfusion.Blazor.Themes` NuGet package is installed and that the theme stylesheet reference was added to your project. See [Themes in Blazor](https://blazor.syncfusion.com/documentation/appearance/themes).
 
-- **Package or build errors after generation**: Confirm that all `Syncfusion.Blazor.*` packages in the project use the same version, and run `dotnet restore`. See [Install Syncfusion® Blazor packages](https://blazor.syncfusion.com/documentation/nuget-packages).
+- **Package or build errors after generation**: Confirm that all `Syncfusion.Blazor.*` packages in the project use the same version, and run `dotnet restore`. See [Install Syncfusion Blazor packages](https://blazor.syncfusion.com/documentation/nuget-packages).
 
-- **Component not rendering**: Retry generation and name the component in your prompt. Ensure the required Syncfusion® packages, themes, and scripts are configured in your project.
+- **Component not rendering**: Retry generation and name the component in your prompt. Ensure the required Syncfusion packages, themes, and scripts are configured in your project.
 
 - **Syncfusion® license banner appears**: Register your license key in the application. See [Syncfusion® license key registration](https://blazor.syncfusion.com/documentation/getting-started/license-key/how-to-register-in-an-application).
 
 ## FAQ
 
 **Which agents and IDEs are supported?**
-Any AI agent or IDE that supports Agent Skills and reads local skill files, such as Syncfusion® Code Studio, Visual Studio Code, and Cursor.
+Any AI agent or IDE that supports Agent Skills and reads local skill files, such as Syncfusion BoldCreate, Visual Studio Code, and Cursor.
 
 **Are skills loaded automatically?**
 Generally yes. The `syncfusion-blazor-ui-builder` agent uses the skill files installed in your project. You only need to select the agent from the Agent dropdown to start the workflow.
 
 **Can I customize the generated styles?**
-Yes. You can choose Tailwind, Bootstrap, Material, or a custom design system, and pick a Syncfusion® theme during the theming stage. Fluent 2 Light is used when you do not choose one. The generated code is regular Blazor markup and CSS that you can edit afterward.
+Yes. You can choose Tailwind, Bootstrap, Material, or a custom design system, and pick a Syncfusion theme during the theming stage. Fluent 2 Light is used when you do not choose one. The generated code is regular Blazor markup and CSS that you can edit afterward.
 
 **Does it modify files automatically?**
 Generally yes, after you confirm the design. The skill asks for confirmation at its decision points, including component selection, design choices, and validation results. It then adds the generated files, installs the required NuGet packages, and updates `Program.cs` and `_Imports.razor`. Depending on your agent's permission settings, the agent may also ask before it runs commands or writes files.
@@ -216,8 +216,8 @@ Run the same `apm install` command again from the project root. To refresh the i
 ## See also
 
 - [Blazor Agent Skills](https://blazor.syncfusion.com/documentation/skills)
-- [Syncfusion® Blazor MCP Server](https://blazor.syncfusion.com/documentation/mcp)
+- [Syncfusion Blazor MCP Server](https://blazor.syncfusion.com/documentation/mcp)
 - [Blazor UI Builder on GitHub](https://github.com/syncfusion/blazor-ui-builder)
-- [Syncfusion® Blazor components](https://www.syncfusion.com/blazor-components)
+- [Syncfusion Blazor components](https://www.syncfusion.com/blazor-components)
 - [Agent Skills standard](https://agentskills.io/home)
 - [Agent Package Manager](https://microsoft.github.io/apm/quickstart/)
