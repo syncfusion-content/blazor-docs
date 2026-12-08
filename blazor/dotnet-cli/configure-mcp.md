@@ -144,4 +144,5 @@ No. Setup writes the client configuration and installs the required tool, but do
 ## See also
 
 * [AI skills installation](/blazor/dotnet-cli/install-skills)
+* [License activation](/blazor/dotnet-cli/licensing)
 * [Syncfusion Blazor MCP server](https://blazor.syncfusion.com/documentation/mcp)
