@@ -81,4 +81,5 @@ No. Skills installation requires no Syncfusion<sup>®</sup> account, API key, or
 ## See also
 
 * [MCP configuration](/blazor/dotnet-cli/configure-mcp)
+* [License activation](/blazor/dotnet-cli/licensing)
 * [Blazor Agent Skills for AI Assistants](https://blazor.syncfusion.com/documentation/skills)
