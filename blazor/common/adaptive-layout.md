@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Adaptive Layout in Blazor Components | Syncfusion
-description: Learn how Syncfusion Blazor components adapt layouts for desktop, tablet, and mobile devices.
+description: Learn how Syncfusion Blazor components automatically adapt their layouts across desktop, tablet, and mobile devices to deliver responsive and consistent user experiences.
 platform: Blazor
 control: Common
 documentation: ug
@@ -28,7 +28,7 @@ Choose the approach that matches the component and application requirements. For
 
 ## Component adaptive layout documentation
 
-The following table provides links to componentspecific adaptive layout documentation.
+The following table provides links to component specific adaptive layout documentation.
 
 | Component | Adaptive layout support | Documentation |
 |---|---|---|
