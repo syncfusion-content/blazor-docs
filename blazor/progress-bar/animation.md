@@ -47,6 +47,7 @@ Bind `Enable` to a boolean field so users or application settings can turn anima
 
 ```cshtml
 @using Syncfusion.Blazor.ProgressBar
+@using Syncfusion.Blazor.Buttons
 
 <label>
     <SfCheckBox @bind-Checked="IsAnimationEnabled" />
@@ -78,6 +79,7 @@ Call `RefreshAsync()` on the `SfProgressBar` reference when you want to replay t
 
 ```cshtml
 @using Syncfusion.Blazor.ProgressBar
+@using Syncfusion.Blazor.Buttons
 
 <SfProgressBar @ref="ProgressRef" Type="ProgressType.Linear" Value="85" Height="60" ShowProgressValue="true">
     <ProgressBarAnimation Enable="true" Duration="1500" Delay="0"></ProgressBarAnimation>
@@ -106,6 +108,7 @@ This sample simulates staged file upload progress with smooth `600ms` transition
 
 ```cshtml
 @using Syncfusion.Blazor.ProgressBar
+@using Syncfusion.Blazor.Buttons
 
 <SfProgressBar Type="ProgressType.Linear" Value="@UploadPercent" Height="60" ShowProgressValue="true">
     <ProgressBarAnimation Enable="true" Duration="600" Delay="0"></ProgressBarAnimation>
@@ -127,7 +130,6 @@ This sample simulates staged file upload progress with smooth `600ms` transition
         foreach (var step in steps)
         {
             UploadPercent = step;
-            StateHasChanged();
             await Task.Delay(700);
         }
 
@@ -143,14 +145,6 @@ This sample simulates staged file upload progress with smooth `600ms` transition
 ### File Upload Progress
 
 As chunks finish uploading, the progress bar animates smoothly between `10%`, `25%`, `55%`, `80%`, and `100%` so users see continuous forward motion.
-
-### Software Installation Wizard
-
-Multi-step installers use a short animation duration (for example, `500ms`) between installation phases to keep the UI responsive without slowing down feedback.
-
-### Data Migration Dashboard
-
-Long-running backend jobs poll progress every few seconds and animate each increment to avoid jarring visual jumps.
 
 ### Task Completion Summary
 

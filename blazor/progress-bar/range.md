@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Blazor ProgressBar Range Examples | Syncfusion®
-description: Learn how to configure value bounds and color ranges in Blazor ProgressBar using Minimum, Maximum, and ProgressBarRangeCollection.
+description: Learn how to configure value bounds and color ranges in Blazor ProgressBar using Minimum, Maximum, ProgressBarRangeColors and ProgressBarRangeColor.
 platform: Blazor
 control: ProgressBar
 documentation: ug
@@ -24,7 +24,7 @@ The following example sets custom `Minimum` and `Maximum` bounds on a linear Pro
 
 ## Dynamic range generation
 
-In configuration-driven dashboards, you can generate `ProgressBarRange` items from a C# collection using `@foreach`.
+In configuration-driven dashboards, you can generate `ProgressBarRangeColor` items from a C# collection using `@foreach`.
 
 ```cshtml
 @using Syncfusion.Blazor.ProgressBar
@@ -142,23 +142,12 @@ This sample simulates live server CPU polling and updates the ProgressBar color 
 
 ## Real-World Usage Scenarios
 
-### Server Health Monitoring
-
-Operations dashboards track CPU or memory utilization against clear operational thresholds:
-- `0–50%`: Healthy (Green)
-- `51–80%`: Warning (Orange)
-- `81–100%`: Critical (Red)
-
 ### Project Completion Tracker
 
 Project management tools group milestone progress into status bands:
 - `0–30%`: Not Started / Early Stage
 - `31–70%`: In Progress
 - `71–100%`: Near Completion / Completed
-
-### Disk Storage Capacity
-
-Storage monitors alert administrators before volumes run out of space by switching from blue to amber at `75%` and red at `90%`.
 
 ### Student Grade Tracker
 
