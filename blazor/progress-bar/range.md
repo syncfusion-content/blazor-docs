@@ -63,6 +63,8 @@ In configuration-driven dashboards, you can generate `ProgressBarRangeColor` ite
 
 You can bind `Value` to an input control so users can test how the ProgressBar transitions across ranges in real time.
 
+> This example uses `SfSlider`, which requires the [Syncfusion.Blazor.Inputs](https://www.nuget.org/packages/Syncfusion.Blazor.Inputs) NuGet package.
+
 ```cshtml
 @using Syncfusion.Blazor.ProgressBar
 @using Syncfusion.Blazor.Inputs
