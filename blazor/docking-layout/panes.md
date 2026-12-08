@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Panes in Blazor Docking Layout Component | Syncfusion
-description: Learn how to define panes, set their content, size, header template, and permissions in the Syncfusion Blazor Docking Layout component.
+description: Learn how to define panes, set their content, document and tool panes, size, header template, and permissions in the Syncfusion Blazor Docking Layout component.
 platform: Blazor
 control: Docking Layout
 documentation: ug
@@ -19,13 +19,12 @@ Every pane needs a unique `Id`. The `Id` is used by the layout methods and appea
 * `IconCss` sets a CSS class for an icon shown before the title. The icon is hidden from assistive technologies, so the `Title` remains the accessible name.
 
 ```cshtml
-
 @using Syncfusion.Blazor.Layouts
 
 <div style="height:360px;">
     <SfDockingLayout ID="panes-dock">
         <DockingLayoutPanes>
-            <DockingLayoutPane Id="explorer" Title="Explorer" IconCss="e-icons e-folder" Size="220px">
+            <DockingLayoutPane Id="explorer" Title="Explorer" Size="220px">
                 <p>Explorer content</p>
             </DockingLayoutPane>
             <DockingLayoutPane Id="editor" Title="Editor" Size="auto" IsDocument="true">
@@ -34,8 +33,8 @@ Every pane needs a unique `Id`. The `Id` is used by the layout methods and appea
         </DockingLayoutPanes>
     </SfDockingLayout>
 </div>
-
 ```
+[Blazor Docking Layout](./images/panes.png)
 
 Panes are arranged along the `Orientation` of `DockingLayoutPanes`. The default value is `Orientation.Horizontal`, which places panes side by side. Set `Orientation.Vertical` to stack them. To build nested arrangements, use `DockingLayoutSplit` and `DockingLayoutTabGroup`. See [Docking, Tabs, and Drag and Drop](./docking-and-tabs#tab-groups) and [Resizing](./resizing#nested-splits).
 
@@ -50,28 +49,92 @@ Use the layout `RenderMode` property to control what happens to the content of i
 | `Keep` | The content of every pane in a group stays rendered and inactive panes are hidden. Form state is preserved. This is the default value. |
 | `Destroy` | The content of an inactive pane is removed and rendered again when its tab is activated. |
 
-The `RenderMode` property of an individual `DockingLayoutPane` overrides the layout setting for that pane.
+The `RenderMode` property of an individual `DockingLayoutPane` overrides the layout setting for that pane. See [State Management](./state-management#pane-render-mode).
 
-## Document panes
+### ChildContent and ContentRef
 
-Set `IsDocument="true"` to mark a pane as a document pane, such as an editor. The group of the first document pane is rendered with the ARIA `main` role. In the default `Classic` [layout mode](./docking-and-tabs#layout-modes), the document area is kept in the layout and the last document pane cannot be closed or floated.
+A pane gets its content from `ChildContent`. Content written directly inside the `DockingLayoutPane` tag is the `ChildContent`, so the two panes below are equivalent.
+
+```cshtml
+@using Syncfusion.Blazor.Layouts
+
+<SfDockingLayout ID="content-dock" Height="300px">
+    <DockingLayoutPanes>
+        <DockingLayoutPane Id="output" Title="Output" Size="220px">
+            <p>Build succeeded.</p>
+        </DockingLayoutPane>
+        <DockingLayoutPane Id="problems" Title="Problems" Size="auto" IsDocument="true">
+            <ChildContent>
+                <p>No problems.</p>
+            </ChildContent>
+        </DockingLayoutPane>
+    </DockingLayoutPanes>
+</SfDockingLayout>
+```
+
+`ContentRef` is an optional name for the content of a pane, for example `ContentRef="output"`. `ChildContent` is the markup that is rendered. `ContentRef` is only a name and holds no markup. Keep the name stable between releases of your app.
+
+| Property | Holds | Rendered |
+| --- | --- | --- |
+| `ChildContent` | The markup of the pane. | Yes |
+| `ContentRef` | A name for the content. | No |
+
+N> A saved layout is loaded against the panes that are declared in markup or added with `AddPaneAsync`, and the content of those panes is rendered. A layout that names a pane `Id` that is not declared is rejected and triggers `OnLoadFailed`. See [State Management](./state-management#load-a-layout).
+
+## Document panes and tool panes
+
+Panes are of two kinds:
+
+| Kind | How to declare | Typical use |
+| --- | --- | --- |
+| Document pane | `IsDocument="true"` | The main working content, such as an editor or a report. |
+| Tool pane | `IsDocument="false"` (default) | Supporting content around the documents, such as an explorer, an output window, or properties. |
+
+The group of the first document pane is rendered with the ARIA `main` role, and the other groups with the `group` role. In the default `Classic` [layout mode](./docking-and-tabs#layout-modes), the document area is kept in the layout:
+
+* The last document pane cannot be closed, floated, or auto-hidden.
+* A document pane can only be tabbed with other document panes, and a tool pane only with other tool panes. The center drop zone is disabled otherwise.
+
+In `Free` mode, these rules do not apply.
+
+```cshtml
+@using Syncfusion.Blazor.Layouts
+
+
+<SfDockingLayout ID="kinds-dock" Height="300px">
+    <DockingLayoutPanes>
+        <DockingLayoutPane Id="explorer" Title="Explorer" Size="200px"><p>Tool pane</p></DockingLayoutPane>
+        <DockingLayoutPane Id="page1" Title="Page 1" Size="auto" IsDocument="true"><p>Document pane</p></DockingLayoutPane>
+        <DockingLayoutPane Id="page2" Title="Page 2" IsDocument="true"><p>Document pane</p></DockingLayoutPane>
+    </DockingLayoutPanes>
+</SfDockingLayout>
+```
+{% previewsample "xxxx" backgroundimage "[Blazor Docking Layout](xxxx)" %}
 
 ## Header template
 
 Use `HeaderTemplate` to replace the tab header text with your own markup.
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
 
-<DockingLayoutPane Id="explorer" Title="Explorer" Size="220px">
-    <HeaderTemplate>
-        <span>Explorer <small>(tools)</small></span>
-    </HeaderTemplate>
-    <ChildContent>
-        <p>Explorer content</p>
-    </ChildContent>
-</DockingLayoutPane>
-
+<SfDockingLayout ID="header-dock" Height="300px">
+    <DockingLayoutPanes>
+        <DockingLayoutPane Id="explorer" Title="Explorer" Size="220px">
+            <HeaderTemplate>
+                <span>Explorer <small>(tools)</small></span>
+            </HeaderTemplate>
+            <ChildContent>
+                <p>Explorer content</p>
+            </ChildContent>
+        </DockingLayoutPane>
+        <DockingLayoutPane Id="editor" Title="Editor" Size="auto" IsDocument="true">
+            <p>Editor content</p>
+        </DockingLayoutPane>
+    </DockingLayoutPanes>
+</SfDockingLayout>
 ```
+[Blazor Docking Layout](./images/template.png)
 
 ## Pane sizing
 

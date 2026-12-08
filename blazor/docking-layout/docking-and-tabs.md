@@ -20,17 +20,18 @@ The `LayoutMode` property decides how strictly the layout protects its structure
 | `Classic` | Keeps a central document area. Drop zones that would break this rule are disabled (greyed out), and the last document pane cannot be closed or floated. This is the default value. |
 | `Free` | Does not restrict where panes are docked. |
 
-Mark the panes that form the central area with `IsDocument="true"`. See [Panes](./panes#document-panes).
+Mark the panes that form the central area with `IsDocument="true"`. See [Panes](./panes#document-panes-and-tool-panes).
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
+
 
 <SfDockingLayout ID="free-dock" LayoutMode="DockingMode.Free" Height="300px">
     <DockingLayoutPanes>
-        <DockingLayoutPane Id="a" Title="A"><p>A</p></DockingLayoutPane>
-        <DockingLayoutPane Id="b" Title="B"><p>B</p></DockingLayoutPane>
+        <DockingLayoutPane Id="a" Title="Pane A"><p>A</p></DockingLayoutPane>
+        <DockingLayoutPane Id="b" Title="Pane B"><p>B</p></DockingLayoutPane>
     </DockingLayoutPanes>
 </SfDockingLayout>
-
 ```
 
 ## Dock positions
@@ -52,6 +53,20 @@ Drag a tab onto another pane. A drop guide shows the possible drop zones:
 
 Press <kbd>Escape</kbd> while dragging to cancel the drag.
 
+### Drop indicators
+
+While a pane is dragged, the layout shows indicators that tell where the pane will land:
+
+* A highlighted preview rectangle covers the area that the dragged pane will take after the drop.
+* The active tile of the drop guide is highlighted. A tile that is not allowed for the dragged pane is disabled, for example the center tile of a document group for a tool pane in `Classic` mode.
+* A line between tabs shows the new tab position when a tab is reordered inside its group.
+
+A drop outside any zone, or a drop after <kbd>Escape</kbd>, leaves the layout unchanged, and `OnDragStop` reports `Cancelled`.
+
+### Drag with the keyboard
+
+Press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> on a focused tab to start the keyboard move mode. Use the left and right arrow keys to select the target pane, the up and down arrow keys to select the zone, <kbd>Enter</kbd> to drop, and <kbd>Escape</kbd> to cancel. See [Accessibility](./accessibility#keyboard-move-mode).
+
 The drop guide is shown by default. Set `EnableDockNavigator` to `false` to hide it. The drop preview is still shown in that case.
 
 ### Restrict dragging and dropping
@@ -65,7 +80,6 @@ The drop guide is shown by default. Set `EnableDockNavigator` to `false` to hide
 Use the `OnDragStart` event to stop a drag and the `OnDrop` event to stop a drop. Set `Cancel` to `true` in the event arguments.
 
 ```cshtml
-
 @using Syncfusion.Blazor.Layouts
 
 <div style="height:420px;">
@@ -101,42 +115,27 @@ Use the `OnDragStart` event to stop a drag and the `OnDrop` event to stop a drop
 
     private void Log(string message) { /* write to your log */ }
 }
-
 ```
 
 During a drag, `TargetId` is the active pane of the group under the pointer. If a handler needs asynchronous work, the layout waits for the time set in `VetoTimeout` (250 ms by default). If the time runs out, the action continues, a late `Cancel` is ignored, and `OnVetoTimeout` is triggered.
-
-### Drag panes between layouts
-
-N> Dragging panes between layouts through the `DragGroup` property is not available in this version.
 
 ## Dock from code
 
 * `DockPaneAsync(id, targetId, position)` docks a pane relative to a target pane. Without a target, it re-docks a floating pane.
 * `MovePaneAsync(id, targetId, position)` moves a pane to a new position relative to a target.
 
-Both methods return `true` when the layout changed, and `false` when an ID is unknown, the pane is not dockable, or an event handler cancelled the operation. The same `OnDrop` and `OnPaneDocked` events are triggered as for a user drag.
+* `ReorderTabAsync(id, index)` changes the tab position of a pane inside its group.
+* `AddPaneAsync(pane, targetId, position)` adds a new pane at a target. See [Dynamic Panes](./dynamic-panes).
 
-```cshtml
-
-<button @onclick="TabExplorerIntoEditor">Tab Explorer into Editor</button>
-<button @onclick="DockOutputLeft">Dock Output left of Editor</button>
-
-@code {
-    private SfDockingLayout dock;
-
-    private async Task TabExplorerIntoEditor() => await dock.DockPaneAsync("explorer", "editor", DockPosition.Center);
-
-    private async Task DockOutputLeft() => await dock.MovePaneAsync("output", "editor", DockPosition.Left);
-}
-
-```
+`DockPaneAsync` and `MovePaneAsync` return `true` when the layout changed, and `false` when an ID is unknown, the pane is not dockable, or an event handler cancelled the operation. The same `OnDrop` and `OnPaneDocked` events are triggered as for a user drag.
 
 ## Tab groups
 
 Panes that are docked at the center of each other share one tab group. Declare a tab group in markup with `DockingLayoutTabGroup`.
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
+
 
 <SfDockingLayout ID="tabs-dock" Height="300px">
     <DockingLayoutPanes>
@@ -147,8 +146,8 @@ Panes that are docked at the center of each other share one tab group. Declare a
         <DockingLayoutPane Id="editor" Title="Editor" Size="auto" IsDocument="true"><p>Editor</p></DockingLayoutPane>
     </DockingLayoutPanes>
 </SfDockingLayout>
-
 ```
+[Blazor Docking Layout](./images/tabgroup.png)
 
 | Property | Description |
 | --- | --- |
@@ -175,15 +174,24 @@ Set `TabOverflow` to decide what happens when tabs do not fit:
 | `Wrap` | Tabs wrap onto additional lines. |
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
 
-<SfDockingLayout ID="strip-dock" TabStripPosition="TabStripPosition.Bottom" TabOverflow="TabOverflow.Menu" Height="300px">
-    <DockingLayoutPanes>
-        <DockingLayoutPane Id="a" Title="A" IsDocument="true"><p>A</p></DockingLayoutPane>
-        <DockingLayoutPane Id="b" Title="B" IsDocument="true"><p>B</p></DockingLayoutPane>
-    </DockingLayoutPanes>
-</SfDockingLayout>
 
+<SfDockingLayout ID="free-layout" Height="300px" Width="100%"
+                     LayoutMode="DockingMode.Free"
+                     TabStripPosition="TabStripPosition.Bottom"
+                     TabOverflow="TabOverflow.Menu">
+        <DockingLayoutPanes Orientation="Orientation.Horizontal">
+            <DockingLayoutTabGroup Id="group-a">
+                <DockingLayoutPane Id="source" Title="Source Control"><ChildContent>Source control content</ChildContent></DockingLayoutPane>
+                <DockingLayoutPane Id="debug" Title="Run and Debug"><ChildContent>Debug content</ChildContent></DockingLayoutPane>
+            </DockingLayoutTabGroup>
+            <DockingLayoutPane Id="editor" Title="Editor"><ChildContent>Editor content</ChildContent></DockingLayoutPane>
+            <DockingLayoutPane Id="output" Title="Output"><ChildContent>Output content</ChildContent></DockingLayoutPane>
+        </DockingLayoutPanes>
+    </SfDockingLayout>
 ```
+[Blazor Docking Layout](./images/tab-strip-position.png)
 
 ## Tab menu
 

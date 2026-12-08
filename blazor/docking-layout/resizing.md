@@ -19,7 +19,6 @@ Docked panes are separated by splitter bars. Users resize neighboring panes by d
 Use `MinSize` and `MaxSize` on a pane to limit resizing. The limit applies along the direction of the split that holds the pane.
 
 ```cshtml
-
 @using Syncfusion.Blazor.Layouts
 
 <div style="height:320px;">
@@ -37,14 +36,14 @@ Use `MinSize` and `MaxSize` on a pane to limit resizing. The limit applies along
         </DockingLayoutPanes>
     </SfDockingLayout>
 </div>
-
 ```
-
 ## Live resize
 
 By default, panes resize while the bar is dragged. Set `EnableLiveResize` to `false` to show an outline that follows the pointer, and resize the panes when the pointer is released. Keyboard resizing is not affected.
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
+
 
 <SfDockingLayout ID="outline-dock" EnableLiveResize="false" Height="300px">
     <DockingLayoutPanes>
@@ -52,7 +51,6 @@ By default, panes resize while the bar is dragged. Set `EnableLiveResize` to `fa
         <DockingLayoutPane Id="b" Title="B" Size="auto" IsDocument="true"><p>B</p></DockingLayoutPane>
     </DockingLayoutPanes>
 </SfDockingLayout>
-
 ```
 
 ## Nested splits
@@ -60,6 +58,8 @@ By default, panes resize while the bar is dragged. Set `EnableLiveResize` to `fa
 Use `DockingLayoutSplit` to build rows and columns inside the layout. Each split has an `Orientation`, and can hold panes, tab groups, and other splits. Set `Size`, `MinSize`, and `MaxSize` on a split to size it inside its parent.
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
+
 
 <div style="height:420px;">
     <SfDockingLayout ID="split-dock" LayoutMode="DockingMode.Free">
@@ -75,20 +75,24 @@ Use `DockingLayoutSplit` to build rows and columns inside the layout. Each split
         </DockingLayoutPanes>
     </SfDockingLayout>
 </div>
-
 ```
+[Blazor Docking Layout](./images/nested-splitter.png)
 
 ## Collapse panes
 
 Set `AllowCollapse="true"` on a `DockingLayoutSplit` to show collapse arrows on its splitter bars. An arrow collapses the pane next to it to zero size, and selecting the arrow again restores the previous sizes.
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
 
-<DockingLayoutSplit Orientation="Orientation.Horizontal" AllowCollapse="true">
-    <DockingLayoutPane Id="left" Title="Left" Size="200px"><p>Left</p></DockingLayoutPane>
-    <DockingLayoutPane Id="right" Title="Right" Size="auto"><p>Right</p></DockingLayoutPane>
-</DockingLayoutSplit>
-
+<SfDockingLayout ID="collapse-dock" Height="300px" LayoutMode="DockingMode.Free">
+    <DockingLayoutPanes>
+        <DockingLayoutSplit Orientation="Orientation.Horizontal" AllowCollapse="true">
+            <DockingLayoutPane Id="left" Title="Left" Size="200px"><p>Left</p></DockingLayoutPane>
+            <DockingLayoutPane Id="right" Title="Right" Size="auto"><p>Right</p></DockingLayoutPane>
+        </DockingLayoutSplit>
+    </DockingLayoutPanes>
+</SfDockingLayout>
 ```
 
 ## Resize events

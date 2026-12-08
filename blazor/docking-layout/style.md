@@ -16,36 +16,36 @@ The following content provides the CSS structure that can be used to modify the 
 Use the `CssClass` property to add one or more space-separated class names to the root element. The classes are added after the built-in classes, so a custom rule can override the default styling.
 
 ```cshtml
-
 @using Syncfusion.Blazor.Layouts
 
 <SfDockingLayout ID="styled-dock" CssClass="custom-dock" Height="300px">
     <DockingLayoutPanes>
-        <DockingLayoutPane Id="a" Title="A" Size="200px"><p>A</p></DockingLayoutPane>
-        <DockingLayoutPane Id="b" Title="B" Size="auto" IsDocument="true"><p>B</p></DockingLayoutPane>
+        <DockingLayoutPane Id="a" Title="Pane A" Size="200px"><p>Primary</p></DockingLayoutPane>
+        <DockingLayoutPane Id="b" Title="Pane B" Size="auto" IsDocument="true"><p>Secondary</p></DockingLayoutPane>
     </DockingLayoutPanes>
 </SfDockingLayout>
 
 <style>
     .custom-dock .e-dock-tab.e-active {
-        border-bottom: 2px solid red;
+        border-bottom: 4px solid red;
     }
 </style>
-
 ```
+[Blazor Docking Layout](./images/custom-css.png)
 
 ## Add HTML attributes
 
 Any attribute that does not match a parameter, such as `data-test` or `title`, is added to the root element.
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
+
 
 <SfDockingLayout ID="attr-dock" data-test="main-dock" title="Workspace" Height="300px">
     <DockingLayoutPanes>
         <DockingLayoutPane Id="a" Title="A" IsDocument="true"><p>A</p></DockingLayoutPane>
     </DockingLayoutPanes>
 </SfDockingLayout>
-
 ```
 
 ## CSS class reference
@@ -66,6 +66,30 @@ Any attribute that does not match a parameter, such as `data-test` or `title`, i
 | `.e-dock-float` | A floating panel. Its parts are `.e-dock-float-header` and `.e-dock-float-body`. |
 | `.e-dock-rail` | The rail that holds auto-hidden pane tabs. Each tab is `.e-dock-rail-tab`. |
 | `.e-dock-flyout` | The flyout of an auto-hidden pane. Its parts are `.e-dock-flyout-header` and `.e-dock-flyout-body`. |
+
+## Themes
+
+The Docking Layout is styled by the theme stylesheet of Syncfusion Blazor components. Reference one theme file in your app, and the layout, its tabs, splitter bars, drop guide, flyouts, and menus use it.
+
+| Theme | Stylesheet |
+| --- | --- |
+| Fluent 2 | `_content/Syncfusion.Blazor.Themes/fluent2.css` |
+| Fluent 2 dark | `_content/Syncfusion.Blazor.Themes/fluent2-dark.css` |
+| Fluent 2 high contrast | `_content/Syncfusion.Blazor.Themes/fluent2-highcontrast.css` |
+| Material 3 | `_content/Syncfusion.Blazor.Themes/material3.css` |
+| Material 3 dark | `_content/Syncfusion.Blazor.Themes/material3-dark.css` |
+| Bootstrap 5.3 | `_content/Syncfusion.Blazor.Themes/bootstrap5.3.css` |
+| Bootstrap 5.3 dark | `_content/Syncfusion.Blazor.Themes/bootstrap5.3-dark.css` |
+| Tailwind 3 | `_content/Syncfusion.Blazor.Themes/tailwind3.css` |
+| Tailwind 3 dark | `_content/Syncfusion.Blazor.Themes/tailwind3-dark.css` |
+
+```html
+
+<link href="_content/Syncfusion.Blazor.Themes/fluent2.css" rel="stylesheet" />
+
+```
+
+To customize a theme, add your own rules after the theme stylesheet, and scope them with the `CssClass` property as shown in [Add a custom class](#add-a-custom-class). For the full list of themes and the Theme Studio, see [Themes in Syncfusion Blazor components](https://blazor.syncfusion.com/documentation/appearance/themes).
 
 ## Right-to-left
 

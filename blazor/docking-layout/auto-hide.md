@@ -16,11 +16,10 @@ Auto-hide collapses a pane to a tab on one edge of the layout to save space. Whe
 Users can auto-hide a pane by using the pin button in the pane header or by choosing **Auto Hide** in the tab menu. From code, call `AutoHidePaneAsync` with the pane `Id`. The optional `DockEdge` argument (`Start`, `End`, `Top`, or `Bottom`) selects the edge of the layout where the pane collapses. The method returns `true` when the pane was auto-hidden.
 
 ```cshtml
-
 @using Syncfusion.Blazor.Layouts
 
-<button @onclick="HideOutput">Auto-hide Output at the bottom</button>
-<button @onclick="PinOutput">Pin Output</button>
+<button @onclick="HideOutput" class="e-btn e-primary">Auto-hide Output at the bottom</button>
+<button @onclick="PinOutput" class="e-btn">Pin Output</button>
 
 <div style="height:400px;">
     <SfDockingLayout @ref="dock" ID="autohide-dock">
@@ -45,7 +44,6 @@ Users can auto-hide a pane by using the pin button in the pane header or by choo
 
     private async Task PinOutput() => await dock.PinPaneAsync("output");
 }
-
 ```
 
 N> The last document pane in `Classic` [layout mode](./docking-and-tabs#layout-modes) cannot be auto-hidden.
@@ -89,8 +87,10 @@ Pin an auto-hidden pane with the pin button in its flyout, or call `PinPaneAsync
 | `OnAutoHideChanged` | Triggers after the change. `IsPinned` is `true` after a pin and `false` after an auto-hide. `Edge` holds the edge. |
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
 
-<SfDockingLayout ID="autohide-events"
+
+<SfDockingLayout Height="300px" ID="autohide-events"
                  OnAutoHideChanging="@(args => args.Cancel = args.PaneId == "editor")"
                  OnAutoHideChanged="@(args => Log($"{args.PaneId} pinned: {args.IsPinned}, edge: {args.Edge}"))">
     <DockingLayoutPanes>
@@ -102,9 +102,7 @@ Pin an auto-hidden pane with the pin button in its flyout, or call `PinPaneAsync
 @code {
     private void Log(string message) { /* write to your log */ }
 }
-
 ```
-
 ## See also
 
 * [Panes in Blazor Docking Layout](./panes)

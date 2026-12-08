@@ -16,11 +16,10 @@ Panes declared in markup form the initial layout. The Docking Layout also lets y
 Use the `AddPaneAsync` method to add a pane. Pass a `PaneModel` that describes the pane, the `Id` of the target pane, and a `DockPosition` that tells where to place the new pane relative to the target. The default position is `DockPosition.Center`, which adds the pane as a tab of the target. The method returns `true` when the pane is added.
 
 ```cshtml
-
 @using Syncfusion.Blazor.Layouts
 
-<button @onclick="AddNotes">Add Notes</button>
-<button @onclick="RemoveNotes">Remove Notes</button>
+<button class="e-btn" @onclick="AddNotes">Add Notes</button>
+<button class="e-btn" @onclick="RemoveNotes">Remove Notes</button>
 
 <div style="height:360px;">
     <SfDockingLayout @ref="dock" ID="dynamic-dock" OnPaneAdded="@(args => Log($"added {args.PaneId}"))" OnPaneRemoved="@(args => Log($"removed {args.PaneId}"))">
@@ -50,8 +49,8 @@ Use the `AddPaneAsync` method to add a pane. Pass a `PaneModel` that describes t
 
     private void Log(string message) { /* write to your log */ }
 }
-
 ```
+[Blazor Docking Layout](./images/add-pane.gif)
 
 The `PaneModel` class has the same options as the `DockingLayoutPane` component, such as `Id`, `Title`, `IconCss`, `IsDocument`, `Size`, `MinSize`, `MaxSize`, `AllowClose`, `AllowDock`, `AllowFloat`, `AllowMaximize`, `AllowAutoHide`, `IsLocked`, `ChildContent`, and `HeaderTemplate`. See [Panes](./panes).
 
@@ -77,14 +76,21 @@ N> A pane declared in markup comes back when the parent component re-renders its
 Call `RefreshAsync` to re-render the layout after your own component state changed, for example when the content of a pane depends on data that changed outside the layout.
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
 
 <button @onclick="Refresh">Refresh</button>
+
+<SfDockingLayout @ref="dock" ID="refresh-dock" Height="300px">
+    <DockingLayoutPanes>
+        <DockingLayoutPane Id="clock" Title="Clock" Size="220px"><p>@DateTime.Now.ToLongTimeString()</p></DockingLayoutPane>
+        <DockingLayoutPane Id="editor" Title="Editor" Size="auto" IsDocument="true"><p>Editor</p></DockingLayoutPane>
+    </DockingLayoutPanes>
+</SfDockingLayout>
 
 @code {
     private SfDockingLayout dock;
     private async Task Refresh() => await dock.RefreshAsync();
 }
-
 ```
 
 ## See also

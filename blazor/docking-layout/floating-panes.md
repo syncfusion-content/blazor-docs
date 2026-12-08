@@ -21,12 +21,11 @@ Users can float a pane in either of the following ways:
 To float a pane from code, call the `FloatPaneAsync` method with the pane `Id`. The optional second argument sets the initial bounds. The method returns `true` when the pane floated.
 
 ```cshtml
-
 @using Syncfusion.Blazor.Layouts
 
-<button @onclick='() => dock.FloatPaneAsync("output")'>Float Output</button>
-<button @onclick='() => dock.FloatPaneAsync("explorer", new FloatingBounds { Left = 40, Top = 40, Width = 300, Height = 200 })'>Float Explorer at 40,40</button>
-<button @onclick='() => dock.DockPaneAsync("output")'>Dock Output back</button>
+<button class="e-btn" @onclick='() => dock.FloatPaneAsync("output")'>Float Output</button>
+<button class="e-btn" @onclick='() => dock.FloatPaneAsync("explorer", new FloatingBounds { Left = 40, Top = 40, Width = 300, Height = 200 })'>Float Explorer at 40,40</button>
+<button class="e-btn" @onclick='() => dock.DockPaneAsync("output")'>Dock Output back</button>
 
 <div style="height:400px;">
     <SfDockingLayout @ref="dock" ID="floating-dock">
@@ -47,8 +46,9 @@ To float a pane from code, call the `FloatPaneAsync` method with the pane `Id`. 
 @code {
     private SfDockingLayout dock;
 }
-
 ```
+
+[Blazor Docking Layout](./images/float-pane.gif)
 
 N> In the default `Classic` [layout mode](./docking-and-tabs#layout-modes), the last document pane cannot be floated.
 
@@ -60,17 +60,33 @@ The position and size of a floating pane are described by the `FloatingBounds` c
 * Use `SetFloatingBoundsAsync` to move or resize a floating pane.
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
 
+<button @onclick="FloatOutput">Float Output</button>
 <button @onclick="ReadBounds">Read Output bounds</button>
 <button @onclick="MoveOutput">Move Output</button>
+<p>@boundsText</p>
+
+<div style="height:400px;">
+    <SfDockingLayout @ref="dock" ID="bounds-dock">
+        <DockingLayoutPanes>
+            <DockingLayoutPane Id="editor" Title="Editor" Size="auto" IsDocument="true"><p>Editor</p></DockingLayoutPane>
+            <DockingLayoutPane Id="output" Title="Output" Size="240px"><p>Output</p></DockingLayoutPane>
+        </DockingLayoutPanes>
+    </SfDockingLayout>
+</div>
 
 @code {
     private SfDockingLayout dock;
+    private string boundsText = string.Empty;
+
+    private async Task FloatOutput() => await dock.FloatPaneAsync("output");
 
     private async Task ReadBounds()
     {
         FloatingBounds bounds = await dock.GetFloatingBoundsAsync("output");
         // bounds is null when the pane is not floating.
+        boundsText = bounds is null ? "Output is not floating." : $"Left {bounds.Left}, Top {bounds.Top}, Width {bounds.Width}, Height {bounds.Height}";
     }
 
     private async Task MoveOutput()
@@ -78,7 +94,6 @@ The position and size of a floating pane are described by the `FloatingBounds` c
         await dock.SetFloatingBoundsAsync("output", new FloatingBounds { Left = 60, Top = 60, Width = 360, Height = 240 });
     }
 }
-
 ```
 
 ## Maximize and restore
@@ -89,11 +104,25 @@ A pane can be maximized so it fills the layout. A floating panel has a maximize 
 * `RestorePaneAsync` returns it to its previous size.
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
 
-<button @onclick='() => dock.MaximizePaneAsync("output")'>Maximize Output</button>
-<button @onclick='() => dock.RestorePaneAsync("output")'>Restore Output</button>
+<button class="e-btn" @onclick='() => dock.MaximizePaneAsync("output")'>Maximize Output</button>
+<button class="e-btn" @onclick='() => dock.RestorePaneAsync("output")'>Restore Output</button>
 
+<div style="height:400px;">
+    <SfDockingLayout @ref="dock" ID="maximize-dock">
+        <DockingLayoutPanes>
+            <DockingLayoutPane Id="editor" Title="Editor" Size="auto" IsDocument="true"><p>Editor</p></DockingLayoutPane>
+            <DockingLayoutPane Id="output" Title="Output" Size="240px"><p>Output</p></DockingLayoutPane>
+        </DockingLayoutPanes>
+    </SfDockingLayout>
+</div>
+
+@code {
+    private SfDockingLayout dock;
+}
 ```
+[Blazor Docking Layout](./images/maximize-pane.gif)
 
 ## Re-dock a floating pane
 
@@ -121,8 +150,10 @@ N> These settings restrict user actions only. The `FloatPaneAsync` and `Maximize
 | `OnPaneRestored` | Triggers after a pane is restored. |
 
 ```cshtml
+@using Syncfusion.Blazor.Layouts
 
-<SfDockingLayout ID="floating-events"
+
+<SfDockingLayout Height="300px" ID="floating-events"
                  OnPaneFloat="@(args => args.Cancel = blockFloat)"
                  OnPaneFloated="@(args => Log($"floated {args.PaneId}"))">
     <DockingLayoutPanes>
@@ -135,7 +166,6 @@ N> These settings restrict user actions only. The `FloatPaneAsync` and `Maximize
     private bool blockFloat = true;
     private void Log(string message) { /* write to your log */ }
 }
-
 ```
 
 ## See also
