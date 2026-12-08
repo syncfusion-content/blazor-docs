@@ -9,7 +9,15 @@ documentation: ug
 
 # Localization in Blazor Mention
 
-The [Blazor Mention](https://www.syncfusion.com/blazor-components/blazor-mention) component supports localization. The Mention component localizes the message shown in the suggestion popup when no items match the typed text. Localization uses the common Syncfusion® Blazor localization infrastructure, in which the component reads its UI strings from a shared resource file (`SfResources.resx`) through the `ISyncfusionStringLocalizer` service.
+The [Blazor Mention](https://www.syncfusion.com/blazor-components/blazor-mention) component supports localization. The Mention component localizes the message shown in the suggestion popup when no items match the typed text.
+
+## Localization Using `.resx`
+
+Resource file (.resx) is used to translate the static text of the Range Slider.
+
+A resource file is an XML file that contains key-value pairs representing localized text. Refer to [Localization](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization?view=aspnetcore-11.0&viewFallbackFrom=aspnetcore-7.0) to learn how to configure and use localization in ASP.NET Core applications.
+
+Add `.resx` file to [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
 
 ## Localization keys
 
@@ -23,8 +31,17 @@ N> Download the default and culture-specific resource files from the [blazor-loc
 
 ## Set up localization
 
-1. Add the default `SfResources.resx` file and the culture-specific files (for example, `SfResources.de.resx`) to the **Resources** folder of the application, and set **Access Modifier** of `SfResources.resx` to **Public**.
-2. Create a class that implements `ISyncfusionStringLocalizer` and returns the `ResourceManager` of `SfResources`.
+In this guide, we used Blazor Web App with **IneteractiveMode** as **Auto**
+
+If you haven’t created your Blazor app yet, follow the [Blazor getting started guide](https://blazor.syncfusion.com/documentation/mention/getting-started-webapp) to create a project.
+
+**Step 1: Adding culture-based .resx files**
+
+Add the default `SfResources.resx` file and the culture-specific files (for example, `SfResources.de.resx`) to the **Resources** folder of the application, and set **Access Modifier** of `SfResources.resx` to **Public**.
+
+**Step 2: Create localization service**
+
+Create a class that implements [ISyncfusionStringLocalizer](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ISyncfusionStringLocalizer.html) and returns the `ResourceManager` of `SfResources`.
 
 {% tabs %}
 
@@ -53,14 +70,27 @@ public class SyncfusionLocalizer : ISyncfusionStringLocalizer
 
 {% endtabs %}
 
-3. Register the localizer and the Syncfusion® Blazor services in the **Program.cs** file.
+**Step 3: Configure `Program.cs`**
+
+* Set the culture of the application
+* Register services: Register the `SyncfusionLocalizer` and Blazor services in `~/Program.cs`.
 
 {% tabs %}
 
 {% highlight c# tabtitle="Program.cs" %}
 
 using Syncfusion.Blazor;
+using BlazorWebApp.Client;
+using System.Globalization;
 
+CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("de-DE");
+CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("de-DE");
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddRazorComponents()
+    .AddInteractiveServerComponents()
+    .AddInteractiveWebAssemblyComponents();
 builder.Services.AddSyncfusionBlazor();
 builder.Services.AddSingleton(typeof(ISyncfusionStringLocalizer), typeof(SyncfusionLocalizer));
 
@@ -68,31 +98,80 @@ builder.Services.AddSingleton(typeof(ISyncfusionStringLocalizer), typeof(Syncfus
 
 {% endtabs %}
 
-4. Set the application culture, for example by using `CultureInfo.DefaultThreadCurrentCulture` and `CultureInfo.DefaultThreadCurrentUICulture` in **Program.cs**. To switch the culture at runtime, see [Dynamically set the culture](https://blazor.syncfusion.com/documentation/common/localization#dynamically-set-the-culture).
+**Step 4: Update project file**
 
-## Customize the strings in a .resx file
-
-Override the text for a key in the culture-specific file. The following example shows the `Mention_NoRecordsTemplate` entry in `SfResources.de.resx`.
+Add the following property to the project file (e.g., LocalizationSample.csproj):
 
 {% tabs %}
 
-{% highlight xml tabtitle="SfResources.de.resx" %}
+{% highlight c# tabtitle=".csproj" %}
 
-<data name="Mention_NoRecordsTemplate" xml:space="preserve">
-  <value>Keine Einträge gefunden</value>
-</data>
+<PropertyGroup>
+    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
+</PropertyGroup>
 
 {% endhighlight %}
 
 {% endtabs %}
 
+**Step 5: Add Mention component**
 
-## Expected behavior
+Open a Razor file and add the Blazor Mention component.
 
-* When the current UI culture has a matching `.resx` file, the component displays the translated strings.
-* When a key is missing from the culture-specific file, the string from the default `SfResources.resx` file (English) is used.
-* The localized message is displayed only when no items match and a [NoRecordsTemplate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.DropDowns.SfMention-1.html) is not defined. A custom template overrides the localized string.
+{% tabs %}
 
-## See also
+{% highlight razor tabtitle="Home.razor" %}
 
-* [Accessibility](./accessibility)
+@page "/"
+@rendermode InteractiveAuto
+@using Syncfusion.Blazor.DropDowns
+
+<div id="commentsMention" contenteditable="true" placeholder="Type @@ and tag country"></div>
+
+<SfMention TItem="Country" DataSource="@Countries" Target="#commentsMention">
+    <ChildContent>
+        <MentionFieldSettings Text="Name"></MentionFieldSettings>
+    </ChildContent>
+</SfMention>
+
+<style>
+
+    #commentsMention {
+        min-height: 100px;
+        border: 1px solid #D7D7D7;
+        width: 600px;
+        font-size: 14px;
+        padding: 8px;
+        border-radius: 4px;
+    }
+
+    div#commentsMention[placeholder]:empty:before {
+        content: attr(placeholder);
+        color: #555;
+    }
+
+</style>
+
+@code {
+
+    public class Country {
+        public string Name { get; set; } = string.Empty;
+    }
+
+    List<Country> Countries = new()
+    {
+
+    };
+
+}
+
+{% endhighlight %}
+
+{% endtabs %}
+
+**Step 6: Run the application**
+
+Run the application using <kbd>Ctrl</kbd>+<kbd>F5</kbd> (Windows) or <kbd>⌘</kbd>+<kbd>F5</kbd> (macOS) to display the Blazor Mention with the selected culture.
+
+![Blazor Localization Mention component](./images/blazor-localization-mention-component.webp)
+

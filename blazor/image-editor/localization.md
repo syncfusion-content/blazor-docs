@@ -9,7 +9,15 @@ documentation: ug
 
 # Localization in Blazor Image Editor
 
-The [Blazor Image Editor](https://www.syncfusion.com/blazor-components/blazor-image-editor) component supports localization. The Image Editor localizes toolbar and tooltip text, annotation, crop, filter, finetune, frame, resize, redact and save dialog labels, and messages. Localization uses the common Syncfusion® Blazor localization infrastructure, in which the component reads its UI strings from a shared resource file (`SfResources.resx`) through the `ISyncfusionStringLocalizer` service.
+The [Blazor Image Editor](https://www.syncfusion.com/blazor-components/blazor-image-editor) component supports localization. The Image Editor localizes toolbar and tooltip text, annotation, crop, filter, finetune, frame, resize, redact and save dialog labels, and messages according to the culture.
+
+## Localization Using `.resx`
+
+Resource file (.resx) is used to translate the static text of the Range Slider.
+
+A resource file is an XML file that contains key-value pairs representing localized text. Refer to [Localization](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization?view=aspnetcore-11.0&viewFallbackFrom=aspnetcore-7.0) to learn how to configure and use localization in ASP.NET Core applications.
+
+Add `.resx` file to [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
 
 ## Localization keys
 
@@ -158,8 +166,17 @@ N> Download the default and culture-specific resource files from the [blazor-loc
 
 ## Set up localization
 
-1. Add the default `SfResources.resx` file and the culture-specific files (for example, `SfResources.de.resx`) to the **Resources** folder of the application, and set **Access Modifier** of `SfResources.resx` to **Public**.
-2. Create a class that implements `ISyncfusionStringLocalizer` and returns the `ResourceManager` of `SfResources`.
+In this guide, we used Blazor Web App with **IneteractiveMode** as **Auto**
+
+If you haven’t created your Blazor app yet, follow the [Blazor getting started guide](https://blazor.syncfusion.com/documentation/image-editor/getting-started-with-web-app) to create a project.
+
+**Step 1: Adding culture-based .resx files**
+
+Add the default `SfResources.resx` file and the culture-specific files (for example, `SfResources.de.resx`) to the **Resources** folder of the application, and set **Access Modifier** of `SfResources.resx` to **Public**.
+
+**Step 2: Create localization service**
+
+Create a class that implements [ISyncfusionStringLocalizer](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ISyncfusionStringLocalizer.html) and returns the `ResourceManager` of `SfResources`.
 
 {% tabs %}
 
@@ -188,14 +205,27 @@ public class SyncfusionLocalizer : ISyncfusionStringLocalizer
 
 {% endtabs %}
 
-3. Register the localizer and the Syncfusion® Blazor services in the **Program.cs** file.
+**Step 3: Configure `Program.cs`**
+
+* Set the culture of the application
+* Register services: Register the `SyncfusionLocalizer` and Blazor services in `~/Program.cs`.
 
 {% tabs %}
 
 {% highlight c# tabtitle="Program.cs" %}
 
 using Syncfusion.Blazor;
+using BlazorWebApp.Client;
+using System.Globalization;
 
+CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("de-DE");
+CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("de-DE");
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddRazorComponents()
+    .AddInteractiveServerComponents()
+    .AddInteractiveWebAssemblyComponents();
 builder.Services.AddSyncfusionBlazor();
 builder.Services.AddSingleton(typeof(ISyncfusionStringLocalizer), typeof(SyncfusionLocalizer));
 
@@ -203,29 +233,74 @@ builder.Services.AddSingleton(typeof(ISyncfusionStringLocalizer), typeof(Syncfus
 
 {% endtabs %}
 
-4. Set the application culture, for example by using `CultureInfo.DefaultThreadCurrentCulture` and `CultureInfo.DefaultThreadCurrentUICulture` in **Program.cs**. To switch the culture at runtime, see [Dynamically set the culture](https://blazor.syncfusion.com/documentation/common/localization#dynamically-set-the-culture).
+**Step 4: Update project file**
 
-## Customize the strings in a .resx file
-
-Override the text for a key in the culture-specific file. The following example shows the `ImageEditor_UndoTooltip` entry in `SfResources.de.resx`.
+Add the following property to the project file (e.g., LocalizationSample.csproj):
 
 {% tabs %}
 
-{% highlight xml tabtitle="SfResources.de.resx" %}
+{% highlight c# tabtitle=".csproj" %}
 
-<data name="ImageEditor_UndoTooltip" xml:space="preserve">
-  <value>Rückgängig</value>
-</data>
+<PropertyGroup>
+    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
+</PropertyGroup>
 
 {% endhighlight %}
 
 {% endtabs %}
 
+**Step 5: Add Image Editor component**
 
-## Expected behavior
+Open a Razor file and add the Blazor Image Editor component.
 
-* When the current UI culture has a matching `.resx` file, the component displays the translated strings.
-* When a key is missing from the culture-specific file, the string from the default `SfResources.resx` file (English) is used.
-* Localized strings are applied to toolbar items, tooltips and dialogs when the editor is rendered, so set the culture before the component loads.
+{% tabs %}
 
-N> Explore the [Blazor Image Editor example](https://blazor.syncfusion.com/demos/image-editor/default-functionalities?theme=fluent2) to see how to render and configure the Image Editor.
+{% highlight razor tabtitle="Home.razor" %}
+
+@page "/"
+@rendermode InteractiveAuto
+
+@using Syncfusion.Blazor.ImageEditor
+@using Syncfusion.Blazor.Navigations
+
+<SfImageEditor @ref="ImageEdit" Toolbar="customToolbarItem" Height="400">
+    <ImageEditorEvents Created="OpenAsync" ToolbarItemClicked="ToolbarItemClicked"></ImageEditorEvents>
+</SfImageEditor>
+
+@code {
+    SfImageEditor ImageEdit;
+    private List<ImageEditorToolbarItemModel> customToolbarItem = new List<ImageEditorToolbarItemModel>()
+    {
+        new ImageEditorToolbarItemModel { Name = "Open" },
+        new ImageEditorToolbarItemModel { Name = "Undo" },
+        new ImageEditorToolbarItemModel { Name = "Redo" },
+        new ImageEditorToolbarItemModel { Name = "Zoom" },
+        new ImageEditorToolbarItemModel { Name = "Annotation" },
+        new ImageEditorToolbarItemModel { Name = "Save" },
+        new ImageEditorToolbarItemModel { Text = "Rotate", TooltipText = "Rotate", Align = ItemAlign.Center }
+    };
+
+    private async void OpenAsync()
+    {
+        await ImageEdit.OpenAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/bridge.png");
+    }
+
+    private async void ToolbarItemClicked(Syncfusion.Blazor.Navigations.ClickEventArgs args)
+    {
+        if (args.Item.Text == "Rotate")
+        {
+            await ImageEdit.RotateAsync(90);
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% endtabs %}
+
+**Step 6: Run the application**
+
+Run the application using <kbd>Ctrl</kbd>+<kbd>F5</kbd> (Windows) or <kbd>⌘</kbd>+<kbd>F5</kbd> (macOS) to display the Blazor Image Editor with the selected culture.
+
+![Blazor Localization Image Editor component](./images/blazor-localization-imageeditor-component.webp)
+

@@ -9,7 +9,15 @@ documentation: ug
 
 # Localization in Blazor Range Slider
 
-The [Blazor Range Slider](https://www.syncfusion.com/blazor-components/blazor-range-slider) component supports localization. The Range Slider localizes the **Increase** and **Decrease** button titles, and formats the tooltip and tick values according to the current culture. Localization uses the common Syncfusion® Blazor localization infrastructure, in which the component reads its UI strings from a shared resource file (`SfResources.resx`) through the `ISyncfusionStringLocalizer` service.
+The [Blazor Range Slider](https://www.syncfusion.com/blazor-components/blazor-range-slider) component supports localization. The Range Slider localizes the **Increase** and **Decrease** button titles, and formats the tooltip and tick values according to the current culture.
+
+## Localization Using `.resx`
+
+Resource file (.resx) is used to translate the static text of the Range Slider.
+
+A resource file is an XML file that contains key-value pairs representing localized text. Refer to [Localization](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization?view=aspnetcore-11.0&viewFallbackFrom=aspnetcore-7.0) to learn how to configure and use localization in ASP.NET Core applications.
+
+Add `.resx` file to [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
 
 ## Localization keys
 
@@ -24,8 +32,17 @@ N> Download the default and culture-specific resource files from the [blazor-loc
 
 ## Set up localization
 
-1. Add the default `SfResources.resx` file and the culture-specific files (for example, `SfResources.de.resx`) to the **Resources** folder of the application, and set **Access Modifier** of `SfResources.resx` to **Public**.
-2. Create a class that implements `ISyncfusionStringLocalizer` and returns the `ResourceManager` of `SfResources`.
+In this guide, we used Blazor Web App with **IneteractiveMode** as **Auto**
+
+If you haven’t created your Blazor app yet, follow the [Blazor getting started guide](https://blazor.syncfusion.com/documentation/range-slider/getting-started-webapp) to create a project.
+
+**Step 1: Adding culture-based .resx files**
+
+Add the default `SfResources.resx` file and the culture-specific files (for example, `SfResources.de.resx`) to the **Resources** folder of the application, and set **Access Modifier** of `SfResources.resx` to **Public**.
+
+**Step 2: Create localization service**
+
+Create a class that implements [ISyncfusionStringLocalizer](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ISyncfusionStringLocalizer.html) and returns the `ResourceManager` of `SfResources`.
 
 {% tabs %}
 
@@ -54,14 +71,27 @@ public class SyncfusionLocalizer : ISyncfusionStringLocalizer
 
 {% endtabs %}
 
-3. Register the localizer and the Syncfusion® Blazor services in the **Program.cs** file.
+**Step 3: Configure `Program.cs`**
+
+* Set the culture of the application
+* Register services: Register the `SyncfusionLocalizer` and Blazor services in `~/Program.cs`.
 
 {% tabs %}
 
 {% highlight c# tabtitle="Program.cs" %}
 
 using Syncfusion.Blazor;
+using BlazorWebApp.Client;
+using System.Globalization;
 
+CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("de-DE");
+CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("de-DE");
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddRazorComponents()
+    .AddInteractiveServerComponents()
+    .AddInteractiveWebAssemblyComponents();
 builder.Services.AddSyncfusionBlazor();
 builder.Services.AddSingleton(typeof(ISyncfusionStringLocalizer), typeof(SyncfusionLocalizer));
 
@@ -69,29 +99,49 @@ builder.Services.AddSingleton(typeof(ISyncfusionStringLocalizer), typeof(Syncfus
 
 {% endtabs %}
 
-4. Set the application culture, for example by using `CultureInfo.DefaultThreadCurrentCulture` and `CultureInfo.DefaultThreadCurrentUICulture` in **Program.cs**. To switch the culture at runtime, see [Dynamically set the culture](https://blazor.syncfusion.com/documentation/common/localization#dynamically-set-the-culture).
+**Step 4: Update project file**
 
-## Customize the strings in a .resx file
-
-Override the text for a key in the culture-specific file. The following example shows the `Slider_IncrementTitle` entry in `SfResources.de.resx`.
+Add the following property to the project file (e.g., LocalizationSample.csproj):
 
 {% tabs %}
 
-{% highlight xml tabtitle="SfResources.de.resx" %}
+{% highlight c# tabtitle=".csproj" %}
 
-<data name="Slider_IncrementTitle" xml:space="preserve">
-  <value>Aumentar</value>
-</data>
+<PropertyGroup>
+    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
+</PropertyGroup>
 
 {% endhighlight %}
 
 {% endtabs %}
 
-Values and ticks are formatted by using the current culture, so the decimal separator changes with the culture (for example, `1,5` for `de-DE`).
+**Step 5: Add Range Slider component**
 
-## Expected behavior
+Open a Razor file and add the Blazor Range Slider component.
 
-* When the current UI culture has a matching `.resx` file, the component displays the translated strings.
-* When a key is missing from the culture-specific file, the string from the default `SfResources.resx` file (English) is used.
-* The `Decrease` and `Increase` titles are applied to the slider buttons, and are visible when [`ShowButtons`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Inputs.SfSlider-1.html) is enabled.
+{% tabs %}
+
+{% highlight razor tabtitle="Home.razor" %}
+
+@page "/"
+@rendermode InteractiveAuto
+@using Syncfusion.Blazor.Inputs
+
+<SfSlider @bind-Value="@value" ShowButtons="true" >
+    <SliderTooltip IsVisible="true" ShowOn="TooltipShowOn.Always" Placement="TooltipPlacement.After"></SliderTooltip>
+</SfSlider>
+
+@code {
+    int value = 30;
+}
+
+{% endhighlight %}
+
+{% endtabs %}
+
+**Step 6: Run the application**
+
+Run the application using <kbd>Ctrl</kbd>+<kbd>F5</kbd> (Windows) or <kbd>⌘</kbd>+<kbd>F5</kbd> (macOS) to display the Blazor Range Slider with the selected culture.
+
+![Blazor Localization Range Slider component](./images/blazor-localization-rangeslider-component.webp)
 
