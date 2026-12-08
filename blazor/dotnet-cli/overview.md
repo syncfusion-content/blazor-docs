@@ -13,10 +13,10 @@ The Syncfusion<sup>®</sup> .NET CLI (`sfdotnet`) is a cross-platform command li
 
 You can use the CLI to perform the following actions:
 
-* Create a Blazor Web App (Server, WebAssembly, or Auto render mode) or a standalone Blazor WebAssembly app, optionally containing generated Syncfusion<sup>®</sup> component demo pages. For details, refer to [Create a Blazor project](/blazor/dotnet-cli/create-project).
-* Add, update, list, and search Syncfusion<sup>®</sup> Blazor NuGet packages in an existing project. For details, refer to [Manage packages](/blazor/dotnet-cli/manage-packages).
-* Configure an official Syncfusion<sup>®</sup> Model Context Protocol (MCP) server for AI coding clients. For details, refer to [MCP configuration](/blazor/dotnet-cli/configure-mcp).
-* Install official Syncfusion<sup>®</sup> component skills for AI agents. For details, refer to [AI skills installation](/blazor/dotnet-cli/install-skills).
+* Create a Blazor Web App (Server, WebAssembly, or Auto render mode) or a standalone Blazor WebAssembly app, optionally containing generated Syncfusion<sup>®</sup> component demo pages. For details, refer to [Create a Blazor project](https://blazor.syncfusion.com/documentation/dotnet-cli/create-project).
+* Add, update, list, and search Syncfusion<sup>®</sup> Blazor NuGet packages in an existing project. For details, refer to [Manage packages](https://blazor.syncfusion.com/documentation/dotnet-cli/manage-packages).
+* Configure an official Syncfusion<sup>®</sup> Model Context Protocol (MCP) server for AI coding clients. For details, refer to [MCP configuration](https://blazor.syncfusion.com/documentation/dotnet-cli/configure-mcp).
+* Install official Syncfusion<sup>®</sup> component skills for AI agents. For details, refer to [AI skills installation](https://blazor.syncfusion.com/documentation/dotnet-cli/install-skills).
 * Generate projects for Blazor, .NET MAUI, WPF, WinForms, and WinUI 3.
 
 This documentation covers the Blazor platform.
@@ -113,14 +113,14 @@ Complete direct commands remain usable without opening the menu. `--no-interacti
 
 | Command | Purpose | For details, refer to |
 | --- | --- | --- |
-| `sfdotnet new blazor` | Create a new Blazor project | [Create a Blazor project](/blazor/dotnet-cli/create-project) |
-| `sfdotnet add blazor <package>` | Add a Syncfusion<sup>®</sup> package to an existing project | [Manage packages](/blazor/dotnet-cli/manage-packages) |
-| `sfdotnet update blazor <package>` | Update a package in an existing project | [Manage packages](/blazor/dotnet-cli/manage-packages) |
-| `sfdotnet list blazor packages` | List available packages in the Blazor package catalog | [Manage packages](/blazor/dotnet-cli/manage-packages) |
-| `sfdotnet list blazor installed` | List installed packages in an existing project | [Manage packages](/blazor/dotnet-cli/manage-packages) |
-| `sfdotnet search blazor <text>` | Search package aliases, IDs, names, and descriptions | [Manage packages](/blazor/dotnet-cli/manage-packages) |
-| `sfdotnet mcp init blazor` | Configure a project-local Syncfusion<sup>®</sup> MCP client | [MCP configuration](/blazor/dotnet-cli/configure-mcp) |
-| `sfdotnet skills install blazor` | Install Syncfusion<sup>®</sup> component skills for AI agents | [AI skills installation](/blazor/dotnet-cli/install-skills) |
+| `sfdotnet new blazor` | Create a new Blazor project | [Create a Blazor project](https://blazor.syncfusion.com/documentation/dotnet-cli/create-project) |
+| `sfdotnet add blazor <package>` | Add a Syncfusion<sup>®</sup> package to an existing project | [Manage packages](https://blazor.syncfusion.com/documentation/dotnet-cli/manage-packages) |
+| `sfdotnet update blazor <package>` | Update a package in an existing project | [Manage packages](https://blazor.syncfusion.com/documentation/dotnet-cli/manage-packages) |
+| `sfdotnet list blazor packages` | List available packages in the Blazor package catalog | [Manage packages](https://blazor.syncfusion.com/documentation/dotnet-cli/manage-packages) |
+| `sfdotnet list blazor installed` | List installed packages in an existing project | [Manage packages](https://blazor.syncfusion.com/documentation/dotnet-cli/manage-packages) |
+| `sfdotnet search blazor <text>` | Search package aliases, IDs, names, and descriptions | [Manage packages](https://blazor.syncfusion.com/documentation/dotnet-cli/manage-packages) |
+| `sfdotnet mcp init blazor` | Configure a project-local Syncfusion<sup>®</sup> MCP client | [MCP configuration](https://blazor.syncfusion.com/documentation/dotnet-cli/configure-mcp) |
+| `sfdotnet skills install blazor` | Install Syncfusion<sup>®</sup> component skills for AI agents | [AI skills installation](https://blazor.syncfusion.com/documentation/dotnet-cli/install-skills) |
 | `sfdotnet info` | Show CLI information | |
 | `sfdotnet help blazor` | Show the Blazor command map and package aliases | |
 | `sfdotnet --version` | Show the CLI version | |

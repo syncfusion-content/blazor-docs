@@ -36,7 +36,7 @@ dotnet new blazor -o BlazorA2UIApp --interactivity Server
 cd BlazorA2UIApp
 ```
 
-For step-by-step instructions on creating a new Blazor App, see [Getting Started with Blazor Web App](../getting-started/blazor-web-app).
+For step-by-step instructions on creating a new Blazor App, see [Getting Started with Blazor Web App](https://blazor.syncfusion.com/documentation/getting-started/blazor-web-app).
 
 ## Install the Syncfusion A2UI Blazor package
 
@@ -327,8 +327,8 @@ Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor components require a val
 
 For instructions on generating and registering a license key, see:
 
-* [Generate a Blazor License Key](../getting-started/license-key/how-to-generate)
-* [Register License Key in a Blazor Application](../getting-started/license-key/how-to-register-in-an-application)
+* [Generate a Blazor License Key](https://blazor.syncfusion.com/documentation/getting-started/license-key/how-to-generate)
+* [Register License Key in a Blazor Application](https://blazor.syncfusion.com/documentation/getting-started/license-key/how-to-register-in-an-application)
 
 ## See also
 

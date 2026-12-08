@@ -13,13 +13,13 @@ The Blazor In-place Editor renders different editor components based on the `Typ
 
 The following table lists the supported editor components and their corresponding `Type` values.
 
-| [AutoComplete](../autocomplete/getting-started)  (`AutoComplete`)        | [TextBox](../textbox/getting-started)  (`Text`)             |
-| [ComboBox](../combobox/getting-started)  (`ComboBox`)              | [DatePicker](../datepicker/getting-started)  (`Date`)        |
-| [MultiSelect](../multiselect-dropdown/getting-started)   (`MultiSelect`)        | [DateTimePicker](../datetime-picker/getting-started)   (`DateTime`)     |
-| [TimePicker](../timepicker/getting-started)   (`Time`)         | [DropDownList](../dropdown-list/getting-started)  (`DropDownList`)      |
-| [DateRangePicker](../daterangepicker/getting-started)   (`DateRange`)       | [MaskedTextBox](../input-mask/getting-started)   (`Mask`)      |
-| [Slider](../range-slider/getting-started)   (`Slider`)             | [NumericTextBox](../numeric-textbox/getting-started)   (`Numeric`)    |
-| [RichTextEditor](../rich-text-editor/getting-started)     (`RichTextEditor`)  |   [ColorPicker](../color-picker/getting-started)    (`Color`)    |
+| [AutoComplete](https://blazor.syncfusion.com/documentation/autocomplete/getting-started)  (`AutoComplete`)        | [TextBox](https://blazor.syncfusion.com/documentation/textbox/getting-started)  (`Text`)             |
+| [ComboBox](https://blazor.syncfusion.com/documentation/combobox/getting-started)  (`ComboBox`)              | [DatePicker](https://help.syncfusion.com/scheduler-sdk/blazor/date-picker/getting-started)  (`Date`)        |
+| [MultiSelect](https://blazor.syncfusion.com/documentation/multiselect-dropdown/getting-started)   (`MultiSelect`)        | [DateTimePicker](https://help.syncfusion.com/scheduler-sdk/blazor/datetime-picker/getting-started)   (`DateTime`)     |
+| [TimePicker](https://help.syncfusion.com/scheduler-sdk/blazor/time-picker/getting-started)   (`Time`)         | [DropDownList](https://blazor.syncfusion.com/documentation/dropdown-list/getting-started)  (`DropDownList`)      |
+| [DateRangePicker](https://help.syncfusion.com/scheduler-sdk/blazor/daterange-picker/getting-started)   (`DateRange`)       | [MaskedTextBox](https://blazor.syncfusion.com/documentation/input-mask/getting-started)   (`Mask`)      |
+| [Slider](https://blazor.syncfusion.com/documentation/range-slider/getting-started)   (`Slider`)             | [NumericTextBox](https://blazor.syncfusion.com/documentation/numeric-textbox/getting-started)   (`Numeric`)    |
+| [RichTextEditor](https://help.syncfusion.com/rich-text-editor-sdk/blazor/rich-text-editor/getting-started)     (`RichTextEditor`)  |   [ColorPicker](https://blazor.syncfusion.com/documentation/color-picker/getting-started)    (`Color`)    |
 
 The following example demonstrates how to render the editor components in the Blazor In-place Editor.
 
