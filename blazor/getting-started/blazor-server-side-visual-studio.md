@@ -3,7 +3,7 @@ layout: post
 title: Getting started with Blazor Server App | Syncfusion
 description: Check out the documentation for getting started with Blazor Components in Visual Studio and much more.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 

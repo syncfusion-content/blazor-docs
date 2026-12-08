@@ -1,9 +1,9 @@
 ---
 layout: post
 title: Getting Started with Blazor Badge in Blazor Web App | Syncfusion®
-description: Learn how to get started with the Syncfusion Blazor Badge control. Explore setup, features, examples, and customization options.
+description: Learn how to get started with the Blazor Badge control in Web App. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: Badge
+control: Badge
 documentation: ug
 ---
 

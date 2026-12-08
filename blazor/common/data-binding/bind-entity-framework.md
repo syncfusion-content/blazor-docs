@@ -3,7 +3,7 @@ layout: post
 title: Bind data from SQL server in Blazor | Syncfusion
 description: Learn how to retrieve data from SQL server, bind it to Blazor DataGrid component using Entity Framework, and perform CRUD operations.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 
@@ -17,7 +17,7 @@ Entity Framework is an open-source object-relational mapper (O/RM) from Microsof
 The following software are needed
 
 * Visual Studio 2022
-* .NET 6.0 or later.
+* .NET 8.0 or later.
 * SQL Server 2019 or later
 
 ## Create the database
@@ -59,7 +59,7 @@ In the next window, provide the project name as LibraryManagement and click Next
 
 ![Give Project name as LibraryManagement in Blazor](../images/project-name.png)
 
-Now, select Target Framework as (.NET 6.0 or .NET 7.0) in the project template and click Create button to create the Blazor Server application.
+Now, select Target Framework in the project template and click Create button to create the Blazor Server application.
 
 ![Create Project in Blazor](../images/create-project.png)
 
