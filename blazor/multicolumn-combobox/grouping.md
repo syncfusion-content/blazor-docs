@@ -21,6 +21,37 @@ In the following example, product names are grouped by their category using the 
 
 {% previewsample "https://blazorplayground.syncfusion.com/embed/BXLftOhUpZaoRSjs?appbar=false&editor=false&result=true&errorlist=false&theme=bootstrap5" backgroundimage "[Blazor MultiColumn ComboBox with Grouping](./images/grouping/blazor_multicolumn_combobox_grouping.gif)" %}
 
+## When to use grouping
+
+Grouping gives users a first filter by eye before they read the column data. Use it when the list is long and each item belongs to one category.
+
+| Need | Use |
+|---|---|
+| Categories plus several columns of detail | MultiColumn ComboBox with `GroupByField` |
+| Categories with one text column | [ComboBox grouping](../combobox/grouping) |
+| Hierarchy deeper than one level | [DropDownTree](../dropdown-tree/getting-started) |
+
+Typical business uses:
+
+| Scenario | Group by | Columns |
+|---|---|---|
+| Employee directory for choosing an approver | `Department` | Name, role, location |
+| Product catalog for building a quote | `Category` | Name, price, availability |
+| Customer list for routing a support ticket | `Region` | Name, tier, account manager |
+| Hospital staff for scheduling | `Specialization` | Name, shift, ward |
+
+Grouping uses one field. Items can have only one group level.
+
+## Related properties
+
+| Property | Type | Description | Example |
+|---|---|---|---|
+| `GroupByField` | `string` | Field that supplies the group header. It must exist on the model. | `GroupByField="Department"` |
+| `DataSource` | `IEnumerable<TItem>` | Items to display. Order them by the group field first. | `DataSource="@Staff"` |
+| `ValueField` | `string` | Field stored in `Value`. Headers never become values. | `ValueField="EmployeeId"` |
+| `TextField` | `string` | Field shown in the input after selection. | `TextField="Name"` |
+| `PopupWidth` | `string` | Width of the popup. | `PopupWidth="600px"` |
+
 ## How grouping works
 
 The component renders one header row for each distinct value of the `GroupByField` field. Items with that value appear under the header. Group headers are labels only, so users cannot select them, and `Value` is always taken from `ValueField`.
@@ -38,6 +69,13 @@ The following example groups a product picker by category inside an `EditForm`. 
 {% include_relative code-snippet/grouping/grouping-form.razor %}
 
 {% endhighlight %}
+
+## Advanced scenarios
+
+* **Remote data:** Bind with `SfDataManager` and order by the group field, then by the display field, on the server. See [Data binding](./data-binding).
+* **Large lists:** Use [Virtualization](./virtualization) or server-side filtering. Test them together with grouping in your app.
+* **Dynamic grouping:** Bind `GroupByField` to a variable and re-sort the data source when the variable changes.
+* **Group order:** The groups follow the order of the data source, so order the list by the group field to control the sequence.
 
 ## Best practices
 
