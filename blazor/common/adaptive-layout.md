@@ -47,4 +47,4 @@ The following table provides links to component specific adaptive layout documen
 | Splitter | Automatically adjusts adjacent panes while resizing and supports minimum and maximum pane sizes. | [Splitter resizing](https://blazor.syncfusion.com/documentation/splitter/resizing) |
 | Tabs | Uses scrollable or popup overflow modes when tab headers exceed the available width. | [Tabs responsive modes](https://blazor.syncfusion.com/documentation/tabs/responsive-modes) |
 | Toolbar | Uses scrollable, popup, multi-row, or extended overflow modes. | [Toolbar responsive mode](https://blazor.syncfusion.com/documentation/toolbar/responsive-mode) |
-| TreeGrid | Supports adaptive UI rendering for small screens and mobile devices. | [TreeGrid adaptive view](blazor.syncfusion.com/documentation/treegrid/adaptive-layout) |
+| TreeGrid | Supports adaptive UI rendering for small screens and mobile devices. | [TreeGrid adaptive view](https://help.syncfusion.com/grid-sdk/blazor/tree-grid/adaptive-layout) |
