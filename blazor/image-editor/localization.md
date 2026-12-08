@@ -13,7 +13,7 @@ The [Blazor Image Editor](https://www.syncfusion.com/blazor-components/blazor-im
 
 ## Localization Using `.resx`
 
-Resource file (.resx) is used to translate the static text of the Range Slider.
+Resource file (.resx) is used to translate the static text of the Image Editor.
 
 A resource file is an XML file that contains key-value pairs representing localized text. Refer to [Localization](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization?view=aspnetcore-11.0&viewFallbackFrom=aspnetcore-7.0) to learn how to configure and use localization in ASP.NET Core applications.
 
@@ -166,7 +166,7 @@ N> Download the default and culture-specific resource files from the [blazor-loc
 
 ## Set up localization
 
-In this guide, we used Blazor Web App with **IneteractiveMode** as **Auto**
+In this guide, we used Blazor Web App with **InteractiveMode** as **Auto**
 
 If you haven’t created your Blazor app yet, follow the [Blazor getting started guide](https://blazor.syncfusion.com/documentation/image-editor/getting-started-with-web-app) to create a project.
 
@@ -239,7 +239,7 @@ Add the following property to the project file (e.g., LocalizationSample.csproj)
 
 {% tabs %}
 
-{% highlight c# tabtitle=".csproj" %}
+{% highlight xml tabtitle=".csproj" %}
 
 <PropertyGroup>
     <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
@@ -280,12 +280,12 @@ Open a Razor file and add the Blazor Image Editor component.
         new ImageEditorToolbarItemModel { Text = "Rotate", TooltipText = "Rotate", Align = ItemAlign.Center }
     };
 
-    private async void OpenAsync()
+    private async Task OpenAsync()
     {
         await ImageEdit.OpenAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/bridge.png");
     }
 
-    private async void ToolbarItemClicked(Syncfusion.Blazor.Navigations.ClickEventArgs args)
+    private async Task ToolbarItemClicked(Syncfusion.Blazor.Navigations.ClickEventArgs args)
     {
         if (args.Item.Text == "Rotate")
         {

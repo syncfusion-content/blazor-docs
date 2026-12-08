@@ -13,7 +13,7 @@ The [Blazor Mention](https://www.syncfusion.com/blazor-components/blazor-mention
 
 ## Localization Using `.resx`
 
-Resource file (.resx) is used to translate the static text of the Range Slider.
+Resource file (.resx) is used to translate the static text of the Mention.
 
 A resource file is an XML file that contains key-value pairs representing localized text. Refer to [Localization](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization?view=aspnetcore-11.0&viewFallbackFrom=aspnetcore-7.0) to learn how to configure and use localization in ASP.NET Core applications.
 
@@ -31,7 +31,7 @@ N> Download the default and culture-specific resource files from the [blazor-loc
 
 ## Set up localization
 
-In this guide, we used Blazor Web App with **IneteractiveMode** as **Auto**
+In this guide, we used Blazor Web App with **InteractiveMode** as **Auto**
 
 If you haven’t created your Blazor app yet, follow the [Blazor getting started guide](https://blazor.syncfusion.com/documentation/mention/getting-started-webapp) to create a project.
 
@@ -104,7 +104,7 @@ Add the following property to the project file (e.g., LocalizationSample.csproj)
 
 {% tabs %}
 
-{% highlight c# tabtitle=".csproj" %}
+{% highlight xml tabtitle=".csproj" %}
 
 <PropertyGroup>
     <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>

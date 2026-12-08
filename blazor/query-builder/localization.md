@@ -19,7 +19,7 @@ A resource file is an XML file that contains key-value pairs representing locali
 
 Add `.resx` file to [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
 
-### Localization keys
+## Localization keys
 
 The Query Builder uses the following keys from `SfResources.resx`.
 
@@ -73,7 +73,7 @@ N> Download the default and culture-specific resource files from the [blazor-loc
 
 ## Set up localization
 
-In this guide, we used Blazor Web App with **IneteractiveMode** as **Auto**
+In this guide, we used Blazor Web App with **InteractiveMode** as **Auto**
 
 If you haven’t created your Blazor app yet, follow the [Blazor getting started guide](https://blazor.syncfusion.com/documentation/query-builder/getting-started-webapp) to create a project.
 
@@ -146,7 +146,7 @@ Add the following property to the project file (e.g., LocalizationSample.csproj)
 
 {% tabs %}
 
-{% highlight c# tabtitle=".csproj" %}
+{% highlight xml tabtitle=".csproj" %}
 
 <PropertyGroup>
     <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
