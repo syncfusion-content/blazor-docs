@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Localization in Blazor Mention | Syncfusion
-description: Localize the Blazor Mention no-records message using resource files and culture settings.
+description: Learn how to localize the Blazor Mention no-records message using resource files and culture settings for multilingual applications.
 platform: Blazor
 control: Mention
 documentation: ug
