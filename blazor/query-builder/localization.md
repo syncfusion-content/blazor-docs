@@ -17,7 +17,7 @@ A resource file (.resx) is used to translate the static text of the Query Builde
 
 A resource file is an XML file that contains key-value pairs representing localized text. Refer to [Localization](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization?view=aspnetcore-11.0&viewFallbackFrom=aspnetcore-7.0) to learn how to configure and use localization in ASP.NET Core applications.
 
-Add a `.resx` file to [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
+Add a `.resx` file to the [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
 
 ## Localization keys
 
@@ -100,20 +100,20 @@ Add the Blazor Query Builder component to a Razor file. This guide uses a Blazor
 @code {
     List<RuleModel> Rules = new List<RuleModel>()
     {
-            new RuleModel {
-                Field="Country",
-                Label="Country",
-                Type="String",
-                Operator="equal",
-                Value = "England"
-            },
-            new RuleModel {
-                Field="EmployeeID",
-                Label="Employee ID",
-                Type="Number",
-                Operator="notequal",
-                Value = 1001
-            }
+        new RuleModel {
+            Field= "Country",
+            Label= "Country",
+            Type= "String",
+            Operator= "equal",
+            Value = "England"
+        },
+        new RuleModel {
+            Field= "EmployeeID",
+            Label= "Employee ID",
+            Type= "Number",
+            Operator= "notequal",
+            Value = 1001
+        }
     };
 
     public List<EmployeeDetails> EmployeeData = new List<EmployeeDetails>

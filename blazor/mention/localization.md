@@ -17,7 +17,7 @@ A resource file (.resx) is used to translate the static text of the Mention.
 
 A resource file is an XML file that contains key-value pairs representing localized text. Refer to [Localization](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization?view=aspnetcore-11.0&viewFallbackFrom=aspnetcore-7.0) to learn how to configure and use localization in ASP.NET Core applications.
 
-Add a `.resx` file to [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
+Add a `.resx` file to the [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
 
 ## Localization keys
 
@@ -77,10 +77,7 @@ Add the Blazor Mention component to a Razor file. This guide uses a Blazor Web A
         public string Name { get; set; } = string.Empty;
     }
 
-    List<Country> Countries = new()
-    {
-
-    };
+    List<Country> Countries = new();
 
 }
 

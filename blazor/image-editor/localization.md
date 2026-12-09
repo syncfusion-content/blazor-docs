@@ -17,7 +17,7 @@ A resource file (.resx) is used to translate the static text of the Image Editor
 
 A resource file is an XML file that contains key-value pairs representing localized text. Refer to [Localization](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization?view=aspnetcore-11.0&viewFallbackFrom=aspnetcore-7.0) to learn how to configure and use localization in ASP.NET Core applications.
 
-Add a `.resx` file to [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
+Add a `.resx` file to the [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
 
 ## Localization keys
 
@@ -203,12 +203,15 @@ The custom **Rotate** toolbar item below uses hard-coded text, which is not loca
 
     private async Task OpenAsync()
     {
-        await ImageEdit.OpenAsync("https://blazor.syncfusion.com/documentation/image-editor/images/blazor-image-editor-open.webp");
+        if (ImageEdit is not null)
+        {
+            await ImageEdit.OpenAsync("https://blazor.syncfusion.com/documentation/image-editor/images/blazor-image-editor-open.webp");
+        }
     }
 
     private async Task ToolbarItemClicked(Syncfusion.Blazor.Navigations.ClickEventArgs args)
     {
-        if (args.Item.Text == "Rotate")
+        if (args.Item.Text == "Rotate" && ImageEdit is not null)
         {
             await ImageEdit.RotateAsync(90);
         }
