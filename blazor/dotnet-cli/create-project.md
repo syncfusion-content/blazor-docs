@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Create Blazor Projects using Syncfusion .NET CLI | Syncfusion®
-description: Learn here about how to create a Syncfusion® Blazor Web App or WebAssembly App using the Syncfusion® .NET CLI (sfdotnet) through the interactive wizard or direct commands.
+description: Learn how to create a Syncfusion® Blazor Web App or WebAssembly App using the Syncfusion® .NET CLI (sfdotnet) through the interactive wizard or direct commands.
 platform: Blazor
 control: Syncfusion<sup>®</sup> .NET CLI
 documentation: UG
