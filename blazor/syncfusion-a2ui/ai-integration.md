@@ -39,7 +39,7 @@ You also need:
 
 - An existing Blazor Web App that already uses the Syncfusion A2UI for Blazor package, has `AddA2UIWithSyncfusionComponents()` registered in **Program.cs**, and renders a static surface as described in the [Getting Started](./getting-started) page.
 - A running A2UI v0.9-compatible agent exposed over HTTP that accepts [JSON-RPC 2.0](https://www.jsonrpc.org/specification) `message/send` requests. The reference implementation is the `syncfusion-a2ui-agent` ADK, which ships ready-to-run example agents you can launch locally. The example below targets the bundled Contoso Dynamics demo at `http://localhost:10004`; replace it with the URL of your own agent.
-- A registered Syncfusion license key. See [Generate a Blazor License Key](../getting-started/license-key/how-to-generate) and [Register License Key in a Blazor Application](../getting-started/license-key/how-to-register-in-an-application).
+- A registered Syncfusion license key. See [Generate a Blazor License Key](https://blazor.syncfusion.com/documentation/getting-started/license-key/how-to-generate) and [Register License Key in a Blazor Application](https://blazor.syncfusion.com/documentation/getting-started/license-key/how-to-register-in-an-application).
 
 ## What "AI integration" means here
 
