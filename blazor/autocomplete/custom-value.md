@@ -9,7 +9,7 @@ documentation: ug
 
 # Custom Value in Blazor AutoComplete
 
-The AutoComplete supports entering custom values that are not present in the predefined data set. This behavior is controlled by the [AllowCustom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.DropDowns.AutoCompleteModel.html#Syncfusion_Blazor_DropDowns_AutoCompleteModel_AllowCustom) property, which is enabled by default. When enabled, the component accepts text that does not match any item and stores it in `Value`, so it is available through `@bind-Value` and the `ValueChange` event. To restrict input to only the items in the data source, set `AllowCustom="false"`.
+The [AutoComplete](https://www.syncfusion.com/blazor-components/blazor-autocomplete) supports entering custom values that are not present in the predefined data set. This behavior is controlled by the [AllowCustom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.DropDowns.AutoCompleteModel.html#Syncfusion_Blazor_DropDowns_AutoCompleteModel_AllowCustom) property, which is enabled by default. When enabled, the component accepts text that does not match any item and stores it in `Value`, so it is available through `@bind-Value` and the `ValueChange` event.
 
 {% highlight Razor %}
 
@@ -62,15 +62,6 @@ Typical business uses:
 
 AutoComplete holds one value. It does not build a list of tags.
 
-## Related properties
-
-| Property | Type | Default | Description | Example |
-|---|---|---|---|---|
-| `AllowCustom` | `bool` | `true` | Accepts text that is not in the data source. | `AllowCustom="false"` |
-| `Value` | `TValue` | `null` | Current value, including custom text. | `@bind-Value="@model.City"` |
-| `ValueChange` | `EventCallback<ChangeEventArgs<TValue, TItem>>` | - | Raised when the value changes. | `ValueChange="@OnCityChange"` |
-| `AutoCompleteFieldSettings.Value` | `string` | - | Field used as the value. | `Value="Name"` |
-
 ## Save and prevent duplicates
 
 Normalize custom text before you save it, and compare it with existing values without case. Back this with a unique index on the server, so two users cannot insert the same value at the same time. Return the stored row from the server and use its name in the UI.
@@ -82,22 +73,6 @@ The following example saves a ticket label. It adds the label to the suggestion 
 {% include_relative code-snippet/custom-value/custom-value-save.razor %}
 
 {% endhighlight %}
-
-## Best practices
-
-* Tell users that free text is allowed, for example with a label or helper text.
-* Use `AllowCustom="false"` when a value outside the list would break a later step.
-* Raise `MinLength` and use [filtering](./filtering) or [virtualization](./virtualization) for large lists.
-* Validate custom values on the server as well as in the form.
-
-## Troubleshooting
-
-| Issue | Cause | Resolution |
-|---|---|---|
-| Typed text is cleared when the input loses focus. | `AllowCustom` is `false`. | Set `AllowCustom="true"`. |
-| `ItemData` is `null` in `ValueChange`. | The typed text matches no data item. | Treat it as a custom value. |
-| `Value` is `null` with object data. | `AutoCompleteFieldSettings` does not map the value field. | Set `Value` on `AutoCompleteFieldSettings`. |
-| Near-duplicate values are saved. | Custom text is not normalized. | Trim and normalize the text before saving. |
 
 ## See also
 
