@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor DataManager in Blazor Web App | Syncfusion
 description: Check out and learn about the documentation for getting started with Blazor DataManager Component in Blazor Web App.
 platform: Blazor
-component: DataManager
+control: DataManager
 documentation: ug
 ---
 

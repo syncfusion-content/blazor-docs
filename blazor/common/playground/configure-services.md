@@ -65,7 +65,7 @@ namespace Playground.User
     public class Program
     {
         /// <summary>
-        /// Configure Services method to add and configure the <see href="https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">service collection</see>.
+        /// Configure Services method to add and configure the <see href="https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">service collection</see>.
         /// </summary>
         /// <param name="WebAssemblyHostBuilder">A builder for configuring services and creating a WebAssemblyHost.</param>
         /// <returns>The collection of services.</returns>

@@ -1,9 +1,9 @@
 ---
 layout: post
 title: Getting Started with Blazor AppBar in Blazor Server App | Syncfusion®
-description: Learn how to get started with the Syncfusion Blazor AppBar control. Explore setup, features, examples, and customization options.
+description: Learn how to get started with the Blazor AppBar control in Blazor Server App. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: AppBar
+control: AppBar
 documentation: ug
 ---
 

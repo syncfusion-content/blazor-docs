@@ -3,7 +3,7 @@ layout: post
 title: Interactive Render Mode in Blazor Web App | Syncfusion®
 description: Check out the documentation for Interactive Render Mode in Blazor Components in Blazor Web App and much more details.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 

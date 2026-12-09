@@ -3,7 +3,7 @@ layout: post
 title: Deploy a Blazor Web App to IIS | Syncfusion®
 description: Learn here all the features about deploying the Blazor application with Blazor Components to IIS server.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 
