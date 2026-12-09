@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Supported Syncfusion Blazor A2UI Components
 
-The Syncfusion A2UI for Blazor package ships a catalog of **60+ Syncfusion Blazor Components** in `Syncfusion.Blazor.A2UI.SyncfusionComponents.SyncfusionComponentFactory`. When the 18 A2UI primitives from `Syncfusion.Blazor.A2UI.Catalog.BasicComponentFactory` are included, the catalog exposes a single `"syncfusion-a2ui-catalog"` for the agent to pick from.
+The Syncfusion A2UI for Blazor package ships a catalog of **100+ Syncfusion Blazor Components** in `Syncfusion.Blazor.A2UI.SyncfusionComponents.SyncfusionComponentFactory`. When the 18 A2UI primitives from `Syncfusion.Blazor.A2UI.Catalog.BasicComponentFactory` are included, the catalog exposes a single `"syncfusion-a2ui-catalog"` for the agent to pick from.
 
 Every adapter implements the A2UI v0.9 component contract, so an agent can stream any of them as part of a `createSurface` or `updateComponents` message and have it rendered by `<SyncfusionA2UIProvider>` with no extra wiring. The widgets come from the Syncfusion Blazor library (e.g. `Syncfusion.Blazor.Grid`, `Syncfusion.Blazor.Charts`) and inherit the components' built-in theming, accessibility, and event surface.
 
@@ -34,18 +34,34 @@ Charting and mapping components for rendering quantitative and geographic visual
 | --- | --- |
 | `SyncfusionChart` | 30+ chart types — line, bar, area, spline, stacking, radar, polar, bubble, range, hilo, waterfall, histogram (`SfChart`). |
 | `Syncfusion3DChart` | 3D column / bar variants (`SfChart3D`). |
+| `SyncfusionAccumulationChart` | Pie / doughnut / funnel accumulation chart for proportional composition (`SfAccumulationChart`). |
+| `SyncfusionBulletChart` | Compact bar with target marker for actuals vs goal / target (`SfBulletChart`). |
+| `SyncfusionChartWizard` | Step-by-step wizard for assembling a chart from data, series, and styling (`SfChartWizard`). |
+| `SyncfusionSankey` | Flow diagram that visualizes the movement of values between source and target nodes (`SfSankey`). |
+| `SyncfusionStockChart` | Financial OHLC / candle / range chart for stock price visualization (`SfStockChart`). |
+| `SyncfusionSunburstChart` | Hierarchical radial chart for multi-level proportional data (`SfSunburstChart`). |
+| `SyncfusionSmithChart` | Specialized chart for transmission-line impedance matching and RF analysis (`SfSmithChart`). |
+| `SyncfusionSparkline` | Inline mini-chart rendered inside grid cells, tables, and list rows (`SfSparkline`). |
+| `SyncfusionPivotTable` | Multi-dimensional pivot grid with grouping, filtering, and aggregation (`SfPivotView`). |
+| `SyncfusionRangeNavigator` | Range selector with preview chart for filtering time-series data (`SfRangeNavigator`). |
+| `SyncfusionCircularGauge` | Circular dial with pointer, ranges, axis, and labels (`SfCircularGauge`). |
+| `SyncfusionLinearGauge` | Linear bar gauge with pointer, ranges, axis, and labels (`SfLinearGauge`). |
+| `SyncfusionTreeMap` | Hierarchical treemap for proportional nested data (`SfTreeMap`). |
 | `SyncfusionHeatMap` | Heat map for density, matrix, or risk visualization (`SfHeatMap`). |
 | `SyncfusionMaps` | Geographic / choropleth map with markers, bubbles, legends, and geographic data layers (`SfMaps`). |
 | `SyncfusionDiagram` | Node-link diagramming — org charts, flowcharts, network maps, BPMN, and related shapes (`SfDiagram`). |
 
 ## Workflow & Querying
 
-Boards and visual query builders for structured task and rule workflows.
+Boards, dashboards, and visual query builders for structured task and rule workflows.
 
 | Component | Description |
 | --- | --- |
 | `SyncfusionKanban` | Kanban board with swimlanes, columns, and WIP limits (`SfKanban`). |
 | `SyncfusionQueryBuilder` | Visual query builder with rule groups, conditions, and SQL preview (`SfQueryBuilder`). |
+| `SyncfusionDashboardLayout` | Grid of resizable, draggable panels for building analytical dashboards (`SfDashboardLayout`). |
+| `SyncfusionFileManager` | File-system browser with folders, breadcrumbs, search, and upload actions (`SfFileManager`). |
+| `SyncfusionRibbon` | Office-style ribbon with tabs, groups, and toolbars for complex command surfaces (`SfRibbon`). |
 
 ## Scheduling & Planning
 
@@ -55,6 +71,7 @@ Components for visualizing appointments and tasks across calendar and timeline v
 | --- | --- |
 | `SyncfusionScheduler` | Day, week, work-week, month, and agenda views with appointments, resources, and recurrence (`SfSchedule`). |
 | `SyncfusionGanttChart` | Gantt view with tasks, dependencies, baselines, and resource scheduling (SfGantt). |
+| `SyncfusionTimeline` | Horizontal / vertical timeline of events with templates and orientation (`SfTimeline`). |
 
 ## Navigation & Layout
 
@@ -72,6 +89,11 @@ Components that help users move through an app's sections, views, and pages, plu
 | `SyncfusionPager` | Numeric / previous-next pager for list or grid pagination (SfPager). |
 | `SyncfusionTreeView` | Hierarchical tree view with expand/collapse, drag and drop, and selection (SfTreeView). |
 | `SyncfusionListView` | Vertical list of items with template, grouping, and selection (SfListView). |
+| `SyncfusionCarousel` | Slideshow of images / content with auto-play, indicators, and transitions (SfCarousel). |
+| `SyncfusionContextMenu` | Right-click / long-press menu of contextual actions (SfContextMenu). |
+| `SyncfusionSidebar` | Slide-in side panel for navigation or detail content (SfSidebar). |
+| `SyncfusionSplitter` | Resizable split-pane layout with horizontal / vertical orientation (SfSplitter). |
+| `SyncfusionTooltip` | Hover / focus tooltip with rich content and templates (SfTooltip). |
 
 ## Containers (CSS-based)
 
@@ -110,6 +132,13 @@ Selection, rating, and content-capture controls beyond plain text.
 | `SyncfusionSpeechToText` | Browser microphone capture that streams recognized text into the DataModel (SfSpeechToText). |
 | `SyncfusionUploader` | Drag-and-drop file uploader with chunked upload and progress (SfUploader). |
 | `SyncfusionChip` (a.k.a. `SyncfusionChipList`) | Tag / pill list for selections, filters, or removable tokens (SfChip). |
+| `SyncfusionAutoComplete` | Single-select autocomplete with suggestion list and highlight (SfAutoComplete). |
+| `SyncfusionListBox` | Single- or multi-select list box with checkboxes and templates (SfListBox). |
+| `SyncfusionMention` | @-mention picker that highlights tags in a text area (SfMention). |
+| `SyncfusionMultiColumnComboBox` | Multi-column dropdown for tabular lookup data (SfMultiColumnComboBox). |
+| `SyncfusionDropDownTree` | Hierarchical dropdown with tree of checkable nodes (SfDropDownTree). |
+| `SyncfusionProgressBar` | Determinate / indeterminate progress bar with segments (SfProgressBar). |
+| `SyncfusionImageEditor` | Image crop, rotate, annotate, and zoom editor (SfImageEditor). |
 
 N>The factory registration uses the id `SyncfusionChip`. The alias `SyncfusionChipList` from earlier drafts was renamed when the chip and chip-list widgets merged; pick `SyncfusionChip` in new payloads.
 
@@ -146,6 +175,7 @@ Inline messaging and overlay components for surfacing loading, status, notificat
 | --- | --- |
 | `SyncfusionMessage` | Inline informational, warning, error, or success banner (SfMessage). |
 | `SyncfusionToast` | Auto-dismissing notification toast with title, content, position, and progress bar (`SfToast`). |
+| `SyncfusionDialog` | Modal dialog with header, body, footer, and action buttons (`SfDialog`). |
 | `SyncfusionSpinner` | Indeterminate progress spinner overlay (`SfSpinner`). |
 | `SyncfusionSkeleton` | Placeholder shimmer for content that is still loading (`SfSkeleton`). |
 
@@ -158,6 +188,16 @@ Rich-content and inline editors for authoring formatted text, blocks, and quick 
 | `SyncfusionRichTextEditor` | WYSIWYG rich-text editor with toolbar, formatting, and paste-from-Word (SfRichTextEditor). |
 | `SyncfusionBlockEditor` | Block-based content editor for structured rich content (SfBlockEditor). |
 | `SyncfusionInPlaceEditor` | Click-to-edit inline editor with built-in input modes (SfInPlaceEditor). |
+| `SyncfusionDataForm` | Form with built-in validation, layout, and field templates (SfDataForm). |
+
+## Conversational UI
+
+Components for AI-driven and conversational interfaces that pair with A2UI agent streams.
+
+| Component | Description |
+| --- | --- |
+| `SyncfusionChatUI` | Conversational message list with user / bot bubbles, typing indicator, and suggestions (SfChatUI). |
+| `SyncfusionAIAssistView` | AI assistant surface with streaming responses, prompt bar, and suggestion chips (SfAIAssistView). |
 
 ## Selection Controls
 
@@ -231,9 +271,9 @@ The exact adapter count grows as new component families land in `SyncfusionCompo
 
 | Source | Adapter count | Notes |
 | --- | --- | --- |
-| `SyncfusionComponentFactory.AllSchemas` | **66** | Syncfusion Blazor Components. |
+| `SyncfusionComponentFactory.AllSchemas` | **100** | Syncfusion Blazor Components. |
 | `BasicComponentFactory.All` | **18** | A2UI v0.9 primitives as HTML render fragments. |
-| Total in a `BlazorSyncfusionCatalog.Combine(...)` registry | **84** | The combined catalog the agent sees under id `"syncfusion-a2ui-catalog"`. |
+| Total in a `BlazorSyncfusionCatalog.Combine(...)` registry | **117** | The combined catalog the agent sees under id `"syncfusion-a2ui-catalog"`. |
 
 ## See also
 
