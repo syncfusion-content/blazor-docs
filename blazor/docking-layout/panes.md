@@ -34,7 +34,7 @@ Every pane needs a unique `Id`. The `Id` is used by the layout methods and appea
     </SfDockingLayout>
 </div>
 ```
-[Blazor Docking Layout](./images/panes.png)
+[Blazor Docking Layout](./images/panes.webp)
 
 Panes are arranged along the `Orientation` of `DockingLayoutPanes`. The default value is `Orientation.Horizontal`, which places panes side by side. Set `Orientation.Vertical` to stack them. To build nested arrangements, use `DockingLayoutSplit` and `DockingLayoutTabGroup`. See [Docking, Tabs, and Drag and Drop](./docking-and-tabs#tab-groups) and [Resizing](./resizing#nested-splits).
 
@@ -134,7 +134,7 @@ Use `HeaderTemplate` to replace the tab header text with your own markup.
     </DockingLayoutPanes>
 </SfDockingLayout>
 ```
-[Blazor Docking Layout](./images/template.png)
+[Blazor Docking Layout](./images/template.webp)
 
 ## Pane sizing
 

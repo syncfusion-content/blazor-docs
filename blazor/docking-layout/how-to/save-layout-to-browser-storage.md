@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Save the layout to browser storage in Blazor Docking Layout | Syncfusion
+title: Save the layout to browser storage in Blazor Docking Layout
 description: Learn how to save the Blazor Docking Layout arrangement to the browser local storage and restore it when the page opens again.
 platform: Blazor
 control: Docking Layout
