@@ -43,13 +43,23 @@ The accessibility compliance for the Blazor TreeView component is outlined below
 
 The Blazor TreeView component implements the [WAI-ARIA Tree View pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) to ensure comprehensive accessibility. The following ARIA attributes are used within the Blazor TreeView's structure:
 
-| **Attributes** | **Purpose** |
-| --- | --- |
-| aria-multiselectable | Indicates whether the Blazor TreeView enables multiple selection or not. |
-| aria-expanded | Indicates whether the parent node has expanded or not. |
-| aria-selected | Indicates the selected node. |
-| aria-grabbed | Indicates the selected state on drag-and-drop of node. |
-| aria-level | Indicates the level of node in Blazor TreeView. |
+| **Element** | **Attribute** | **Purpose** |
+| --- | --- | --- |
+| Root container | `role="tree"` | Identifies the TreeView as a tree. The role can be overridden through `HtmlAttributes`. |
+| Root container | `aria-label` | Provides the accessible name. The default value is `treeview`. It can be overridden through `HtmlAttributes`. |
+| Root container | `aria-multiselectable` | Set to `true` when multiple selection is enabled and to `false` otherwise. |
+| Root container | `aria-activedescendant` | References the node that currently has keyboard focus. |
+| Node list (`ul`) | `role="group"` | Wraps the child nodes of a parent node. |
+| Node (`li`) | `role="treeitem"` | Identifies each node as a tree item. |
+| Node (`li`) | `aria-level` | Indicates the level of the node. It is updated when a node is moved by drag and drop. |
+| Node (`li`) | `aria-expanded` | Set to `true` or `false` on nodes that can have children. It is not rendered on leaf nodes. |
+| Node (`li`) | `aria-selected` | Indicates whether the node is selected. |
+| Node (`li`) | `tabindex` | Uses roving focus: the focused node has `tabindex="0"` and the other nodes have `tabindex="-1"`. |
+| Check box wrapper | `role="checkbox"` | Applied by the component script when a node's check state is toggled. It is not rendered on the initial render. |
+| Check box wrapper | `aria-checked` | Set to `true` or `false` when the check state is toggled. The `mixed` value is not set. |
+| Check box wrapper | `aria-labelledby` | References the node text so that the check box is announced with the node's name. |
+
+N> `aria-setsize`, `aria-posinset` and `aria-describedby` are not rendered by the TreeView.
 
 ## Keyboard Interaction
 
@@ -59,14 +69,15 @@ The Blazor TreeView component adheres to the [WAI-ARIA keyboard interaction guid
 |------|----|-----|
 | <kbd>↑</kbd> | <kbd>↑</kbd> | Goes to the previous node. |
 | <kbd>↓</kbd> | <kbd>↓</kbd> | Goes to the next node. |
-| <kbd>→</kbd> | <kbd>→</kbd> | Expands the current node. |
-| <kbd>←</kbd> | <kbd>←</kbd> | Collapses the current node. |
+| <kbd>→</kbd> | <kbd>→</kbd> | Expands the current node. In RTL mode, collapses it. |
+| <kbd>←</kbd> | <kbd>←</kbd> | Collapses the current node. In RTL mode, expands it. |
 | <kbd>Home</kbd> | <kbd>fn</kbd>+<kbd>←</kbd> | Goes to the first node. |
 | <kbd>End</kbd> | <kbd>fn</kbd>+<kbd>→</kbd> | Goes to the last node. |
 | <kbd>F2</kbd> | <kbd>F2</kbd> | Edits the focused node. |
 | <kbd>Esc</kbd> | <kbd>Esc</kbd> | Focuses out the edit state without saving the edited text. |
 | <kbd>Enter</kbd> |<kbd>return</kbd> | Selects the focused node/saves the edited text. |
-| <kbd>Space</kbd> | <kbd>space</kbd> | Checks the current node. |
+| <kbd>Space</kbd> | <kbd>space</kbd> | Checks the current node when check boxes are shown; otherwise selects it. |
+| <kbd>Shift</kbd> + <kbd>↑</kbd> or <kbd>↓</kbd> | <kbd>⇧</kbd> + <kbd>↑</kbd> or <kbd>↓</kbd> | Extends the selection to the previous or next node. |
 | <kbd>Ctrl</kbd> + <kbd>A</kbd> | <kbd>⌘</kbd> + <kbd>A</kbd> | Selects all nodes. |
 
 ## Ensuring Accessibility
