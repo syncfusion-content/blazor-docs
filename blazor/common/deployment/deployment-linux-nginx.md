@@ -3,7 +3,7 @@ layout: post
 title: Deploy a Blazor Web App to Linux with NGINX | Syncfusion®
 description: Learn here all about deploying the Blazor Web App with Blazor Components to Linux server using NGINX.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 
