@@ -76,7 +76,7 @@ Use `DockingLayoutSplit` to build rows and columns inside the layout. Each split
     </SfDockingLayout>
 </div>
 ```
-[Blazor Docking Layout](./images/nested-splitter.png)
+[Blazor Docking Layout](./images/nested-splitter.webp)
 
 ## Collapse panes
 

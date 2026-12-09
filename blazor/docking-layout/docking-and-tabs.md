@@ -147,7 +147,7 @@ Panes that are docked at the center of each other share one tab group. Declare a
     </DockingLayoutPanes>
 </SfDockingLayout>
 ```
-[Blazor Docking Layout](./images/tabgroup.png)
+[Blazor Docking Layout](./images/tabgroup.webp)
 
 | Property | Description |
 | --- | --- |
@@ -191,7 +191,7 @@ Set `TabOverflow` to decide what happens when tabs do not fit:
         </DockingLayoutPanes>
     </SfDockingLayout>
 ```
-[Blazor Docking Layout](./images/tab-strip-position.png)
+[Blazor Docking Layout](./images/tab-strip-position.webp)
 
 ## Tab menu
 

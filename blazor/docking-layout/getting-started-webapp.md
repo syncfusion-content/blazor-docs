@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Getting Started with Blazor Docking Layout in Blazor Web App | Syncfusion
+title: Getting Started with Blazor Docking Layout in Blazor Web App
 description: Learn how to get started with the Syncfusion Blazor Docking Layout in a Blazor Web App using setup steps and code examples.
 platform: Blazor
 control: Docking Layout

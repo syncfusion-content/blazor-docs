@@ -31,7 +31,7 @@ Use the `CssClass` property to add one or more space-separated class names to th
     }
 </style>
 ```
-[Blazor Docking Layout](./images/custom-css.png)
+[Blazor Docking Layout](./images/custom-css.webp)
 
 ## Add HTML attributes
 
