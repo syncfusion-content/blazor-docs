@@ -62,6 +62,8 @@ Add the Blazor Range Slider component to a Razor file. This guide uses a Blazor 
 
 Run the application using <kbd>Ctrl</kbd>+<kbd>F5</kbd> (Windows) or <kbd>⌘</kbd>+<kbd>F5</kbd> (macOS) to display the Blazor Range Slider with the selected culture.
 
+![Blazor Localization Range Slider component](./images/blazor-localization-rangeslider-component.webp)
+
 ## See also
 
 * [Localization in Blazor components](../common/localization)
