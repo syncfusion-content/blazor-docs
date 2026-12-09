@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Getting Started with Blazor Docking Layout in Blazor WASM App
+title: Getting Started with Syncfusion Blazor Docking Layout (WASM App)
 description: Learn how to get started with the Syncfusion Blazor Docking Layout in a Blazor WebAssembly app with setup steps.
 platform: Blazor
 control: Docking Layout

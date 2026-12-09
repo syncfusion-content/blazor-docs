@@ -127,7 +127,7 @@ During a drag, `TargetId` is the active pane of the group under the pointer. If 
 * `ReorderTabAsync(id, index)` changes the tab position of a pane inside its group.
 * `AddPaneAsync(pane, targetId, position)` adds a new pane at a target. See [Dynamic Panes](./dynamic-panes).
 
-`DockPaneAsync` and `MovePaneAsync` return `true` when the layout changed, and `false` when an ID is unknown, the pane is not dockable, or an event handler cancelled the operation. The same `OnDrop` and `OnPaneDocked` events are triggered as for a user drag.
+`DockPaneAsync` and `MovePaneAsync` return `true` when the layout changed, and `false` when an ID is unknown, the pane is not dockable, or an event handler canceled the operation. The same `OnDrop` and `OnPaneDocked` events are triggered as for a user drag.
 
 ## Tab groups
 
