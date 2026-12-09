@@ -19,7 +19,7 @@ To enable the OData query option for Web API, Refer to this [documentation](http
 
 The following software are required:
 * Visual Studio 2022
-* .NET 7.0 or .NET 8.0 or .NET 9.0 or .NET 10
+* .NET 8.0 or .NET 9.0 or .NET 10
 
 ## Create the database
 
