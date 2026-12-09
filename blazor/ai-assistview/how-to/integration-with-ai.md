@@ -15,14 +15,14 @@ The AI AssistView component supports integration with the `Microsoft.Extensions.
 
 N> The Microsoft AI extension libraries are currently in preview and may include breaking changes. Use compatible versions of all referenced packages to prevent integration issues.
 
-### Getting started with AI AssistView
+## Getting started with AI AssistView
 
 Before integrating `AI AssistView` with `Microsoft.Extensions.AI`, ensure the `SfAIAssistView` component is rendered by following the appropriate project guidelines:
 
 * [Blazor Web App](../getting-started-webapp)
 * [Blazor WASM App](../getting-started)
 
-### Prerequisites for Microsoft.Extensions.AI integration
+## Prerequisites for Microsoft.Extensions.AI integration
 
 To add the required NuGet packages, use the NuGet Package Manager in Visual Studio (Tools → NuGet Package Manager → Manage NuGet Packages for Solution), then search for and install the following packages:
 
@@ -44,7 +44,7 @@ dotnet add package Microsoft.Extensions.AI.OpenAI
 {% endhighlight %}
 {% endtabs %}
 
-### Configure services in Program.cs
+## Configure services in Program.cs
 
 Register the `Azure OpenAI` client and the AI AssistView component within the Blazor application.
 
@@ -84,7 +84,7 @@ var app = builder.Build();
 {% endhighlight %}
 {% endtabs %}
 
-### AI AssistView with IChatClient
+## AI AssistView with IChatClient
 
 The AI AssistView component is designed to integrate seamlessly with external AI services. When an `IChatClient` is registered via Microsoft.Extensions.AI, the component automatically uses it to process user prompts without additional component configuration.
 
