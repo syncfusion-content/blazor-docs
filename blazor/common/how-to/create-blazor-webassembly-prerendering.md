@@ -186,8 +186,7 @@ Register a server capable implementation of the service in the server project's 
 
 ## See also
 
-- [ASP.NET Core Blazor render modes](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes?view=aspnetcore-11.0)
-- [Tooling for ASP.NET Core Blazor in Visual Studio Code](https://learn.microsoft.com/en-us/aspnet/core/blazor/tooling?view=aspnetcore-11.0&pivots=vsc)
-- [.NET and .NET Core support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
+- [ASP.NET Core Blazor render modes](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes?view=aspnetcore-10.0)
+- [Tooling for ASP.NET Core Blazor in Visual Studio Code](https://learn.microsoft.com/en-us/aspnet/core/blazor/tooling?view=aspnetcore-10.0&pivots=vsc)
 - [Prerender on ASP.NET Core Razor components](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/integration)
 - [Stateful reconnection after prerendering](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/lifecycle#stateful-reconnection-after-prerendering)
