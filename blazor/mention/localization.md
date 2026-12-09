@@ -11,13 +11,13 @@ documentation: ug
 
 The [Blazor Mention](https://www.syncfusion.com/blazor-components/blazor-mention) component supports localization. The Mention component localizes the message shown in the suggestion popup when no items match the typed text.
 
-## Localization Using `.resx`
+## Localization using `.resx`
 
-Resource file (.resx) is used to translate the static text of the Mention.
+A resource file (.resx) is used to translate the static text of the Mention.
 
 A resource file is an XML file that contains key-value pairs representing localized text. Refer to [Localization](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization?view=aspnetcore-11.0&viewFallbackFrom=aspnetcore-7.0) to learn how to configure and use localization in ASP.NET Core applications.
 
-Add `.resx` file to [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
+Add a `.resx` file to [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
 
 ## Localization keys
 

@@ -11,13 +11,13 @@ documentation: ug
 
 The [Blazor Query Builder](https://www.syncfusion.com/blazor-components/blazor-query-builder) component supports localization. The Query Builder component contains static text in various features, such as button labels, operator names, placeholders, tooltips, validation messages, and other built-in UI elements that can be translated into different cultures and languages (such as Arabic, German, French, and more).
 
-## Localization Using `.resx`
+## Localization using `.resx`
 
-Resource file (.resx) is used to translate the static text of the Query Builder.
+A resource file (.resx) is used to translate the static text of the Query Builder.
 
 A resource file is an XML file that contains key-value pairs representing localized text. Refer to [Localization](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization?view=aspnetcore-11.0&viewFallbackFrom=aspnetcore-7.0) to learn how to configure and use localization in ASP.NET Core applications.
 
-Add `.resx` file to [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
+Add a `.resx` file to [Resources](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization/provide-resources?view=aspnetcore-11.0) folder and enter the key value (Locale Keywords) in the **Name** column and the translated string in the **Value** column.
 
 ## Localization keys
 
@@ -152,9 +152,9 @@ Add the Blazor Query Builder component to a Razor file. This guide uses a Blazor
 
     public class EmployeeDetails
     {
-        public string FirstName { get; set; }
+        public string? FirstName { get; set; }
         public int EmployeeID { get; set; }
-        public string Country { get; set; }
+        public string? Country { get; set; }
         public DateTime HireDate { get; set; }
     }
 }
