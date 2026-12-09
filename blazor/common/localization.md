@@ -362,7 +362,7 @@ Add the `CultureSwitcher` component to `~/MainLayout.razor` to enable the cultur
     <main>
         <div class="top-row px-4">
             <CultureSwitcher />
-            <a href="https://docs.microsoft.com/aspnet/" target="_blank" aria-label="About ASP.NET documentation">About</a>
+            <a href="https://learn.microsoft.com/aspnet/" target="_blank" aria-label="About ASP.NET documentation">About</a>
         </div>
     </main>
 </div>

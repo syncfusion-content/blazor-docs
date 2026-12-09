@@ -1,9 +1,9 @@
 ---
 layout: post
 title: Getting Started with Blazor Breadcrumb in Blazor Web App | Syncfusion®
-description: Learn how to get started with the Syncfusion Blazor Breadcrumb control. Explore setup, features, examples, and customization options.
+description: Learn how to get started with the Blazor Breadcrumb control in Web App. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: Breadcrumb
+control: Breadcrumb
 documentation: ug
 ---
 

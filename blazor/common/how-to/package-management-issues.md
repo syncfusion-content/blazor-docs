@@ -268,15 +268,17 @@ Project 'YourApp' has the following package references
 
 ### Step 2: Update all packages to matching version
 
+Update each package to the matching version, then restore and rebuild the project.
+
 {% tabs %}
 {% highlight bash tabtitle=".NET CLI" %}
 
-# Update individual packages to the latest version
+// Update individual packages to the latest version
 dotnet add package Syncfusion.Blazor.Grid -v 33.2.3
 dotnet add package Syncfusion.Blazor.Calendars -v 33.2.3
 dotnet add package Syncfusion.Blazor.Charts -v 33.2.3
 
-# Restore and rebuild
+// Restore and rebuild
 dotnet restore
 dotnet build
 
