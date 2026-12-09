@@ -1,0 +1,55 @@
+@using Syncfusion.Blazor.MultiColumnComboBox
+@using System.ComponentModel.DataAnnotations
+
+<EditForm Model="@order" OnValidSubmit="@Submit">
+    <DataAnnotationsValidator />
+    <SfMultiColumnComboBox @bind-Value="@order.Sku" DataSource="@Products" PopupWidth="600px" ValueField="Sku" TextField="Name" GroupByField="Category" Placeholder="Select a product">
+        <MultiColumnComboboxColumns>
+            <MultiColumnComboboxColumn Field="Name" Width="200px"></MultiColumnComboboxColumn>
+            <MultiColumnComboboxColumn Field="Price" Width="100px"></MultiColumnComboboxColumn>
+            <MultiColumnComboboxColumn Field="Availability" Width="120px"></MultiColumnComboboxColumn>
+        </MultiColumnComboboxColumns>
+    </SfMultiColumnComboBox>
+    <ValidationMessage For="@(() => order.Sku)" />
+    <button type="submit">Add to order</button>
+</EditForm>
+
+<p>@message</p>
+
+@code {
+    public class Product
+    {
+        public string Sku { get; set; }
+        public string Name { get; set; }
+        public decimal Price { get; set; }
+        public string Availability { get; set; }
+        public string Category { get; set; }
+    }
+
+    public class OrderLine
+    {
+        [Required(ErrorMessage = "Select a product.")]
+        public string Sku { get; set; }
+    }
+
+    private OrderLine order = new OrderLine();
+    private string message;
+    private List<Product> Products = new List<Product>();
+
+    protected override void OnInitialized()
+    {
+        // Items are ordered by Category so that each group is contiguous.
+        Products = new List<Product>
+        {
+            new Product { Sku = "EL-001", Name = "Laptop", Price = 999.99m, Availability = "In Stock", Category = "Electronics" },
+            new Product { Sku = "EL-002", Name = "Monitor", Price = 129.99m, Availability = "In Stock", Category = "Electronics" },
+            new Product { Sku = "EL-003", Name = "Router", Price = 79.99m, Availability = "Out of Stock", Category = "Electronics" },
+            new Product { Sku = "AC-001", Name = "Keyboard", Price = 39.99m, Availability = "In Stock", Category = "Accessories" },
+            new Product { Sku = "AC-002", Name = "Mouse", Price = 19.99m, Availability = "Out of Stock", Category = "Accessories" },
+            new Product { Sku = "ST-001", Name = "External Hard Drive", Price = 59.99m, Availability = "In Stock", Category = "Storage" },
+            new Product { Sku = "WR-001", Name = "Smartwatch", Price = 199.99m, Availability = "Limited Stock", Category = "Wearables" }
+        }.OrderBy(p => p.Category).ToList();
+    }
+
+    private void Submit() => message = $"Added {order.Sku} to the order.";
+}

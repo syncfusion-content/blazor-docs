@@ -1,0 +1,56 @@
+@using Syncfusion.Blazor.DropDowns
+@using System.ComponentModel.DataAnnotations
+
+<EditForm Model="@ticket" OnValidSubmit="@Save">
+    <DataAnnotationsValidator />
+    <SfAutoComplete TValue="string" TItem="Label" Placeholder="Add a label" AllowCustom=true DataSource="@labels" @bind-Value="@ticket.Label" MinLength="2">
+        <AutoCompleteFieldSettings Value="Name" />
+    </SfAutoComplete>
+    <ValidationMessage For="@(() => ticket.Label)" />
+    <button type="submit">Save</button>
+</EditForm>
+
+<p>@status</p>
+
+@code {
+    public class Label
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+    }
+
+    public class Ticket
+    {
+        [Required(ErrorMessage = "Enter a label.")]
+        [StringLength(40, MinimumLength = 2)]
+        public string Label { get; set; }
+    }
+
+    private Ticket ticket = new Ticket();
+    private string status;
+
+    // In production, load and save labels through your data access layer.
+    private List<Label> labels = new List<Label>
+    {
+        new Label { Id = 1, Name = "Billing" },
+        new Label { Id = 2, Name = "Login issue" },
+        new Label { Id = 3, Name = "Feature request" },
+        new Label { Id = 4, Name = "Data export" }
+    };
+
+    private void Save()
+    {
+        // Collapse extra spaces, then compare without case.
+        var name = string.Join(' ', ticket.Label.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        var existing = labels.FirstOrDefault(l => string.Equals(l.Name, name, StringComparison.OrdinalIgnoreCase));
+        if (existing == null)
+        {
+            labels.Add(new Label { Id = labels.Max(l => l.Id) + 1, Name = name });
+            status = $"Created label '{name}'.";
+        }
+        else
+        {
+            status = $"Used existing label '{existing.Name}'.";
+        }
+    }
+}

@@ -3,3 +3,20 @@
 <SfAutoComplete TValue="string" TItem="Country" Placeholder="Select a country" AllowCustom=true DataSource="@LocalData">
     <AutoCompleteFieldSettings Value="Name" />
 </SfAutoComplete>
+
+@code {
+    public class Country
+    {
+        public string Name { get; set; }
+        public string Code { get; set; }
+    }
+
+    private List<Country> LocalData = new List<Country>
+    {
+        new Country { Name = "Australia", Code = "AU" },
+        new Country { Name = "Canada", Code = "CA" },
+        new Country { Name = "Germany", Code = "DE" },
+        new Country { Name = "India", Code = "IN" },
+        new Country { Name = "United States", Code = "US" }
+    };
+}
