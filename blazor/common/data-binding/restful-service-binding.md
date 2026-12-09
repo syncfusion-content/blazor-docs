@@ -18,7 +18,7 @@ Choose the suitable adaptor based on the RESTful service which you are using to 
 
 The following software are required:
 * Visual Studio 2022
-* .NET 6.0 or later
+* .NET 8.0 or later
 
 ## Create the database
 

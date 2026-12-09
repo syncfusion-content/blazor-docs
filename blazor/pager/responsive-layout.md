@@ -11,7 +11,7 @@ documentation: ug
 
 The Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor Pager component includes built-in responsive capabilities that automatically adapt its inner elements to the available viewport size. This behavior maintains optimal readability and usability on **mobile devices**, **tablets**, and **desktop monitors** without additional configuration or custom media queries, allowing developers to focus on application logic rather than UI adjustments.
 
-### Responsive behavior
+## Responsive behavior
 
 The **Pager** component continuously monitors changes in the browser window size and device resolution. Whenever a resize occurs, it dynamically recalculates the layout and rearranges its elements to best fit the available space. This includes adjusting numeric page links, navigation controls such as first, previous, next, and last buttons, as well as [PageSize](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridPageSettings.html#Syncfusion_Blazor_Grids_GridPageSettings_PageSize) selectors and informational text.
 
@@ -33,7 +33,7 @@ On larger screens, such as desktops and laptops, the Pager fully utilizes the av
 
 ![Blazor Pager with Responsive](./images/blazor-pager-largerscreen.webp)
 
-### Adaptive element management
+## Adaptive element management
 
 A key strength of the **Pager** component lies in its adaptive handling of individual UI elements. Instead of uniformly scaling content, it intelligently prioritizes and reorganizes elements based on the available width. This results in a more effective and user‑centric interface. Numeric page buttons, navigation controls, page size dropdowns, and informational text are all dynamically adjusted to remain accessible and clear, ensuring the layout adapts smoothly across different screen sizes.
 

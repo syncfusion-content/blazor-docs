@@ -3,7 +3,7 @@ layout: post
 title: Accessibility in Blazor - Syncfusion
 description: Check out and learn here all about the accessibility support of syncfusion blazor component and more.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 
