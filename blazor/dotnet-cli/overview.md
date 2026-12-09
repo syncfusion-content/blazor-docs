@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Syncfusion .NET CLI Overview for Blazor | Syncfusion®
-description: Learn to install and use the Syncfusion® .NET CLI (sfdotnet) to create Blazor apps with Syncfusion component demos, manage Syncfusion Blazor NuGet packages from a terminal.
+description: Learn to install and use the Syncfusion .NET CLI to create Blazor app with Syncfusion component demos, manage Syncfusion Blazor NuGet packages from a terminal.
 platform: Blazor
 control: Syncfusion<sup>®</sup> .NET CLI
 documentation: UG
@@ -25,7 +25,7 @@ This documentation covers the Blazor platform.
 
 The following software is required before you install and use the CLI:
 
-* A [.NET SDK](https://dotnet.microsoft.com/download) that contains the ASP.NET Core Blazor templates. The CLI creates Blazor projects through the installed official `blazor` and `blazorwasm` templates; it does not carry its own copy of those templates.
+* A [.NET SDK](https://dotnet.microsoft.com/en-us/download) that contains the ASP.NET Core Blazor templates. The CLI creates Blazor projects through the installed official `blazor` and `blazorwasm` templates; it does not carry its own copy of those templates.
 * Network access to the configured NuGet sources when restore or build is selected.
 N> The CLI reads each installed template's help output and offers only the target frameworks the installed template reports. .NET 10 (`net10.0`) is the default when available.
 
