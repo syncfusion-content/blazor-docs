@@ -31,92 +31,11 @@ N> Download the default and culture-specific resource files from the [blazor-loc
 
 ## Set up localization
 
-In this guide, we used Blazor Web App with **InteractiveMode** as **Auto**
+Follow the [common Blazor localization guide](../common/localization) for resource placement, culture configuration, and registering `SyncfusionLocalizer`.
 
-If you haven’t created your Blazor app yet, follow the [Blazor getting started guide](https://blazor.syncfusion.com/documentation/mention/getting-started-webapp) to create a project.
+## Add Mention component
 
-**Step 1: Adding culture-based .resx files**
-
-Add the default `SfResources.resx` file and the culture-specific files (for example, `SfResources.de.resx`) to the **Resources** folder of the application, and set **Access Modifier** of `SfResources.resx` to **Public**.
-
-**Step 2: Create localization service**
-
-Create a class that implements [ISyncfusionStringLocalizer](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ISyncfusionStringLocalizer.html) and returns the `ResourceManager` of `SfResources`.
-
-{% tabs %}
-
-{% highlight c# tabtitle="SyncfusionLocalizer.cs" %}
-
-using Syncfusion.Blazor;
-
-public class SyncfusionLocalizer : ISyncfusionStringLocalizer
-{
-    public string GetText(string key)
-    {
-        return this.ResourceManager.GetString(key);
-    }
-
-    public System.Resources.ResourceManager ResourceManager
-    {
-        get
-        {
-            // Replace the ApplicationNamespace with your application name.
-            return ApplicationNamespace.Resources.SfResources.ResourceManager;
-        }
-    }
-}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-**Step 3: Configure `Program.cs`**
-
-* Set the culture of the application
-* Register services: Register the `SyncfusionLocalizer` and Blazor services in `~/Program.cs`.
-
-{% tabs %}
-
-{% highlight c# tabtitle="Program.cs" %}
-
-using Syncfusion.Blazor;
-using BlazorWebApp.Client;
-using System.Globalization;
-
-CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("de-DE");
-CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("de-DE");
-
-var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents()
-    .AddInteractiveWebAssemblyComponents();
-builder.Services.AddSyncfusionBlazor();
-builder.Services.AddSingleton(typeof(ISyncfusionStringLocalizer), typeof(SyncfusionLocalizer));
-
-{% endhighlight %}
-
-{% endtabs %}
-
-**Step 4: Update project file**
-
-Add the following property to the project file (e.g., LocalizationSample.csproj):
-
-{% tabs %}
-
-{% highlight xml tabtitle=".csproj" %}
-
-<PropertyGroup>
-    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
-</PropertyGroup>
-
-{% endhighlight %}
-
-{% endtabs %}
-
-**Step 5: Add Mention component**
-
-Open a Razor file and add the Blazor Mention component.
+Add the Blazor Mention component to a Razor file. This guide uses a Blazor Web App with the **Auto** interactive render mode.
 
 {% tabs %}
 
@@ -169,9 +88,15 @@ Open a Razor file and add the Blazor Mention component.
 
 {% endtabs %}
 
-**Step 6: Run the application**
+The `Countries` list is intentionally empty so the `Mention_NoRecordsTemplate` message is displayed. Type `@` in the input area to open the suggestion popup.
+
+## Run the application
 
 Run the application using <kbd>Ctrl</kbd>+<kbd>F5</kbd> (Windows) or <kbd>⌘</kbd>+<kbd>F5</kbd> (macOS) to display the Blazor Mention with the selected culture.
 
 ![Blazor Localization Mention component](./images/blazor-localization-mention-component.webp)
 
+## See also
+
+* [Localization in Blazor components](../common/localization)
+* [Accessibility in Blazor Mention](./accessibility)
