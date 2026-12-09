@@ -16,7 +16,7 @@ The Interactive WebAssembly render mode combines the SEO and fast initial page l
 ## Prerequisites
 
 * [.NET SDK](https://dotnet.microsoft.com/en-us/download/dotnet) 10.0 or later
-* [Visual Studio](https://visualstudio.microsoft.com/downloads/) 2022 or later or [Visual Studio Code](https://code.visualstudio.com/) with [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) extension
+* [Visual Studio](https://visualstudio.microsoft.com/downloads/) 2026 or [Visual Studio Code](https://code.visualstudio.com/) with [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) extension
 
 ## Create a Blazor project
 
@@ -35,10 +35,10 @@ The generated `Components/App.razor` applies `InteractiveWebAssembly` to the app
 Install the [Syncfusion.Blazor.Grid](https://www.nuget.org/packages/Syncfusion.Blazor.Grid/) and [Syncfusion.Blazor.Themes](https://www.nuget.org/packages/Syncfusion.Blazor.Themes/) NuGet packages. All Syncfusion Blazor packages are available on [nuget.org](https://www.nuget.org/packages?q=syncfusion.blazor). See the [NuGet packages](https://blazor.syncfusion.com/documentation/nuget-packages) topic for details. In the integrated terminal, move to the client project and install the packages:
 
 {% tabs %}
-{% highlight razor tabtitle="Terminal" %}
+{% highlight bash tabtitle="Terminal" %}
 
-Install-Package Syncfusion.Blazor.Grid -Version {{ site.releaseversion }}
-Install-Package Syncfusion.Blazor.Themes -Version {{ site.releaseversion }}
+dotnet add package Syncfusion.Blazor.Grid --version {{ site.releaseversion }}
+dotnet add package Syncfusion.Blazor.Themes --version {{ site.releaseversion }}
 
 {% endhighlight %}
 {% endtabs %}
@@ -58,7 +58,7 @@ After the packages are installed, open the **~/_Imports.razor** file in the `.Cl
 
 ### Register the Blazor service
 
-Open the **Program.cs** file in both the server and client projects. Add the following namespace reference `using Syncfusion.Blazor;` at the top and and register the Syncfusion Blazor service.
+Open the **Program.cs** file in both the server and client projects. Add the following namespace reference `using Syncfusion.Blazor;` at the top and register the Syncfusion Blazor service.
 
 {% tabs %}
 {% highlight C# tabtitle="Program.cs" %}
@@ -98,7 +98,6 @@ Open the **Pages/Counter.razor** file in the client project and replace the exis
 {% highlight razor tabtitle="Counter.razor" %}
 
 @page "/counter"
-@rendermode InteractiveWebAssembly
 
 @using Syncfusion.Blazor.Grids
 
@@ -112,14 +111,14 @@ Open the **Pages/Counter.razor** file in the client project and replace the exis
     {
         var customers = new string[] { "James Hopper", "Michael Smith", "Sarah Johnson", "Robert Davis", "Emily Wilson" };
         var cities = new string[] { "New York", "Los Angeles", "Chicago", "Houston", "Phoenix" };
-        var rng = new Random();
+        var baseDate = new DateTime(2025, 1, 1);
         Orders = Enumerable.Range(1, 10).Select(x => new Order()
         {
             OrderID = 1000 + x,
-            CustomerName = customers[rng.Next(customers.Length)],
-            ShipCity = cities[rng.Next(cities.Length)],
+            CustomerName = customers[(x - 1) % customers.Length],
+            ShipCity = cities[(x - 1) % cities.Length],
             Freight = Math.Round(10.5 + (x * 7.3), 2),
-            OrderDate = DateTime.Now.AddDays(-x),
+            OrderDate = baseDate.AddDays(-x),
         }).ToList();
     }
 
@@ -139,10 +138,10 @@ The **Counter** page uses the Interactive WebAssembly render mode. During the in
 
 ### Run and verify the app
 
-Run the server project from the solution directory using the integrated terminal:
+In the integrated terminal, navigate to the main (server) project folder and run the application:
 
 {% tabs %}
-{% highlight razor tabtitle="Terminal" %}
+{% highlight bash tabtitle="Terminal" %}
 
 dotnet run
 
@@ -155,7 +154,7 @@ After the application starts, open the URL displayed in the terminal in a browse
 
 An Interactive WebAssembly component is first rendered on the server. A service registered only in the `Client` project's `Program.cs` is not available during this server prerender, so injecting a client-only service can cause a runtime dependency-injection error.
 
-Register a server capable implementation of the service in the server project's `Program.cs`, as well as the client implementation in the `.Client` project's `Program.cs`. For services that cannot run on the server, make the dependency optional during prerendering or disable prerendering for the affected component. See Microsoft's guidance on [client-side services that fail to resolve during prerendering](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/prerender?view=aspnetcore-11.0#client-side-services-fail-to-resolve-during-prerendering) and [disabling prerendering](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/prerender?view=aspnetcore-11.0#disable-prerendering).
+Register a server capable implementation of the service in the server project's `Program.cs`, as well as the client implementation in the `.Client` project's `Program.cs`. For services that cannot run on the server, make the dependency optional during prerendering or disable prerendering for the affected component. See Microsoft's guidance on [client-side services that fail to resolve during prerendering](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/prerender?view=aspnetcore-10.0#client-side-services-fail-to-resolve-during-prerendering) and [disabling prerendering](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/prerender?view=aspnetcore-10.0#disable-prerendering).
 
 ## See also
 
