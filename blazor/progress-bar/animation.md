@@ -39,7 +39,7 @@ Use `Delay` to wait before starting the transition, and shorten `Duration` for s
 </SfProgressBar>
 ```
 
-![Blazor ProgressBar with Delayed Animation](images/blazor-progressbar-Delayed-Animation.webp)
+![Blazor ProgressBar with delayed animation](images/blazor-progressbar-delayed-animation.webp)
 
 ## Toggle animation
 
@@ -100,9 +100,9 @@ Call `RefreshAsync()` on the `SfProgressBar` reference when you want to replay t
 }
 ```
 
-![Blazor ProgressBar with Replay Animation](images/blazor-progressbar-reply-animation.webp)
+![Blazor ProgressBar with Replay Animation](images/blazor-progressbar-replay-animation.webp)
 
-## File Upload Tracker
+## File upload tracker
 
 This sample simulates staged file upload progress with smooth `600ms` transitions between chunks.
 
@@ -140,13 +140,13 @@ This sample simulates staged file upload progress with smooth `600ms` transition
 
 ![Blazor ProgressBar with Upload tracker](images/blazor-progressbar-upload-tracker.webp)
 
-## Real-World Usage Scenarios
+## Real-world usage scenarios
 
-### File Upload Progress
+### File upload progress
 
 As chunks finish uploading, the progress bar animates smoothly between `10%`, `25%`, `55%`, `80%`, and `100%` so users see continuous forward motion.
 
-### Task Completion Summary
+### Task completion summary
 
 Analytics cards stagger their progress bar animations with `Delay` values (`0ms`, `200ms`, `400ms`) when a dashboard first loads.
 

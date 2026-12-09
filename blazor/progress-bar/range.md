@@ -9,7 +9,9 @@ documentation: ug
 
 # Blazor ProgressBar Range
 
-The Range feature in [Blazor ProgressBar](https://www.syncfusion.com/blazor-components/blazor-progressbar) defines the numeric bounds of a progress indicator and maps value intervals to distinct colors. You set the overall numeric span with [Minimum](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ProgressBar.SfProgressBar.html#Syncfusion_Blazor_ProgressBar_SfProgressBar_Minimum) and [Maximum](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ProgressBar.SfProgressBar.html#Syncfusion_Blazor_ProgressBar_SfProgressBar_Maximum), and you assign threshold colors using `ProgressBarRangeColors` and `ProgressBarRangeColor`.
+The Range feature in [Blazor ProgressBar](https://www.syncfusion.com/blazor-components/blazor-progressbar) defines the numeric bounds of a progress indicator and maps value intervals to colors along the bar. You set the overall numeric span with [Minimum](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ProgressBar.SfProgressBar.html#Syncfusion_Blazor_ProgressBar_SfProgressBar_Minimum) and [Maximum](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ProgressBar.SfProgressBar.html#Syncfusion_Blazor_ProgressBar_SfProgressBar_Maximum), and define each colored interval using `ProgressBarRangeColors` and `ProgressBarRangeColor`.
+
+Each `ProgressBarRangeColor` applies its color between its `Start` and `End` positions; these ranges do not make the entire bar switch to one color when a value crosses a threshold. Setting `IsGradient="true"` blends adjacent range colors into a continuous gradient.
 
 The following example sets custom `Minimum` and `Maximum` bounds on a linear ProgressBar.
 
@@ -59,36 +61,6 @@ In configuration-driven dashboards, you can generate `ProgressBarRangeColor` ite
 
 ![Blazor ProgressBar with Dynamic Range](images/blazor-progressbar-dynamic.webp)
 
-## Runtime range updates with user interaction
-
-You can bind `Value` to an input control so users can test how the ProgressBar transitions across ranges in real time.
-
-> This example uses `SfSlider`, which requires the [Syncfusion.Blazor.Inputs](https://www.nuget.org/packages/Syncfusion.Blazor.Inputs) NuGet package.
-
-```cshtml
-@using Syncfusion.Blazor.ProgressBar
-@using Syncfusion.Blazor.Inputs
-
-<div style="margin-bottom: 16px;">
-    <label>CPU Utilization: @CpuUsage%</label>
-    <SfSlider TValue="double" Min="0" Max="100" @bind-Value="@CpuUsage" />
-</div>
-
-<SfProgressBar Type="ProgressType.Linear" Value="@CpuUsage" Minimum="0" Maximum="100" Height="60" ShowProgressValue="true" IsGradient="true">
-    <ProgressBarRangeColors>
-        <ProgressBarRangeColor Color="#2E7D32" Start="0" End="50" />
-        <ProgressBarRangeColor Color="#F57C00" Start="50" End="80" />
-        <ProgressBarRangeColor Color="#C62828" Start="80" End="100" />
-    </ProgressBarRangeColors>
-</SfProgressBar>
-
-@code {
-    private double CpuUsage { get; set; } = 72;
-}
-```
-
-![Blazor ProgressBar Range Color Change](images/blazor-progressbar-change-range-ui.webp)
-
 ## Custom non-percentage scale
 
 When tracking metrics such as storage in gigabytes (`0` to `500 GB`), set `Minimum` and `Maximum` to match the domain unit directly.
@@ -109,11 +81,11 @@ When tracking metrics such as storage in gigabytes (`0` to `500 GB`), set `Minim
 
 ## Server health indicator
 
-This sample simulates live server CPU polling and updates the ProgressBar color automatically as load crosses thresholds.
+This sample simulates changes in server CPU load. Clicking **Simulate Load** updates the ProgressBar value; the configured green-to-orange-to-red gradient remains in place as the displayed load changes.
 
 ```cshtml
 @using Syncfusion.Blazor.ProgressBar
-
+@using Syncfusion.Blazor.Buttons
 
 <SfProgressBar Type="ProgressType.Linear" Value="@ServerLoad" Minimum="0" Maximum="100" Height="60" ShowProgressValue="true" IsGradient="true">
     <ProgressBarRangeColors>
@@ -123,7 +95,7 @@ This sample simulates live server CPU polling and updates the ProgressBar color 
     </ProgressBarRangeColors>
 </SfProgressBar>
 
-<button class="e-btn" @onclick="SimulateLoad">Simulate Load</button>
+<SfButton class="e-btn" @onclick="SimulateLoad">Simulate Load</SfButton>
 
 @code {
     private double ServerLoad { get; set; } = 35;
@@ -142,20 +114,20 @@ This sample simulates live server CPU polling and updates the ProgressBar color 
 
 ![Blazor ProgressBar with Health indicate](images/blazor-progressbar-health-indicator.webp)
 
-## Real-World Usage Scenarios
+## Real-world usage scenarios
 
-### Project Completion Tracker
+### Project completion tracker
 
 Project management tools group milestone progress into status bands:
 - `0–30%`: Not Started / Early Stage
 - `31–70%`: In Progress
 - `71–100%`: Near Completion / Completed
 
-### Student Grade Tracker
+### Student grade tracker
 
 Learning management systems map numeric scores (`0–100`) to performance tiers such as Needs Improvement, Satisfactory, and Excellent.
 
-## Related Features
+## See also
 
 - [ProgressBar Types](types.md)
 - [ProgressBar Customization](customization.md)
