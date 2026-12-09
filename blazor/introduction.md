@@ -591,17 +591,11 @@ The following resources help you get productive with the Blazor components quick
     * [Product Development Life Cycle](https://www.syncfusion.com/support/product-lifecycle/estudio)
 
 * Visual Studio
-    * [Getting started with Blazor Components in Web App](https://blazor.syncfusion.com/documentation/getting-started/blazor-web-app)
-    * [Getting started with Blazor Components in Server App](https://blazor.syncfusion.com/documentation/getting-started/blazor-server-side-visual-studio)
-    * [Getting started with Blazor Components in WebAssembly App](https://blazor.syncfusion.com/documentation/getting-started/blazor-webassembly-app)
+    * [Getting started with Blazor Components in Blazor Web App](https://blazor.syncfusion.com/documentation/getting-started/blazor-web-app)
+    * [Getting started with Blazor Components in Blazor Server App](https://blazor.syncfusion.com/documentation/getting-started/blazor-server-side-visual-studio)
+    * [Getting started with Blazor Components in Blazor WebAssembly App](https://blazor.syncfusion.com/documentation/getting-started/blazor-webassembly-app)
 
-* .NET CLI
-    * [Getting started with Blazor Components in Web App](https://blazor.syncfusion.com/documentation/getting-started/blazor-web-app)
-    * [Getting started with Blazor Components in Server App](https://blazor.syncfusion.com/documentation/getting-started/blazor-server-side-visual-studio)
-    * [Getting started with Blazor Components in WebAssembly App](https://blazor.syncfusion.com/documentation/getting-started/blazor-webassembly-app)
-
-* Visual Studio for Mac
-
-    * [Getting started with Blazor Components in Server App](https://blazor.syncfusion.com/documentation/getting-started/blazor-server-side-visual-studio)
-
-    * [Getting started with Blazor Components in WebAssembly App](https://blazor.syncfusion.com/documentation/getting-started/blazor-webassembly-app)
+* Visual Studio Code
+    * [Getting started with Blazor Components in Blazor Web App](https://blazor.syncfusion.com/documentation/getting-started/blazor-web-app?tabcontent=visual-studio-code)
+    * [Getting started with Blazor Components in Blazor Server App](https://blazor.syncfusion.com/documentation/getting-started/blazor-server-side-visual-studio?tabcontent=visual-studio-code)
+    * [Getting started with Blazor Components in Blazor WebAssembly App](https://blazor.syncfusion.com/documentation/getting-started/blazor-webassembly-app?tabcontent=visual-studio-code)

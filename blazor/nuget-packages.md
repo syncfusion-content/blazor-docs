@@ -3,7 +3,7 @@ layout: post
 title: NuGet Packages List for Blazor Components | Syncfusion®
 description: Learn here about the installing, managing and upgrading of NuGet packages of Blaor Components and much more details.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 

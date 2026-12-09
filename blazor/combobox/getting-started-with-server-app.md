@@ -3,7 +3,7 @@ layout: post
 title: Blazor ComboBox Server App Getting Started | Syncfusion®
 description: Learn how to get started with the Syncfusion Blazor ComboBox control in a Blazor Server app. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: ComboBox
+control: ComboBox
 documentation: ug
 ---
 

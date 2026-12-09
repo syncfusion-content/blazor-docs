@@ -9,9 +9,9 @@ documentation: ug
 
 # Blazor Agent Skills for AI Assistants
 
-This guide introduces **Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor Agent Skills**, a knowledge package that enables AI assistants such as Visual Studio Code, Cursor, and Code Studio to understand and generate accurate Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor code using official APIs, patterns, and theming guidelines.
+This guide introduces **Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor Agent Skills**, a knowledge package that enables AI assistants such as Visual Studio Code, Cursor, and BoldCreate to understand and generate accurate Syncfusion Blazor code using official APIs, patterns, and theming guidelines.
 
-Blazor Agent Skills reduce common issues with generic AI suggestions by grounding the assistant in accurate Syncfusion<sup style="font-size:70%">&reg;</sup> component usage patterns, API structures, supported features, and project-specific configuration.
+Blazor Agent Skills reduce common issues with generic AI suggestions by grounding the assistant in accurate Syncfusion component usage patterns, API structures, supported features, and project-specific configuration.
 
 ## Prerequisites
 
@@ -19,13 +19,13 @@ Before installing Blazor Agent Skills, make sure you have the following:
 
 - [Node.js](https://nodejs.org/en/) 22.20 or later. The [Skills CLI](https://github.com/vercel-labs/skills) requires this version to install and manage Syncfusion Blazor Skills.
 - A Blazor application, either existing or new. To create one, see [Getting Started with Blazor Web App](https://blazor.syncfusion.com/documentation/getting-started/blazor-web-app).
-- An AI agent or IDE that supports Agent Skills, such as [Visual Studio Code](https://code.visualstudio.com/docs/agent-customization/agent-skills), [Syncfusion<sup style="font-size:70%">&reg;</sup> Code Studio](https://boldcreate.ai/solutions/agent-skills), or [Cursor](https://cursor.com/docs/skills).
+- An AI agent or IDE that supports Agent Skills, such as [Visual Studio Code](https://code.visualstudio.com/docs/agent-customization/agent-skills), [Syncfusion BoldCreate](https://boldcreate.ai/solutions/agent-skills), or [Cursor](https://cursor.com/docs/skills).
 
 ## Installation
 
-Install [Blazor components skills](https://github.com/syncfusion/blazor-ui-components-skills) using the Skills CLI. You can also browse the available skills in the [Syncfusion<sup style="font-size:70%">&reg;</sup> listing on skills.sh](https://www.skills.sh/syncfusion).
+Install [Blazor components skills](https://github.com/syncfusion/blazor-ui-components-skills) using the Skills CLI. You can also browse the available skills in the [Syncfusion listing](https://www.skills.sh/syncfusion).
 
-If you use the Syncfusion<sup style="font-size:70%">&reg;</sup> .NET CLI, you can install the same skills directly through the CLI. For more information, see [Install AI component skills](https://blazor.syncfusion.com/documentation/dotnet-cli/install-skills).
+If you use the Syncfusion .NET CLI, you can install the same skills directly through the CLI. For more information, see [Install AI component skills](https://blazor.syncfusion.com/documentation/dotnet-cli/install-skills).
 
 ### Install all skills
 
@@ -115,13 +115,13 @@ Confirm that the skills are installed and that your AI assistant uses them.
 
 1. Run the following command to list the installed skills:
 
-   {% tabs %}
-   {% highlight bash tabtitle="NPM" %}
+      {% tabs %}
+      {% highlight bash tabtitle="NPM" %}
 
-   npx skills list
+      npx skills list
 
-   {% endhighlight %}
-   {% endtabs %}
+      {% endhighlight %}
+      {% endtabs %}
 
    The output includes the `syncfusion-blazor-*` skills you selected. Use `npx skills list -g` to list global skills.
 
@@ -141,24 +141,24 @@ N> The activity text depends on the agent and its version. Installing a skill ma
 
 ## What’s included
 
-1. **Component Usage & API Knowledge** - Curated guidance that explains how to add, configure, and compose Syncfusion® [Blazor components](https://www.syncfusion.com/blazor-components), including key parameters, events, services to register (where applicable), and common integration patterns for Blazor Server, WebAssembly, Web App, and MAUI environments.
+1. **Component Usage & API Knowledge** - Curated guidance that explains how to add, configure, and compose Syncfusion [Blazor components](https://www.syncfusion.com/blazor-components), including key parameters, events, services to register (where applicable), and common integration patterns for Blazor Server, WebAssembly, Web App, and MAUI environments.
 2. **Patterns & Best Practices** - Practical recommendations for component configuration, data binding approaches, and feature‑implementation workflows (for example, paging, sorting, filtering, editing, and validation for data components). The guidance is authored directly in the skill files and is not fetched from the documentation at run time.
-3. **Design‑System Guidance** - Includes information related to themes, styling customization, and Syncfusion® Blazor component best practices across different application types.
+3. **Design‑System Guidance** - Includes information related to themes, styling customization, and Syncfusion Blazor component best practices across different application types.
 
-## How Syncfusion<sup style="font-size:70%">&reg;</sup> Agent Skills Work
+## How Syncfusion Agent Skills Work
 
 1. **Reads relevant skill files based on queries**, retrieving component usage patterns, APIs, and best‑practice guidance from the installed Blazor Agent Skills. The assistant initially loads only skill names and descriptions, then dynamically loads the required skill and reference files as needed to provide accurate Syncfusion guidance.
-2. **Enforces Syncfusion<sup style="font-size:70%">&reg;</sup> best practices**, including:
+2. **Enforces Syncfusion best practices**, including:
 
    - Using the required [NuGet packages](https://blazor.syncfusion.com/documentation/nuget-packages) for each component, for example, [Syncfusion.Blazor.Grid](https://www.nuget.org/packages/Syncfusion.Blazor.Grid) for the DataGrid.
    - Registering applicable component dependencies in `Program.cs`.
    - Adding the correct theme and script imports.
    - Implementing proper data binding patterns for Blazor Server/WebAssembly/Web App.
-3. **Generates component‑accurate code**, avoiding invalid parameters or unsupported patterns. For the full API reference, see the [Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor API documentation](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.html).
+3. **Generates component‑accurate code**, avoiding invalid parameters or unsupported patterns. For the full API reference, see the [Syncfusion Blazor API documentation](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.html).
 
 ### Using the AI Assistant
 
-Once skills are installed, the assistant can be used to generate and update Syncfusion® Blazor code for tasks such as:
+Once skills are installed, the assistant can be used to generate and update Syncfusion Blazor code for tasks such as:
 
 - "Add a DataGrid with paging, sorting, and filtering."
 - "Create a Scheduler with week view and drag‑drop capabilities."
@@ -169,7 +169,7 @@ Once skills are installed, the assistant can be used to generate and update Sync
 
 ## Skills CLI Commands
 
-After installation, manage Syncfusion<sup style="font-size:70%">&reg;</sup> Agent Skills using the following commands:
+After installation, manage Syncfusion Agent Skills using the following commands:
 
 ### List Skills
 
@@ -229,7 +229,7 @@ N> After you run `npx skills remove`, confirm the result with `npx skills list`.
 
 **Which agents and IDEs are supported?**
 
-Any agent or IDE that supports Agent Skills and loads local skill files, such as Visual Studio Code, Cursor, and Code Studio. The Skills CLI lists its supported agents in the [supported agents reference](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+Any agent or IDE that supports Agent Skills and loads local skill files, such as Visual Studio Code, Cursor, and BoldCreate. The Skills CLI lists its supported agents in the [supported agents reference](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
 **Are skills loaded automatically?**
 
