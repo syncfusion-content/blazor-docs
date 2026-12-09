@@ -1,9 +1,9 @@
 ---
 layout: post
 title: Blazor AutoComplete Server App Getting Started | Syncfusion®
-description: Learn how to get started with the Syncfusion Blazor AutoComplete control. Explore setup, features, examples, and customization options.
+description: Learn how to get started with the Blazor AutoComplete control in Server app. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: AutoComplete
+control: AutoComplete
 documentation: ug
 ---
 

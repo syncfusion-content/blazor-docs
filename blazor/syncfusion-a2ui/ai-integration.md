@@ -173,7 +173,7 @@ Replace the contents of **Pages/Home.razor** with the snippet below. It builds o
     private SurfaceModel? _surface;
     private ISubscription? _actionSubscription;
 
-    // TODO: Update this URL to point to your A2UI agent endpoint
+    // The bundled Contoso Dynamics agent runs locally at this URL.
     private const string AgentUrl = "http://localhost:10004";
 
     protected override void OnInitialized()
