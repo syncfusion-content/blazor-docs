@@ -75,7 +75,7 @@ The `AriaLabel` property sets the accessible name of the layout. The default val
     </DockingLayoutPanes>
 </SfDockingLayout>
 ```
-{% previewsample "xxxx" backgroundimage "[Blazor Docking Layout](xxxx)" %}
+
 
 N> Give every pane a meaningful `Title`. When you use a `HeaderTemplate`, the accessible name of the tab still comes from the `Title`.
 

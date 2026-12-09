@@ -109,7 +109,6 @@ In `Free` mode, these rules do not apply.
     </DockingLayoutPanes>
 </SfDockingLayout>
 ```
-{% previewsample "xxxx" backgroundimage "[Blazor Docking Layout](xxxx)" %}
 
 ## Header template
 
