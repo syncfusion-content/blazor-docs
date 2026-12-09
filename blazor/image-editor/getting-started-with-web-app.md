@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor Image Editor in Web App | Syncfusion
 description: Learn how to get started with the Syncfusion Blazor Image Editor in a Blazor Web App with installation and setup steps.
 platform: Blazor
-component: Image Editor
+control: Image Editor
 documentation: ug
 ---
 

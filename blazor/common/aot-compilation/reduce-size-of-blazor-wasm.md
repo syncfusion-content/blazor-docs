@@ -56,7 +56,7 @@ Control Intermediate Language (IL) trimming on a per-assembly basis by supplying
 
 To [enable Intermediate Language trimming](https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/prepare-libraries-for-trimming#enable-project-specific-trimming) in a Blazor application, update the project file as shown below. This example demonstrates how to configure trimming using the Grid paging feature.
 
-#### How to Enable Intermediate Language Trimming Safely for Blazor Grid
+### How to Enable Intermediate Language Trimming Safely for Blazor Grid
 
 1. Modify your project file (.csproj) to include trimmable assemblies and descriptors:
   ```xml

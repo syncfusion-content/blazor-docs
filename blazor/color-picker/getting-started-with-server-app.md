@@ -3,7 +3,7 @@ layout: post
 title: Blazor Color Picker Server App Getting Started | Syncfusion®
 description: Learn how to get started with the Syncfusion Blazor Color Picker control. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: Color Picker
+control: Color Picker
 documentation: ug
 ---
 

@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor Chips in Blazor Web App | Syncfusion®
 description: Learn how to get started with the Syncfusion Blazor Chips control. Explore setup, features, examples, and customization options.
 platform: Blazor
-component: Chips
+control: Chips
 documentation: ug
 ---
 

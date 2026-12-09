@@ -3,7 +3,7 @@ layout: post
 title: Blazor Dropdown Tree Server App Getting Started | Syncfusion®
 description: Learn how to get started with the Syncfusion Blazor Dropdown Tree in a Blazor Server app with installation and configuration steps.
 platform: Blazor
-component: Dropdown Tree
+control: Dropdown Tree
 documentation: ug
 ---
 
