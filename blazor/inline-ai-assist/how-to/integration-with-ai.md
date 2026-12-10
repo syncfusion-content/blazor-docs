@@ -19,8 +19,8 @@ N> The Microsoft AI extension libraries are currently in preview and may include
 
 Before integrating `Inline AI Assist` with `Microsoft.Extensions.AI`, ensure the `SfInlineAIAssist` component is rendered by following the appropriate project guidelines:
 
-* [Blazor Web App](../getting-started-webapp)
-* [Blazor WASM App](../getting-started)
+* [Blazor Web App](../getting-started)
+* [Blazor WASM App](../getting-started-wasm)
 
 ## Prerequisites for Microsoft.Extensions.AI integration
 
@@ -111,8 +111,8 @@ In the following example, user input is sent to the injected `IChatClient`.
         // Send the user’s prompt to the AI model
         var chatResponse = await ChatClient.GetResponseAsync(args.Prompt, new ChatOptions());
         // Clean up extra whitespace
-        htmlContent = Regex.Replace(htmlContent, @"\s+", " ").Trim();
-        // Set the cleaned HTML as the response
+        string htmlContent = Regex.Replace(chatResponse.Text ?? string.Empty, @"\s+", " ").Trim();
+        // Set the cleaned content as the response
         args.Response = htmlContent;
     }
 }

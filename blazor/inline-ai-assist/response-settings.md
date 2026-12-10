@@ -9,7 +9,7 @@ documentation: ug
 
 # Response actions in Inline AI Assist component
 
-You can render response action popup by using `Items` property in the `ResponseSettings` tag helper.
+You can render response action popup by using `Items` property in the `ResponseActions` component.
 
 ## Built-in response items
 
@@ -19,7 +19,7 @@ Built-in items appear by default and cannot be removed, but custom items can be 
 
 ## Custom response item configuration
 
-You can use the `ResponseSettings` tag to add custom items for the response popup in Inline AI Assist. The custom items will be added with the existing built-in items in the response popup. The custom items will be displayed together with the existing built-in items in the response popup.
+You can use the `ResponseActions` tag to add custom items for the response popup in Inline AI Assist. The custom items will be added with the existing built-in items in the response popup. The custom items will be displayed together with the existing built-in items in the response popup.
 
 Each response item object can include the following properties:
 
@@ -29,14 +29,14 @@ Each response item object can include the following properties:
 | IconCss     | string  | ''      | Specifies the CSS class for the item's icon.                     |
 | Disabled    | boolean | false   | Specifies whether the response item is disabled and unselectable.|
 | GroupBy     | string  | ''      | Specifies the group category for organizing related items.       |
-| Id          | string  | ''      | Specifies a unique identifier for the response item.             |
+| ID          | string  | ''      | Specifies a unique identifier for the response item.             |
 | Tooltip     | string  | ''      | Specifies the tooltip text displayed on hover.                   |
 
 ## Response interactions
 
-The `ItemSelect` event is triggered when an item is selected from the response popup in the Inline AI Assist component.
+The `ItemSelect` event of the `ResponseActions` is triggered when an item is selected from the response popup in the Inline AI Assist component. Its `ResponseItemSelectEventArgs` argument provides the selected item in the `Item` property and a `Cancel` property to prevent the selected item from being processed.
 
-The below example demonstrates the `ResponseSettings` tag
+The below example demonstrates the `ResponseActions` tag
 
 {% tabs %}
 {% highlight razor tabtitle="razor" %}

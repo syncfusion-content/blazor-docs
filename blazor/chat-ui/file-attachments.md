@@ -57,7 +57,7 @@ Set the [SaveUrl](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Intera
 
 ## Setting file type
 
-You can use the [AllowedFileTypes](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ChatUIAttachment.html#Syncfusion_Blazor_InteractiveChat_ChatUIAttachment_AllowedFileTypes) property to specify which file types users can upload. This property accepts file extensions (e.g., '.pdf', '.docx') or MIME types to control the types of files that can be attached.
+You can use the [AllowedFileTypes](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ChatUIAttachment.html#Syncfusion_Blazor_InteractiveChat_ChatUIAttachment_AllowedFileTypes) property to specify which file types users can upload. This property accepts a comma-separated list of file extensions (e.g., '.pdf,.docx') to control the types of files that can be attached. By default, it is empty, which allows all file types.
 
 ```cshtml
 
@@ -131,7 +131,7 @@ Control the format used to send files to the server using the [SaveFormat](https
 
  ## Setting server path
 
-The [Path](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ChatUIAttachment.html#Syncfusion_Blazor_InteractiveChat_ChatUIAttachment_Path) property specifies the public base URL where uploaded files are (or will be) hosted. When this property is set, it takes precedence over the value defined in [SaveFormat](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ChatUIAttachment.html#Syncfusion_Blazor_InteractiveChat_ChatUIAttachment_SaveFormat). This means that even if saveFormat includes a different location or structure for storing files, the path property will be used it for generating the file URL.
+The [Path](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ChatUIAttachment.html#Syncfusion_Blazor_InteractiveChat_ChatUIAttachment_Path) property specifies the public base URL where uploaded files are (or will be) hosted. When this property is set, it takes precedence over the value defined in [SaveFormat](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ChatUIAttachment.html#Syncfusion_Blazor_InteractiveChat_ChatUIAttachment_SaveFormat). This means that even if `SaveFormat` includes a different location or structure for storing files, the `Path` property will be used for generating the file URL.
 
 ```cshtml
 

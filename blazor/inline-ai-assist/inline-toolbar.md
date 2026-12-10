@@ -9,7 +9,7 @@ documentation: ug
 
 # Inline toolbar in Blazor Inline AI Assist
 
-You can render the inline toolbar items by using the `Items` property in the `InlineToolbarItem` tag helper.
+You can render the inline toolbar items by adding `InlineToolbarItem` components inside the `InlineToolbar` component.
 
 ## Configure the toolbar and positioning
 
@@ -44,12 +44,10 @@ By settings ToolbarPosition as `Bottom`, footer items will be rendered at the bo
     </div>
     <SfInlineAIAssist @ref="inlineAssist" RelateTo="#summarizeButton" PromptRequested="OnPromptRequestAsync">
         <InlineToolbar ToolbarPosition="@currentToolbarPosition" ItemClick="OnToolbarItemClickAsync">
-            <InlineToolbarItems>
-                @foreach (var item in toolbarItems)
-                {
-                    <InlineToolbarItem Text="@item.Text" IconCss="@item.IconCss" Tooltip="@item.Tooltip"></InlineToolbarItem>
-                }
-            </InlineToolbarItems>
+            @foreach (var item in toolbarItems)
+            {
+                <InlineToolbarItem Text="@item.Text" IconCss="@item.IconCss" Tooltip="@item.Tooltip"></InlineToolbarItem>
+            }
         </InlineToolbar>
         <ResponseActions ItemSelect="OnItemSelectAsync"></ResponseActions>
     </SfInlineAIAssist>
@@ -114,23 +112,22 @@ By default, the inline toolbar renders the `Send` item which allows users to sen
 
 ## Adding custom items
 
-You can use the `InlineToolbarSettings` property to add custom items for the inline toolbar in the Inline AI Assist. The custom items will be added with the existing built-in items in the inline toolbar.
+You can add `InlineToolbarItem` components inside the `InlineToolbar` to add custom items for the inline toolbar in the Inline AI Assist. The custom items will be added with the existing built-in items in the inline toolbar.
 
-Each toolbar item object can include the following properties:
+Each toolbar item can include the following properties:
 
-| Property    | Type    | Default  | Description                                                        |
-|-------------|---------|----------|--------------------------------------------------------------------|
-| `IconCss`   | string  | ''       | Specifies the CSS class for the item's icon.                       |
-| `Type`      | string  | 'Button' | Supports three types of items: `Button`, `Separator`, and `Input`. |
-| `Text`      | string  | ''       | Specifies the text label for the toolbar item.                     |
-| `Template`  | string  | ''       | Specifies a custom template for the toolbar item.                  |
-| `Visible`   | boolean | true     | Specifies whether to show or hide the toolbar item.                |
-| `Id`        | string  | ''       | Specifies a unique identifier for the toolbar item.                |
-| `Disabled`  | boolean | false    | Specifies whether the toolbar item is disabled and unselectable.   |
-| `Tooltip`   | string  | ''       | Specifies the tooltip text displayed on hover.                     |
-| `CssClass`  | string  | ''       | Specifies custom CSS classes for styling the toolbar item.         |
-| `Align`     | string  | 'Left'   | Specifies the alignment of the toolbar item (Left, Center, Right). |
-| `TabIndex`  | number  | -1       | Specifies the tab order for keyboard navigation.                   |
+| Property    | Type       | Default  | Description                                                        |
+|-------------|------------|----------|--------------------------------------------------------------------|
+| `IconCss`   | string     | ''       | Specifies the CSS class for the item's icon.                       |
+| `Type`      | ItemType   | `Button` | Specifies the type of the toolbar item, such as `Button`, `Separator`, and `Input`. |
+| `Text`      | string     | ''       | Specifies the text label for the toolbar item.                     |
+| `Template`  | RenderFragment | null | Specifies a custom template for the toolbar item.                  |
+| `Visible`   | boolean    | true     | Specifies whether to show or hide the toolbar item.                |
+| `Disabled`  | boolean    | false    | Specifies whether the toolbar item is disabled and unselectable.   |
+| `Tooltip`   | string     | ''       | Specifies the tooltip text displayed on hover.                     |
+| `CssClass`  | string     | ''       | Specifies custom CSS classes for styling the toolbar item.         |
+| `Align`     | ItemAlign  | `Right`  | Specifies the alignment of the toolbar item (Left, Center, Right). |
+| `TabIndex`  | int        | -1       | Specifies the tab order for keyboard navigation.                   |
 
 Below sample demonstrates the usage of custom toolbar items in Inline Assist control.
 
@@ -165,12 +162,10 @@ Below sample demonstrates the usage of custom toolbar items in Inline Assist con
     </div>
     <SfInlineAIAssist @ref="inlineAssist" RelateTo="#summarizeButton" PromptRequested="OnPromptRequestAsync">
         <InlineToolbar ItemClick="OnToolbarItemClickAsync">
-            <InlineToolbarItems>
-                @foreach (var item in toolbarItems)
-                {
-                    <InlineToolbarItem Text="@item.Text" IconCss="@item.IconCss" Tooltip="@item.Tooltip"></InlineToolbarItem>
-                }
-            </InlineToolbarItems>
+            @foreach (var item in toolbarItems)
+            {
+                <InlineToolbarItem Text="@item.Text" IconCss="@item.IconCss" Tooltip="@item.Tooltip"></InlineToolbarItem>
+            }
         </InlineToolbar>
         <ResponseActions ItemSelect="OnItemSelectAsync"></ResponseActions>
     </SfInlineAIAssist>
@@ -224,7 +219,7 @@ Below sample demonstrates the usage of custom toolbar items in Inline Assist con
 
 ## Toolbar ItemClick event
 
-The `ItemClick` event is triggered when the inline toolbar item is clicked.
+The `ItemClick` event of the `InlineToolbar` is triggered when the inline toolbar item is clicked. Its `ToolbarItemClickEventArgs` argument provides the clicked item in the `Item` property, a `Cancel` property to prevent the default action, and the `Event` property with the mouse event information.
 
 {% tabs %}
 {% highlight razor tabtitle="razor" %}

@@ -120,7 +120,7 @@ Add the Direct Line secret to `Web.config`:
 
 ## Configure Chat UI
 
-Use the [MessageSend](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfChatUI.html#Syncfusion_Blazor_InteractiveChat_SfChatUI_MessageSend) event to handle message exchanges. This event is triggered before a message is sent, allowing you to forward it to the bot via the Direct Line API. Use the `AddMessageAsync` method (via a reference to the component) to programmatically add the bot's reply to the Chat UI.
+Use the [MessageSend](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfChatUI.html#Syncfusion_Blazor_InteractiveChat_SfChatUI_MessageSend) event to handle message exchanges. This event is triggered before a message is sent, allowing you to forward it to the bot via the Direct Line API. Add the bot's reply to the [Messages](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfChatUI.html#Syncfusion_Blazor_InteractiveChat_SfChatUI_Messages) collection (via a reference to the component) to programmatically display it in the Chat UI.
 
 Create or modify a Razor component (e.g., `Pages/Chat.razor`) to integrate the Chat UI with the Direct Line API:
 
@@ -153,7 +153,7 @@ Create or modify a Razor component (e.g., `Pages/Chat.razor`) to integrate the C
     private string currentUserId = "user1";
     private bool isConnected = false;
 
-    private async Task OnMessageSend(MessageSendEventArgs args)
+    private async Task OnMessageSend(ChatMessageSendEventArgs args)
     {
         // Initialize Direct Line connection on first message if not already connected
         if (!isConnected)
@@ -166,7 +166,7 @@ Create or modify a Razor component (e.g., `Pages/Chat.razor`) to integrate the C
                 var data = await response.Content.ReadFromJsonAsync<dynamic>();
                 if (data?.error != null)
                 {
-                    await ChatUI.AddMessageAsync(new ChatMessage { Text = "Failed to connect to bot.", Author = BotUserModel });
+                    ChatUI.Messages.Add(new ChatMessage { Text = "Failed to connect to bot.", Author = BotUserModel });
                     return;
                 }
 
@@ -181,7 +181,7 @@ Create or modify a Razor component (e.g., `Pages/Chat.razor`) to integrate the C
             }
             catch (Exception ex)
             {
-                await ChatUI.AddMessageAsync(new ChatMessage { Text = "Sorry, I couldn't connect to the bot.", Author = BotUserModel });
+                ChatUI.Messages.Add(new ChatMessage { Text = "Sorry, I couldn't connect to the bot.", Author = BotUserModel });
                 Console.WriteLine($"Connection error: {ex.Message}");
                 return;
             }
@@ -189,7 +189,6 @@ Create or modify a Razor component (e.g., `Pages/Chat.razor`) to integrate the C
 
         // Send message to bot via JSInterop
         await JS.InvokeVoidAsync("sendToBot", directLine, args.Message.Text, currentUserId);
-        args.Cancel = true; // Prevent default send
     }
 
     private Task OnCreated()
@@ -201,7 +200,8 @@ Create or modify a Razor component (e.g., `Pages/Chat.razor`) to integrate the C
     [JSInvokable]
     public async Task ReceiveBotMessage(string messageText)
     {
-        await ChatUI.AddMessageAsync(new ChatMessage { Text = messageText, Author = BotUserModel });
+        ChatUI.Messages.Add(new ChatMessage { Text = messageText, Author = BotUserModel });
+        await InvokeAsync(StateHasChanged);
     }
 }
 

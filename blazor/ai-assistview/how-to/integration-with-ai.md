@@ -19,8 +19,8 @@ N> The Microsoft AI extension libraries are currently in preview and may include
 
 Before integrating `AI AssistView` with `Microsoft.Extensions.AI`, ensure the `SfAIAssistView` component is rendered by following the appropriate project guidelines:
 
-* [Blazor Web App](../getting-started-webapp)
-* [Blazor WASM App](../getting-started)
+* [Blazor Web App](../getting-started)
+* [Blazor WASM App](../getting-started-wasm)
 
 ## Prerequisites for Microsoft.Extensions.AI integration
 

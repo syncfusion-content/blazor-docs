@@ -553,7 +553,7 @@ A message can be removed from the conversation by clicking the trash icon in the
 
 ### Setting Toolbar Width
 
-You can use the `Width` property to set width of the `MessageToolbar` tag directive of Chat UI. By default, the value is `100%`.
+You can use the `Width` property to set width of the `MessageToolbar` tag directive of Chat UI. By default, the value is `auto`.
 
 ```cshtml
 

@@ -11,7 +11,7 @@ documentation: ug
 
 ## Adding response
 
-You can use the `AddResponse` public method to add the response to the Inline AI Assist.
+You can use the `UpdateResponseAsync` public method to add the response to the Inline AI Assist. It accepts the response string and an optional `isFinalUpdate` flag (default `true`) that can be set to `false` while streaming partial content.
 
 {% tabs %}
 {% highlight razor tabtitle="razor" %}
@@ -82,7 +82,7 @@ You can use the `AddResponse` public method to add the response to the Inline AI
 
 ## Executing prompt
 
-You can use the `ExecutePrompt` method to execute the prompts dynamically in the Inline AI Assist. It accepts prompts as string values, which triggers the `PromptRequest` event and performs the callback actions.
+You can use the `ExecutePromptAsync` method to execute the prompts dynamically in the Inline AI Assist. It accepts prompts as string values, which triggers the `PromptRequested` event and performs the callback actions.
 
 {% tabs %}
 {% highlight razor tabtitle="razor" %}
@@ -153,11 +153,11 @@ You can use the `ExecutePrompt` method to execute the prompts dynamically in the
 
 ## Showing popup
 
-You can use `ShowPopup` method to open the Inline AI Assist popup and optionally position it at specified coordinates.
+You can use `ShowPopupAsync` method to open the Inline AI Assist popup and optionally position it at specified coordinates (`x` and `y`, both default to `0`).
 
 ## Hiding popup
 
-You can use `HidePopup` method to close the Inline AI Assist popup.
+You can use `HidePopupAsync` method to close the Inline AI Assist popup.
 
 {% tabs %}
 {% highlight razor tabtitle="razor" %}
@@ -233,11 +233,11 @@ You can use `HidePopup` method to close the Inline AI Assist popup.
 
 ## Showing command popup
 
-Use `ShowCommandPopup` to open the command action popup; it only opens when the Inline AI Assist popup is already opened.
+Use `ShowCommandPopupAsync` to open the command action popup; it only opens when the Inline AI Assist popup is already opened.
 
 ## Hiding command popup
 
-You can use `HideCommandPopup` to close the command action popup in the Inline AI Assist control.
+You can use `HideCommandPopupAsync` to close the command action popup in the Inline AI Assist control.
 
 {% tabs %}
 {% highlight razor tabtitle="razor" %}

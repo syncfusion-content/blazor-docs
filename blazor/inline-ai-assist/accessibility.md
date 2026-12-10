@@ -56,7 +56,8 @@ The following keyboard shortcuts are supported by the Inline AI Assist component
 
 | Windows | Mac | Actions |
 | --- | --- | --- |
-| <kbd>Enter</kbd> | <kbd>Enter</kbd> | Select the focused item. |
+| <kbd>Enter</kbd> | <kbd>Enter</kbd> | Submits the prompt when the focus is in the prompt editor, or selects the focused item. |
+| <kbd>Shift</kbd> + <kbd>Enter</kbd> | <kbd>⇧</kbd> + <kbd>Enter</kbd> | Inserts a new line in the prompt editor. |
 | <kbd>Tab</kbd> | <kbd>Tab</kbd> | Moves focus forward through the interactive elements. |
 | <kbd>Shift</kbd> + <kbd>Tab</kbd> | <kbd>⇧</kbd> + <kbd>Tab</kbd> | Moves focus backward through the interactive elements. |
 <b>Inline AI Assist Toolbars</b>|||

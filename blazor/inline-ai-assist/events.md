@@ -77,7 +77,7 @@ The `Opened` event is triggered when the Inline AI Assist popup is opened.
 {% endhighlight %}
 {% endtabs %}
 
-### Closed
+## Closed
 
 The `Closed` event is triggered when the Inline AI Assist popup is closed.
 

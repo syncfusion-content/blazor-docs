@@ -265,7 +265,7 @@ dotnet run
 
 ## Response display modes
 
-Responses can be shown in two modes: `Inline` (updates content in-place) and `Popup` (shows responses in a floating popup). Toggle this behavior with the `ResponseMode` property.
+Responses can be shown in two modes: `Inline` (the response is not rendered inside the popup and is handled externally) and `Popup` (shows responses inside the popup, the default). Toggle this behavior with the `ResponseMode` property.
 
 {% tabs %}
 {% highlight razor tabtitle="Home.razor" %}

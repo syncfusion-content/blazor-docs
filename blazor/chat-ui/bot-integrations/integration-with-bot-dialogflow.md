@@ -133,7 +133,7 @@ In the [MessageSend](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Int
 
 ### Displaying Bot Response
 
-* Use the `AddMessageAsync` method (via a reference to the component) to programmatically add the bot's reply to the Chat UI.
+* Add the bot's reply to the [Messages](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfChatUI.html#Syncfusion_Blazor_InteractiveChat_SfChatUI_Messages) collection (via a reference to the component) to programmatically display it in the Chat UI.
 
 * Create or modify a Razor component (`e.g., Pages/Chat.razor`) to integrate the Chat UI with the Dialogflow backend:
 
@@ -162,7 +162,7 @@ In the [MessageSend](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Int
     private string currentUserId = "user1";
     private readonly HttpClient httpClient = new();
 
-    private async Task OnMessageSend(MessageSendEventArgs args)
+    private async Task OnMessageSend(ChatMessageSendEventArgs args)
     {
         // The user message will be added automatically after this event
         // Send to backend
@@ -174,18 +174,17 @@ In the [MessageSend](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Int
             {
                 var data = await response.Content.ReadFromJsonAsync<dynamic>();
                 // Add bot's reply
-                await ChatUI.AddMessageAsync(new ChatMessage { Text = data.reply.ToString(), Author = BotUserModel });
+                ChatUI.Messages.Add(new ChatMessage { Text = data.reply.ToString(), Author = BotUserModel });
             }
             else
             {
-                await ChatUI.AddMessageAsync(new ChatMessage { Text = "Sorry, I couldn't contact the server.", Author = BotUserModel });
+                ChatUI.Messages.Add(new ChatMessage { Text = "Sorry, I couldn't contact the server.", Author = BotUserModel });
             }
         }
         catch (Exception)
         {
-            await ChatUI.AddMessageAsync(new ChatMessage { Text = "Sorry, I couldn't contact the server.", Author = BotUserModel });
+            ChatUI.Messages.Add(new ChatMessage { Text = "Sorry, I couldn't contact the server.", Author = BotUserModel });
         }
-        args.Cancel = true; // Prevent default send if needed, but user message is already added
     }
 }
 

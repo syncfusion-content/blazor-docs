@@ -9,11 +9,11 @@ documentation: ug
 
 # Commands configuration in Blazor Inline AI Assist
 
-You can render and use the command action popup by using the `Commands` property in the `CommandSettings` tag helper. This property helps to supply commands, control popup dimensions, and customize behavior.
+You can render and use the command action popup by using the `Commands` property in the `CommandMenu` component. This property helps to supply commands, control popup dimensions, and customize behavior.
 
 ## Configure command items
 
-You can use the `CommandSettings` tag to add commands that populate the command popup. Each command item can perform a quick request based on the configured `Prompt`.
+You can use the `CommandMenu` tag to add commands that populate the command popup. Each command item can perform a quick request based on the configured `Prompt`.
 
 Each command item object can include the following properties:
 
@@ -24,22 +24,22 @@ Each command item object can include the following properties:
 | IconCss     | string  | ''      | Specifies the CSS class for the item's icon.                 |
 | Disabled    | boolean | false   | Specifies whether the command is disabled and unselectable.  |
 | GroupBy     | string  | ''      | Specifies the group category for organizing related commands.|
-| Id          | string  | ''      | Specifies a unique identifier for the command item.          |
+| ID          | string  | ''      | Specifies a unique identifier for the command item.          |
 | Tooltip     | string  | ''      | Specifies the tooltip text displayed on hover.               |
 
 ## Command interactions
 
-The `ItemSelect` event is triggered when a command item is selected from the command popup in the Inline AI Assist control.
+The `ItemSelect` event of the `CommandMenu` is triggered when a command item is selected from the command popup in the Inline AI Assist control. Its `CommandItemSelectEventArgs` argument provides the selected item in the `Command` property and a `Cancel` property to prevent the selected command from being processed.
 
 ## Customization of AI commands popup
 
 ### Setting popup width
 
-Control the popup width with `PopupWidth` property in the CommandSettings. Accepts CSS values or number (px).
+Control the popup width with `PopupWidth` property in the `CommandMenu`. Accepts any valid CSS width value as a string (for example, `250px`).
 
 ### Setting popup height
 
-Control the popup height with `PopupHeight` property in the CommandSettings. Use this to enable scrollable lists when many commands exist.
+Control the popup height with `PopupHeight` property in the `CommandMenu`. The default value is `auto`. Use this to enable scrollable lists when many commands exist.
 
 ```cshtml
 @using Syncfusion.Blazor.InteractiveChat
@@ -74,9 +74,9 @@ Control the popup height with `PopupHeight` property in the CommandSettings. Use
     private List<CommandItem> commandItems = new List<CommandItem>
     {
         new CommandItem { Label = "Summarize", Prompt = "Summarize the content", IconCss =  "e-icons e-collapse-2"},
-        new CommandItem { Label = "Shorten", Prompt = "Shorten the content", IconCss = "e-icons     e-shorten"},
+        new CommandItem { Label = "Shorten", Prompt = "Shorten the content", IconCss = "e-icons e-shorten"},
         new CommandItem { Label = "Translate", Prompt = "Translate the content", IconCss =  "e-icons e-translate"},
-        new CommandItem { Label = "Make professional", Prompt = "Make the content more  professional", IconCss = "e-icons e-elaborate"}
+        new CommandItem { Label = "Make professional", Prompt = "Make the content more professional", IconCss = "e-icons e-elaborate"}
     };
     private async Task OnPromptRequestAsync(PromptRequestedEventArgs args)
     {

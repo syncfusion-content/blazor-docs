@@ -68,7 +68,7 @@ The [Blazor AI AssistView](https://www.syncfusion.com/blazor-components/blazor-a
 |---------|---------|-------------|
 | **[Configure footer toolbar](./toolbar-items#configure-footer-toolbar)** | Set up prompt and response toolbar items | Message level actions |
 | **[Adding header toolbar items](./toolbar-items#adding-header-toolbar-items)** | Add actions to the component header | Global chat controls |
-| **[Built-in toolbar items](./toolbar-items#built-in-toolbar-items)** | Use predefined items such as copy, regenerate, and edit | Out-of-box productivity |
+| **[Built-in toolbar items](./toolbar-items#built-in-toolbar-items)** | Use predefined items such as edit, copy, read aloud, like, and dislike | Out-of-box productivity |
 | **[Toolbar positioning](./toolbar-items#toolbar-positioning)** | Place toolbars wherever they fit the UI | Flexible layouts |
 | **[Adding custom items](./toolbar-items#adding-custom-items)** | Add application-specific actions | Tailored experiences |
 
