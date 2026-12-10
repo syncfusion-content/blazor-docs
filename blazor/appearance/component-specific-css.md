@@ -36,98 +36,650 @@ The following themes and their dark or high-contrast variants are supported acro
 
 Replace with one of the supported theme identifiers listed in the preceding table (for example, fluent2, bootstrap5.3, tailwind3, or their dark and high-contrast variants).
 
-| Component | NuGet Package | Static web asset path |
-| --- | --- | --- |
-| Accordion | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/accordion/accordion.css` |
-| AI AssistView | `Syncfusion.Blazor.InteractiveChat` | `_content/Syncfusion.Blazor.InteractiveChat/styles/<THEME-NAME>/ai-assistview/ai-assistview.css` |
-| AppBar | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/appbar/appbar.css` |
-| AutoComplete | `Syncfusion.Blazor.DropDowns` | `_content/Syncfusion.Blazor.DropDowns/styles/<THEME-NAME>/auto-complete/auto-complete.css` |
-| Avatar | `Syncfusion.Blazor.Layouts` | `_content/Syncfusion.Blazor.Layouts/styles/<THEME-NAME>/avatar/avatar.css` |
-| Badge | `Syncfusion.Blazor.Notifications` | `_content/Syncfusion.Blazor.Notifications/styles/<THEME-NAME>/badge/badge.css` |
-| Barcode | `Syncfusion.Blazor.BarcodeGenerator` | `_content/Syncfusion.Blazor.BarcodeGenerator/styles/<THEME-NAME>/barcode/barcode.css` |
-| BlockEditor | `Syncfusion.Blazor.BlockEditor` | `_content/Syncfusion.Blazor.BlockEditor/styles/<THEME-NAME>/blockeditor/blockeditor.css` |
-| Breadcrumb | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/breadcrumb/breadcrumb.css` |
-| Button | `Syncfusion.Blazor.Buttons` | `_content/Syncfusion.Blazor.Buttons/styles/<THEME-NAME>/button/button.css` |
-| ButtonGroup | `Syncfusion.Blazor.SplitButtons` | `_content/Syncfusion.Blazor.SplitButtons/styles/<THEME-NAME>/button-group/button-group.css` |
-| Calendar | `Syncfusion.Blazor.Calendars` | `_content/Syncfusion.Blazor.Calendars/styles/<THEME-NAME>/calendar/calendar.css` |
-| Card | `Syncfusion.Blazor.Cards` | `_content/Syncfusion.Blazor.Cards/styles/<THEME-NAME>/card/card.css` |
-| Carousel | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/carousel/carousel.css` |
-| Chat UI | `Syncfusion.Blazor.InteractiveChat` | `_content/Syncfusion.Blazor.InteractiveChat/styles/<THEME-NAME>/chat-ui/chat-ui.css` |
-| CheckBox | `Syncfusion.Blazor.Buttons` | `_content/Syncfusion.Blazor.Buttons/styles/<THEME-NAME>/check-box/check-box.css` |
-| Chips | `Syncfusion.Blazor.Buttons` | `_content/Syncfusion.Blazor.Buttons/styles/<THEME-NAME>/chips/chips.css` |
-| ColorPicker | `Syncfusion.Blazor.Inputs` | `_content/Syncfusion.Blazor.Inputs/styles/<THEME-NAME>/color-picker/color-picker.css` |
-| ComboBox | `Syncfusion.Blazor.DropDowns` | `_content/Syncfusion.Blazor.DropDowns/styles/<THEME-NAME>/combo-box/combo-box.css` |
-| ContextMenu | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/context-menu/context-menu.css` |
-| Dashboard Layout | `Syncfusion.Blazor.Layouts` | `_content/Syncfusion.Blazor.Layouts/styles/<THEME-NAME>/dashboard-layout/dashboard-layout.css` |
-| DataForm | `Syncfusion.Blazor.DataForm` | `_content/Syncfusion.Blazor.DataForm/styles/<THEME-NAME>/data-form/data-form.css` |
-| DatePicker | `Syncfusion.Blazor.Calendars` | `_content/Syncfusion.Blazor.Calendars/styles/<THEME-NAME>/datepicker/datepicker.css` |
-| DateRangePicker | `Syncfusion.Blazor.Calendars` | `_content/Syncfusion.Blazor.Calendars/styles/<THEME-NAME>/daterangepicker/daterangepicker.css` |
-| DateTimePicker | `Syncfusion.Blazor.Calendars` | `_content/Syncfusion.Blazor.Calendars/styles/<THEME-NAME>/datetimepicker/datetimepicker.css` |
-| Diagram | `Syncfusion.Blazor.Diagram` | `_content/Syncfusion.Blazor.Diagram/styles/<THEME-NAME>/diagram/diagram.css` |
-| Dialog | `Syncfusion.Blazor.Popups` | `_content/Syncfusion.Blazor.Popups/styles/<THEME-NAME>/dialog/dialog.css` |
-| DocumentEditor | `Syncfusion.Blazor.WordProcessor` | `_content/Syncfusion.Blazor.WordProcessor/styles/<THEME-NAME>/document-editor/document-editor.css` |
-| DocumentEditorContainer | `Syncfusion.Blazor.WordProcessor` | `_content/Syncfusion.Blazor.WordProcessor/styles/<THEME-NAME>/document-editor-container/document-editor-container.css` |
-| DropDownButton | `Syncfusion.Blazor.SplitButtons` | `_content/Syncfusion.Blazor.SplitButtons/styles/<THEME-NAME>/drop-down-button/drop-down-button.css` |
-| DropDownList | `Syncfusion.Blazor.DropDowns` | `_content/Syncfusion.Blazor.DropDowns/styles/<THEME-NAME>/drop-down-list/drop-down-list.css` |
-| DropDownTree | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/drop-down-tree/drop-down-tree.css` |
-| Excel Filter | `Syncfusion.Blazor.Grids` | `_content/Syncfusion.Blazor.Grids/styles/<THEME-NAME>/excel-filter/excel-filter.css` |
-| FileManager | `Syncfusion.Blazor.FileManager` | `_content/Syncfusion.Blazor.FileManager/styles/<THEME-NAME>/file-manager/file-manager.css` |
-| Floating Action Button | `Syncfusion.Blazor.Buttons` | `_content/Syncfusion.Blazor.Buttons/styles/<THEME-NAME>/floating-action-button/floating-action-button.css` |
-| Form Renderer | `Syncfusion.Blazor.FormRenderer` | `_content/Syncfusion.Blazor.FormRenderer/styles/<THEME-NAME>/form-renderer/form-renderer.css` |
-| Gantt | `Syncfusion.Blazor.Gantt` | `_content/Syncfusion.Blazor.Gantt/styles/<THEME-NAME>/gantt/gantt.css` |
-| Grid | `Syncfusion.Blazor.Grids` | `_content/Syncfusion.Blazor.Grids/styles/<THEME-NAME>/grid/grid.css` |
-| ImageEditor | `Syncfusion.Blazor.ImageEditor` | `_content/Syncfusion.Blazor.ImageEditor/styles/<THEME-NAME>/image-editor/image-editor.css` |
-| Inline AI Assist | `Syncfusion.Blazor.InteractiveChat` | `_content/Syncfusion.Blazor.InteractiveChat/styles/<THEME-NAME>/inline-ai-assist/inline-ai-assist.css` |
-| In-place Editor | `Syncfusion.Blazor.InPlaceEditor` | `_content/Syncfusion.Blazor.InPlaceEditor/styles/<THEME-NAME>/inplace-editor/inplace-editor.css` |
-| Input | `Syncfusion.Blazor.Inputs` | `_content/Syncfusion.Blazor.Inputs/styles/<THEME-NAME>/input/input.css` |
-| Kanban | `Syncfusion.Blazor.Kanban` | `_content/Syncfusion.Blazor.Kanban/styles/<THEME-NAME>/kanban/kanban.css` |
-| ListBox | `Syncfusion.Blazor.DropDowns` | `_content/Syncfusion.Blazor.DropDowns/styles/<THEME-NAME>/list-box/list-box.css` |
-| ListView | `Syncfusion.Blazor.Lists` | `_content/Syncfusion.Blazor.Lists/styles/<THEME-NAME>/list-view/list-view.css` |
-| MaskedTextBox | `Syncfusion.Blazor.Inputs` | `_content/Syncfusion.Blazor.Inputs/styles/<THEME-NAME>/maskedtextbox/maskedtextbox.css` |
-| Mention | `Syncfusion.Blazor.DropDowns` | `_content/Syncfusion.Blazor.DropDowns/styles/<THEME-NAME>/mention/mention.css` |
-| Menu | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/menu/menu.css` |
-| Message | `Syncfusion.Blazor.Notifications` | `_content/Syncfusion.Blazor.Notifications/styles/<THEME-NAME>/message/message.css` |
-| MultiColumn ComboBox | `Syncfusion.Blazor.MultiColumnComboBox` | `_content/Syncfusion.Blazor.MultiColumnComboBox/styles/<THEME-NAME>/multicolumn-combobox/multicolumn-combobox.css` |
-| MultiSelect | `Syncfusion.Blazor.DropDowns` | `_content/Syncfusion.Blazor.DropDowns/styles/<THEME-NAME>/multi-select/multi-select.css` |
-| NumericTextBox | `Syncfusion.Blazor.Inputs` | `_content/Syncfusion.Blazor.Inputs/styles/<THEME-NAME>/numerictextbox/numerictextbox.css` |
-| OTP Input | `Syncfusion.Blazor.Inputs` | `_content/Syncfusion.Blazor.Inputs/styles/<THEME-NAME>/otp-input/otp-input.css` |
-| Pager | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/pager/pager.css` |
-| PDF Viewer | `Syncfusion.Blazor.PdfViewer` | `_content/Syncfusion.Blazor.PdfViewer/styles/<THEME-NAME>/pdfviewer/pdfviewer.css` |
-| PivotView | `Syncfusion.Blazor.PivotTable` | `_content/Syncfusion.Blazor.PivotTable/styles/<THEME-NAME>/pivotview/pivotview.css` |
-| Popup | `Syncfusion.Blazor.Popups` | `_content/Syncfusion.Blazor.Popups/styles/<THEME-NAME>/popup/popup.css` |
-| Primitives | `Syncfusion.Blazor.InteractiveChat` | `_content/Syncfusion.Blazor.InteractiveChat/styles/<THEME-NAME>/primitives/primitives.css` |
-| ProgressButton | `Syncfusion.Blazor.SplitButtons` | `_content/Syncfusion.Blazor.SplitButtons/styles/<THEME-NAME>/progress-button/progress-button.css` |
-| QueryBuilder | `Syncfusion.Blazor.QueryBuilder` | `_content/Syncfusion.Blazor.QueryBuilder/styles/<THEME-NAME>/query-builder/query-builder.css` |
-| RadioButton | `Syncfusion.Blazor.Buttons` | `_content/Syncfusion.Blazor.Buttons/styles/<THEME-NAME>/radio-button/radio-button.css` |
-| Rating | `Syncfusion.Blazor.Inputs` | `_content/Syncfusion.Blazor.Inputs/styles/<THEME-NAME>/rating/rating.css` |
-| Ribbon | `Syncfusion.Blazor.Ribbon` | `_content/Syncfusion.Blazor.Ribbon/styles/<THEME-NAME>/ribbon/ribbon.css` |
-| RichTextEditor | `Syncfusion.Blazor.RichTextEditor` | `_content/Syncfusion.Blazor.RichTextEditor/styles/<THEME-NAME>/rich-text-editor/rich-text-editor.css` |
-| Scheduler | `Syncfusion.Blazor.Schedule` | `_content/Syncfusion.Blazor.Schedule/styles/<THEME-NAME>/schedule/schedule.css` |
-| Sidebar | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/sidebar/sidebar.css` |
-| Signature | `Syncfusion.Blazor.Inputs` | `_content/Syncfusion.Blazor.Inputs/styles/<THEME-NAME>/signature/signature.css` |
-| Skeleton | `Syncfusion.Blazor.Notifications` | `_content/Syncfusion.Blazor.Notifications/styles/<THEME-NAME>/skeleton/skeleton.css` |
-| Slider | `Syncfusion.Blazor.Inputs` | `_content/Syncfusion.Blazor.Inputs/styles/<THEME-NAME>/slider/slider.css` |
-| Smart TextArea | `Syncfusion.Blazor.SmartComponents` | `_content/Syncfusion.Blazor.SmartComponents/styles/<THEME-NAME>/smart-textarea/smart-textarea.css` |
-| Speech To Text | `Syncfusion.Blazor.Inputs` | `_content/Syncfusion.Blazor.Inputs/styles/<THEME-NAME>/speech-to-text/speech-to-text.css` |
-| Speed Dial | `Syncfusion.Blazor.Buttons` | `_content/Syncfusion.Blazor.Buttons/styles/<THEME-NAME>/speed-dial/speed-dial.css` |
-| Spinner | `Syncfusion.Blazor.Spinner` | `_content/Syncfusion.Blazor.Spinner/styles/<THEME-NAME>/spinner/spinner.css` |
-| SplitButton | `Syncfusion.Blazor.SplitButtons` | `_content/Syncfusion.Blazor.SplitButtons/styles/<THEME-NAME>/split-button/split-button.css` |
-| Splitter | `Syncfusion.Blazor.Layouts` | `_content/Syncfusion.Blazor.Layouts/styles/<THEME-NAME>/splitter/splitter.css` |
-| Spreadsheet | `Syncfusion.Blazor.Spreadsheet` | `_content/Syncfusion.Blazor.Spreadsheet/styles/<THEME-NAME>/spreadsheet/spreadsheet.css` |
-| Spreadsheet Ribbon | `Syncfusion.Blazor.Spreadsheet` | `_content/Syncfusion.Blazor.Spreadsheet/styles/<THEME-NAME>/spreadsheet-ribbon/spreadsheet-ribbon.css` |
-| Stepper | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/stepper/stepper.css` |
-| Switch | `Syncfusion.Blazor.Buttons` | `_content/Syncfusion.Blazor.Buttons/styles/<THEME-NAME>/switch/switch.css` |
-| Tabs | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/tab/tab.css` |
-| TextArea | `Syncfusion.Blazor.Inputs` | `_content/Syncfusion.Blazor.Inputs/styles/<THEME-NAME>/textarea/textarea.css` |
-| TextBox | `Syncfusion.Blazor.Inputs` | `_content/Syncfusion.Blazor.Inputs/styles/<THEME-NAME>/textbox/textbox.css` |
-| Timeline | `Syncfusion.Blazor.Layouts` | `_content/Syncfusion.Blazor.Layouts/styles/<THEME-NAME>/timeline/timeline.css` |
-| TimePicker | `Syncfusion.Blazor.Calendars` | `_content/Syncfusion.Blazor.Calendars/styles/<THEME-NAME>/timepicker/timepicker.css` |
-| Toast | `Syncfusion.Blazor.Notifications` | `_content/Syncfusion.Blazor.Notifications/styles/<THEME-NAME>/toast/toast.css` |
-| Toolbar | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/toolbar/toolbar.css` |
-| Tooltip | `Syncfusion.Blazor.Popups` | `_content/Syncfusion.Blazor.Popups/styles/<THEME-NAME>/tooltip/tooltip.css` |
-| TreeGrid | `Syncfusion.Blazor.TreeGrid` | `_content/Syncfusion.Blazor.TreeGrid/styles/<THEME-NAME>/treegrid/treegrid.css` |
-| TreeView | `Syncfusion.Blazor.Navigations` | `_content/Syncfusion.Blazor.Navigations/styles/<THEME-NAME>/treeview/treeview.css` |
-| Uploader | `Syncfusion.Blazor.Inputs` | `_content/Syncfusion.Blazor.Inputs/styles/<THEME-NAME>/uploader/uploader.css` |
+
+<table>
+<thead>
+<tr>
+<th>NuGet Package</th>
+<th>Component</th>
+<th>Static Web Asset Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>Accordion</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/accordion/accordion.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.InteractiveChat</td>
+    <td>AI AssistView</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.InteractiveChat/styles/&lt;THEME-NAME&gt;/ai-assistview/ai-assistview.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>AppBar</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/appbar/appbar.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.DropDowns</td>
+    <td>AutoComplete</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.DropDowns/styles/&lt;THEME-NAME&gt;/auto-complete/auto-complete.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Layouts</td>
+    <td>Avatar</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Layouts/styles/&lt;THEME-NAME&gt;/avatar/avatar.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Notifications</td>
+    <td>Badge</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Notifications/styles/&lt;THEME-NAME&gt;/badge/badge.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.BarcodeGenerator</td>
+    <td>Barcode</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.BarcodeGenerator/styles/&lt;THEME-NAME&gt;/barcode/barcode.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.BlockEditor</td>
+    <td>BlockEditor</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.BlockEditor/styles/&lt;THEME-NAME&gt;/blockeditor/blockeditor.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>Breadcrumb</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/breadcrumb/breadcrumb.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Buttons</td>
+    <td>Button</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Buttons/styles/&lt;THEME-NAME&gt;/button/button.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.SplitButtons</td>
+    <td>ButtonGroup</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.SplitButtons/styles/&lt;THEME-NAME&gt;/button-group/button-group.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Calendars</td>
+    <td>Calendar</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Calendars/styles/&lt;THEME-NAME&gt;/calendar/calendar.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Cards</td>
+    <td>Card</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Cards/styles/&lt;THEME-NAME&gt;/card/card.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>Carousel</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/carousel/carousel.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.InteractiveChat</td>
+    <td>Chat UI</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.InteractiveChat/styles/&lt;THEME-NAME&gt;/chat-ui/chat-ui.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Buttons</td>
+    <td>CheckBox</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Buttons/styles/&lt;THEME-NAME&gt;/check-box/check-box.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Buttons</td>
+    <td>Chips</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Buttons/styles/&lt;THEME-NAME&gt;/chips/chips.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Inputs</td>
+    <td>ColorPicker</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Inputs/styles/&lt;THEME-NAME&gt;/color-picker/color-picker.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.DropDowns</td>
+    <td>ComboBox</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.DropDowns/styles/&lt;THEME-NAME&gt;/combo-box/combo-box.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>ContextMenu</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/context-menu/context-menu.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Layouts</td>
+    <td>Dashboard Layout</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Layouts/styles/&lt;THEME-NAME&gt;/dashboard-layout/dashboard-layout.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.DataForm</td>
+    <td>DataForm</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.DataForm/styles/&lt;THEME-NAME&gt;/data-form/data-form.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Calendars</td>
+    <td>DatePicker</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Calendars/styles/&lt;THEME-NAME&gt;/datepicker/datepicker.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Calendars</td>
+    <td>DateRangePicker</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Calendars/styles/&lt;THEME-NAME&gt;/daterangepicker/daterangepicker.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Calendars</td>
+    <td>DateTimePicker</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Calendars/styles/&lt;THEME-NAME&gt;/datetimepicker/datetimepicker.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Diagram</td>
+    <td>Diagram</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Diagram/styles/&lt;THEME-NAME&gt;/diagram/diagram.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Popups</td>
+    <td>Dialog</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Popups/styles/&lt;THEME-NAME&gt;/dialog/dialog.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.WordProcessor</td>
+    <td>DocumentEditor</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.WordProcessor/styles/&lt;THEME-NAME&gt;/document-editor/document-editor.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.WordProcessor</td>
+    <td>DocumentEditorContainer</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.WordProcessor/styles/&lt;THEME-NAME&gt;/document-editor-container/document-editor-container.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.SplitButtons</td>
+    <td>DropDownButton</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.SplitButtons/styles/&lt;THEME-NAME&gt;/drop-down-button/drop-down-button.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.DropDowns</td>
+    <td>DropDownList</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.DropDowns/styles/&lt;THEME-NAME&gt;/drop-down-list/drop-down-list.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>DropDownTree</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/drop-down-tree/drop-down-tree.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Grids</td>
+    <td>Excel Filter</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Grids/styles/&lt;THEME-NAME&gt;/excel-filter/excel-filter.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.FileManager</td>
+    <td>FileManager</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.FileManager/styles/&lt;THEME-NAME&gt;/file-manager/file-manager.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Buttons</td>
+    <td>Floating Action Button</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Buttons/styles/&lt;THEME-NAME&gt;/floating-action-button/floating-action-button.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.FormRenderer</td>
+    <td>Form Renderer</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.FormRenderer/styles/&lt;THEME-NAME&gt;/form-renderer/form-renderer.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Gantt</td>
+    <td>Gantt</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Gantt/styles/&lt;THEME-NAME&gt;/gantt/gantt.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Grids</td>
+    <td>Grid</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Grids/styles/&lt;THEME-NAME&gt;/grid/grid.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.ImageEditor</td>
+    <td>ImageEditor</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.ImageEditor/styles/&lt;THEME-NAME&gt;/image-editor/image-editor.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.InteractiveChat</td>
+    <td>Inline AI Assist</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.InteractiveChat/styles/&lt;THEME-NAME&gt;/inline-ai-assist/inline-ai-assist.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.InPlaceEditor</td>
+    <td>In-place Editor</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.InPlaceEditor/styles/&lt;THEME-NAME&gt;/inplace-editor/inplace-editor.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Inputs</td>
+    <td>Input</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Inputs/styles/&lt;THEME-NAME&gt;/input/input.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Kanban</td>
+    <td>Kanban</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Kanban/styles/&lt;THEME-NAME&gt;/kanban/kanban.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.DropDowns</td>
+    <td>ListBox</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.DropDowns/styles/&lt;THEME-NAME&gt;/list-box/list-box.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Lists</td>
+    <td>ListView</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Lists/styles/&lt;THEME-NAME&gt;/list-view/list-view.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Inputs</td>
+    <td>MaskedTextBox</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Inputs/styles/&lt;THEME-NAME&gt;/maskedtextbox/maskedtextbox.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.DropDowns</td>
+    <td>Mention</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.DropDowns/styles/&lt;THEME-NAME&gt;/mention/mention.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>Menu</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/menu/menu.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Notifications</td>
+    <td>Message</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Notifications/styles/&lt;THEME-NAME&gt;/message/message.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.MultiColumnComboBox</td>
+    <td>MultiColumn ComboBox</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.MultiColumnComboBox/styles/&lt;THEME-NAME&gt;/multicolumn-combobox/multicolumn-combobox.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.DropDowns</td>
+    <td>MultiSelect</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.DropDowns/styles/&lt;THEME-NAME&gt;/multi-select/multi-select.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Inputs</td>
+    <td>NumericTextBox</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Inputs/styles/&lt;THEME-NAME&gt;/numerictextbox/numerictextbox.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Inputs</td>
+    <td>OTP Input</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Inputs/styles/&lt;THEME-NAME&gt;/otp-input/otp-input.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>Pager</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/pager/pager.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.PdfViewer</td>
+    <td>PDF Viewer</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.PdfViewer/styles/&lt;THEME-NAME&gt;/pdfviewer/pdfviewer.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.PivotTable</td>
+    <td>PivotView</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.PivotTable/styles/&lt;THEME-NAME&gt;/pivotview/pivotview.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Popups</td>
+    <td>Popup</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Popups/styles/&lt;THEME-NAME&gt;/popup/popup.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.InteractiveChat</td>
+    <td>Primitives</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.InteractiveChat/styles/&lt;THEME-NAME&gt;/primitives/primitives.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.SplitButtons</td>
+    <td>ProgressButton</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.SplitButtons/styles/&lt;THEME-NAME&gt;/progress-button/progress-button.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.QueryBuilder</td>
+    <td>QueryBuilder</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.QueryBuilder/styles/&lt;THEME-NAME&gt;/query-builder/query-builder.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Buttons</td>
+    <td>RadioButton</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Buttons/styles/&lt;THEME-NAME&gt;/radio-button/radio-button.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Inputs</td>
+    <td>Rating</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Inputs/styles/&lt;THEME-NAME&gt;/rating/rating.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Ribbon</td>
+    <td>Ribbon</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Ribbon/styles/&lt;THEME-NAME&gt;/ribbon/ribbon.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.RichTextEditor</td>
+    <td>RichTextEditor</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.RichTextEditor/styles/&lt;THEME-NAME&gt;/rich-text-editor/rich-text-editor.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Schedule</td>
+    <td>Scheduler</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Schedule/styles/&lt;THEME-NAME&gt;/schedule/schedule.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>Sidebar</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/sidebar/sidebar.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Inputs</td>
+    <td>Signature</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Inputs/styles/&lt;THEME-NAME&gt;/signature/signature.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Notifications</td>
+    <td>Skeleton</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Notifications/styles/&lt;THEME-NAME&gt;/skeleton/skeleton.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Inputs</td>
+    <td>Slider</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Inputs/styles/&lt;THEME-NAME&gt;/slider/slider.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.SmartComponents</td>
+    <td>Smart TextArea</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.SmartComponents/styles/&lt;THEME-NAME&gt;/smart-textarea/smart-textarea.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Inputs</td>
+    <td>Speech To Text</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Inputs/styles/&lt;THEME-NAME&gt;/speech-to-text/speech-to-text.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Buttons</td>
+    <td>Speed Dial</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Buttons/styles/&lt;THEME-NAME&gt;/speed-dial/speed-dial.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Spinner</td>
+    <td>Spinner</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Spinner/styles/&lt;THEME-NAME&gt;/spinner/spinner.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.SplitButtons</td>
+    <td>SplitButton</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.SplitButtons/styles/&lt;THEME-NAME&gt;/split-button/split-button.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Layouts</td>
+    <td>Splitter</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Layouts/styles/&lt;THEME-NAME&gt;/splitter/splitter.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Spreadsheet</td>
+    <td>Spreadsheet</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Spreadsheet/styles/&lt;THEME-NAME&gt;/spreadsheet/spreadsheet.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Spreadsheet</td>
+    <td>Spreadsheet Ribbon</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Spreadsheet/styles/&lt;THEME-NAME&gt;/spreadsheet-ribbon/spreadsheet-ribbon.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>Stepper</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/stepper/stepper.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Buttons</td>
+    <td>Switch</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Buttons/styles/&lt;THEME-NAME&gt;/switch/switch.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>Tabs</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/tab/tab.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Inputs</td>
+    <td>TextArea</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Inputs/styles/&lt;THEME-NAME&gt;/textarea/textarea.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Inputs</td>
+    <td>TextBox</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Inputs/styles/&lt;THEME-NAME&gt;/textbox/textbox.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Layouts</td>
+    <td>Timeline</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Layouts/styles/&lt;THEME-NAME&gt;/timeline/timeline.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Calendars</td>
+    <td>TimePicker</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Calendars/styles/&lt;THEME-NAME&gt;/timepicker/timepicker.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Notifications</td>
+    <td>Toast</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Notifications/styles/&lt;THEME-NAME&gt;/toast/toast.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>Toolbar</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/toolbar/toolbar.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Popups</td>
+    <td>Tooltip</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Popups/styles/&lt;THEME-NAME&gt;/tooltip/tooltip.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.TreeGrid</td>
+    <td>TreeGrid</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.TreeGrid/styles/&lt;THEME-NAME&gt;/treegrid/treegrid.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Navigations</td>
+    <td>TreeView</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Navigations/styles/&lt;THEME-NAME&gt;/treeview/treeview.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+<tr>
+    <td>Syncfusion.Blazor.Inputs</td>
+    <td>Uploader</td>
+    <td>
+<pre><code class="language-html">&lt;link href="_content/Syncfusion.Blazor.Inputs/styles/&lt;THEME-NAME&gt;/uploader/uploader.css" rel="stylesheet" /&gt;</code></pre>
+    </td>
+</tr>
+</tbody>
+</table>
+
+
 
 ## Component-specific CSS references
 
