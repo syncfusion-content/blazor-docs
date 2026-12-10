@@ -11,7 +11,6 @@ documentation: ug
 
 The AI AssistView component can keep a list of saved conversations and show them in a history panel. Users can start a new conversation, switch between saved conversations, and rename, pin, archive or delete them. Your application owns the stored data, so conversations can be loaded from and saved to any store.
 
-Refer to the [Conversation History demo](https://blazor.syncfusion.com/demos/ai-assistview/conversation-history?theme=fluent2) for a live example.
 
 
 ## Enable conversation history

@@ -817,7 +817,7 @@ You can define [ItemClicked](https://help.syncfusion.com/cr/blazor/Syncfusion.Bl
 
 The AI AssistView shows `like` and `dislike` items in the response toolbar so that users can rate a response. Use the [EnableFeedback](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_EnableFeedback) property to show or hide them. By default, this property is `true`. When you define your own response toolbar, add the `e-assist-like` and `e-assist-dislike` icons to the [ResponseToolbarItem](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ResponseToolbarItem.html) tag directive to show them.
 
-Clicking `like` marks the response as helpful. Clicking it again removes the rating. Clicking `dislike` opens a form with reason chips and a comment box. The reason ids are `notFactual`, `didntFollow`, `wrongTool`, `tooLong` and `formatting`.
+Clicking `like` marks the response as helpful. Clicking it again removes the rating. Clicking `dislike` opens a form with reason chips and a comment box. The reason ids are `notFactual`, `didn'tFollow`, `wrongTool`, `tooLong` and `formatting`.
 
 The rating is stored on the prompt in the [Prompts](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_Prompts) collection. Read it from the prompt:
 
