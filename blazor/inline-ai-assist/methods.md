@@ -11,7 +11,7 @@ documentation: ug
 
 ## Adding response
 
-You can use the `UpdateResponseAsync` public method to add the response to the Inline AI Assist. It accepts the response string and an optional `isFinalUpdate` flag (default `true`) that can be set to `false` while streaming partial content.
+You can use the `UpdateResponseAsync` public method to add the response to the Inline AI Assist.
 
 {% tabs %}
 {% highlight razor tabtitle="razor" %}
@@ -153,7 +153,7 @@ You can use the `ExecutePromptAsync` method to execute the prompts dynamically i
 
 ## Showing popup
 
-You can use `ShowPopupAsync` method to open the Inline AI Assist popup and optionally position it at specified coordinates (`x` and `y`, both default to `0`).
+You can use `ShowPopupAsync` method to open the Inline AI Assist popup and optionally position it at specified coordinates.
 
 ## Hiding popup
 

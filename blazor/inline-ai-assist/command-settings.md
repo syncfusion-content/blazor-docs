@@ -9,7 +9,7 @@ documentation: ug
 
 # Commands configuration in Blazor Inline AI Assist
 
-You can render and use the command action popup by using the `Commands` property in the `CommandMenu` component. This property helps to supply commands, control popup dimensions, and customize behavior.
+You can render and use the command action popup by using the `Commands` property in the `CommandMenu` tag helper. This property helps to supply commands, control popup dimensions, and customize behavior.
 
 ## Configure command items
 
@@ -29,17 +29,17 @@ Each command item object can include the following properties:
 
 ## Command interactions
 
-The `ItemSelect` event of the `CommandMenu` is triggered when a command item is selected from the command popup in the Inline AI Assist control. Its `CommandItemSelectEventArgs` argument provides the selected item in the `Command` property and a `Cancel` property to prevent the selected command from being processed.
+The `ItemSelect` event is triggered when a command item is selected from the command popup in the Inline AI Assist control.
 
 ## Customization of AI commands popup
 
 ### Setting popup width
 
-Control the popup width with `PopupWidth` property in the `CommandMenu`. Accepts any valid CSS width value as a string (for example, `250px`).
+Control the popup width with `PopupWidth` property in the CommandMenu. Accepts CSS values or number (px).
 
 ### Setting popup height
 
-Control the popup height with `PopupHeight` property in the `CommandMenu`. The default value is `auto`. Use this to enable scrollable lists when many commands exist.
+Control the popup height with `PopupHeight` property in the CommandMenu. Use this to enable scrollable lists when many commands exist.
 
 ```cshtml
 @using Syncfusion.Blazor.InteractiveChat
@@ -74,9 +74,9 @@ Control the popup height with `PopupHeight` property in the `CommandMenu`. The d
     private List<CommandItem> commandItems = new List<CommandItem>
     {
         new CommandItem { Label = "Summarize", Prompt = "Summarize the content", IconCss =  "e-icons e-collapse-2"},
-        new CommandItem { Label = "Shorten", Prompt = "Shorten the content", IconCss = "e-icons e-shorten"},
+        new CommandItem { Label = "Shorten", Prompt = "Shorten the content", IconCss = "e-icons     e-shorten"},
         new CommandItem { Label = "Translate", Prompt = "Translate the content", IconCss =  "e-icons e-translate"},
-        new CommandItem { Label = "Make professional", Prompt = "Make the content more professional", IconCss = "e-icons e-elaborate"}
+        new CommandItem { Label = "Make professional", Prompt = "Make the content more  professional", IconCss = "e-icons e-elaborate"}
     };
     private async Task OnPromptRequestAsync(PromptRequestedEventArgs args)
     {

@@ -16,7 +16,7 @@ The Blazor Inline AI Assist component provides built-in Speech-to-Text support t
 Before integrating `Speech-to-Text`, ensure the following:
 
 1. The Inline AI Assist component is properly set up in your Blazor application.
-    - [Blazor Getting Started Guide](../getting-started)
+    - [Blazor Getting Started Guide](../getting-started-webapp)
 
 2. The Inline AI Assist component is integrated with Azure OpenAI.
     - [Integration of Azure OpenAI With Blazor Inline AI Assist component](../ai-integrations/openai-integration.md)
@@ -25,15 +25,15 @@ Before integrating `Speech-to-Text`, ensure the following:
 
 To enable the built-in Speech-to-Text functionality, add the `InlineAIAssistSpeechToText` child tag to the `SfInlineAIAssist` component and set the `Enable` property to `true`.
 
-Once enabled, a microphone icon appears in the Inline AI Assist popup's built-in editor toolbar. When the microphone is selected, the component captures audio from the device's microphone, converts speech into text using the browser's [SpeechRecognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) API, and inserts the recognized text into the prompt editor.
+Once enabled, a microphone icon appears in the Inline AI Assist popup's built-in editor. When the microphone is selected, the component captures audio from the device's microphone, converts speech into text using the browser's [SpeechRecognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) API, and inserts the recognized text into the prompt editor.
 
 ## Configure speech recognition language
 
-The [`Language`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Inputs.SfSpeechToText.html#Syncfusion_Blazor_Inputs_SfSpeechToText_Language) property specifies the language used for speech recognition. Set it to a language code such as `en-US` for American English or `fr-FR` for French. The default value is `en-US`.
+The [`Language`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Inputs.SfSpeechToText.html#Syncfusion_Blazor_Inputs_SfSpeechToText_Language) property specifies the language used for speech recognition. Set it to a language code such as `en-US` for American English or `fr-FR` for French. If no language is specified, speech recognition uses the browser's default language setting.
 
 ## Enable interim results
 
-The [`AllowInterimResults`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Inputs.SfSpeechToText.html#Syncfusion_Blazor_Inputs_SfSpeechToText_AllowInterimResults) property controls whether the prompt editor displays partial results while the user is speaking. The default value is `true`. Set it to `true` to show words as they are recognized in real time. Set it to `false` to update the prompt editor only after the speech recognition engine produces the final transcript.
+The [`AllowInterimResults`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Inputs.SfSpeechToText.html#Syncfusion_Blazor_Inputs_SfSpeechToText_AllowInterimResults) property controls whether the prompt editor displays partial results while the user is speaking. Set it to `true` to show words as they are recognized in real time. Set it to `false` to update the prompt editor only after the speech recognition engine produces the final transcript.
 
 ## Speech-to-text events
 

@@ -163,7 +163,7 @@ You can use the [TypingUsersTemplate](https://help.syncfusion.com/cr/blazor/Sync
 @code {
     private static UserModel CurrentUserModel = new UserModel() { ID = "User1", User = "Albert" };
     private static UserModel MichaleUserModel = new UserModel() { ID = "User2", User = "Michale Suyama" };
-    private static UserModel ReenaUserModel = new UserModel() { ID = "User3", User = "Reena" };
+    private static UserModel ReenaUserModel = new UserModel() { ID = "User2", User = "Reena" };
     private List<UserModel> TypingUsers = new List<UserModel>() { MichaleUserModel, ReenaUserModel };
 
     private List<ChatMessage> ChatUserMessages = new List<ChatMessage>()

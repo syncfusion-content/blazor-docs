@@ -133,7 +133,7 @@ In the [MessageSend](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Int
 
 ### Displaying Bot Response
 
-* Add the bot's reply to the [Messages](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfChatUI.html#Syncfusion_Blazor_InteractiveChat_SfChatUI_Messages) collection (via a reference to the component) to programmatically display it in the Chat UI.
+* Use the `Messages` collection (via a reference to the component) to programmatically add the bot's reply to the Chat UI.
 
 * Create or modify a Razor component (`e.g., Pages/Chat.razor`) to integrate the Chat UI with the Dialogflow backend:
 
@@ -185,6 +185,7 @@ In the [MessageSend](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Int
         {
             ChatUI.Messages.Add(new ChatMessage { Text = "Sorry, I couldn't contact the server.", Author = BotUserModel });
         }
+        args.Cancel = true; // Prevent default send if needed, but user message is already added
     }
 }
 

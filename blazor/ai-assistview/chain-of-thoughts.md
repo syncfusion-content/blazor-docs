@@ -15,11 +15,11 @@ The AI AssistView supports rendering **Chain of Thoughts** (also called `Thinkin
 
 A single response may contain `ThinkingBlock`, `TextBlock`, and `Tool` items in the `Blocks` collection. The component renders them in the order they appear. The following block types are available.
 
-| Block | Description |
-|---|---|
-| `TextBlock` | Renders text content, set through its `Content` property. |
-| `ToolBlock` | Renders a tool output. Use the `ToolName` and `Props` properties with the `ToolUIBlock` template. |
-| `ThinkingBlock` | Renders the model's reasoning as a collapsible block with stages. |
+| Property | Description |
+|---|---|---|---|
+| `TextBlock` | Unique identifier for the block, used for collapsing/expanding state. |
+| `ToolBlock` | Identifies this block as a thinking block. Required. |
+| `ThinkingBlock` | Heading text shown in the collapsible header. |
 
 ## Configure the thinking block
  
@@ -29,14 +29,14 @@ You can add a `ThinkingBlock` to the `Blocks` collection of an `AssistViewPrompt
  
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `ID` | `string` | `string.Empty` (an identifier is generated when empty) | Unique identifier for the block, used for collapsing/expanding state. |
-| `BlockType` | `BlockType` | `BlockType.Thinking` | Identifies this block as a thinking block. |
-| `Title` | `string` | `"Thinking..."` | Heading text shown in the collapsible header. |
-| `Content` | `string` | `string.Empty` | Markdown or plain text rendered as a description above the stages. |
-| `IsActive` | `bool` | `true` | When `true`, a Syncfusion spinner is shown inside the thinking header to indicate the reasoning is still in progress. |
-| `Collapsed` | `bool` | `true` | Initial collapsed state of the thinking block. |
-| `Collapsible` | `bool` | `true` | Whether the block can be expanded or collapsed by the user. |
-| `Stages` | `List<ThinkingStage>` | empty list | Reasoning stages rendered using the Timeline component. |
+| `ID` | `string` | auto-generated | Unique identifier for the block, used for collapsing/expanding state. |
+| `BlockType` | `'Thinking'` | — | Identifies this block as a thinking block. Required. |
+| `Title` | `string` | `'Thinking...'` | Heading text shown in the collapsible header. |
+| `Content` | `string` | — | Markdown text rendered as a description beneath the stages. |
+| `IsActive` | `boolean` | `false` | When `true`, a Syncfusion spinner is shown inside the thinking header to indicate the reasoning is still in progress. |
+| `Collapsed` | `boolean` | `true` | Initial collapsed state of the thinking block. |
+| `Collapsible` | `boolean` | `true` | Whether the block can be expanded or collapsed by the user. |
+| `Stages` | `ThinkingStage[]` | — | Array of reasoning stages rendered using the Timeline component. |
 
 ```cshtml
 
@@ -103,15 +103,15 @@ You can add a `ThinkingBlock` to the `Blocks` collection of an `AssistViewPrompt
  
 ### Adding stages
  
-Each entry in the `Stages` collection represents a single reasoning step. Below are the list of available stages property.
+Each entry in the `Stages` array represents a single reasoning step. Below are the list of available stages property.
  
 | Property | Type | Description |
 |---|---|---|
 | `ID` | `string` | Unique identifier for the stage. |
-| `Content` | `string` | Markdown content for this stage. Supports `{0}`, `{1}` placeholders for inline context items. |
-| `Status` | `ThinkingStageStatus` (`Completed`, `InProgress`, `Failed`) | Controls the icon/spinner shown on the timeline dot. The default is `Completed`. |
+| `Content` | `string` | Markdown content for this stage. Supports `{index}` placeholders for inline context items. |
+| `Status` | `'Completed'` \| `'InProgress'` \| `'Failed'` | Controls the icon/spinner shown on the timeline dot. |
 | `IconCss` | `string` | Custom CSS class for the timeline dot icon, overrides the default status icon. |
-| `EditableContext` | `List<ThinkingContextItem>` | Inline context items injected into the stage content via `{0}`, `{1}` placeholders that match the list index. |
+| `EditableContext` | `ThinkingContextItem[]` | Inline context items injected into the stage content via `{index}` placeholders. |
  
 #### Adding stage status
  
@@ -392,7 +392,7 @@ You can use the `ThinkingBlockTemplate` tag, to customize the thinking block ren
 | Context property | Type | Description |
 |---|---|---|
 | `Block` | `ThinkingBlock` | The full thinking block model. |
-| `BlockIndex` | `int` | Zero-based index of this block in the `Blocks` collection. |
+| `BlockIndex` | `number` | Zero-based index of this block in the `Blocks` collection. |
  
 ```cshtml
 
@@ -401,14 +401,8 @@ You can use the `ThinkingBlockTemplate` tag, to customize the thinking block ren
 <div class="aiassist-container" style="height: 350px; width: 650px;">
     <SfAIAssistView PromptRequested="@PromptRequest" Prompts="@prompts">
         <ThinkingBlockTemplate>
-            <div class="custom-thinking-block">
-                <strong>@context.Block.Title</strong>
-                <ul>
-                    @foreach (var stage in context.Block.Stages)
-                    {
-                        <li>@stage.Content</li>
-                    }
-                </ul>
+            <div class="custom-stage-item">
+                <div class="custom-stage-content">@context.Block.Title</div>
             </div>
         </ThinkingBlockTemplate>
     </SfAIAssistView>
@@ -463,8 +457,7 @@ The template context for each stage item exposes:
 
 | Property | Description |
 |---|---|
-| `Stage` | The `ThinkingStage` model of the timeline stage item, with `Content`, `IconCss`, `Status` and other properties. |
-| `StageIndex` | `int` index of the stage within its thinking block. |
+| `context` | Contains `Stages`, `IconCss`, and `Status` properties of the timeline stage item. |
  
 ```cshtml
 

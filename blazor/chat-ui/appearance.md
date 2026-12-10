@@ -128,7 +128,7 @@ You can customize the appearance of the Chat UI component by using the [CssClass
         background: #0c888e;
     }
 
-    .custom-container .e-footer {
+    .custom-container .e-footer .e-input-group {
         border: 3px solid #bde0e2;
     }
 </style>

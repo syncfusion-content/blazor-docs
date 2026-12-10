@@ -25,7 +25,7 @@ You can use the `ZIndex` property to set z-index for the Inline AI Assist popup.
 
 ## Custom styling using cssClass
 
-You can customize the appearance of the Inline AI Assist control by using the `CssClass` property.
+You can customize the appearance of the Inline AI Assist control by using the `CssClass property.
 
 The below example shows the use case of the properties such as `ZIndex`, `PopupWidth`, `PopupHeight` and `CssClass`.
 

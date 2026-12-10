@@ -19,8 +19,6 @@ The Inline AI Assist can be localized to any culture by defining the text of the
 |InlineAIAssist_StopResponseText|Stop Responding|
 |InlineAIAssist_ThinkingIndicatorText|Thinking|
 |InlineAIAssist_EditingIndicatorText|Editing|
-|InlineAIAssist_SpeechRecognitionStart|Start listening|
-|InlineAIAssist_SpeechRecognitionStop|Stop listening|
 
 Refer to the [Blazor Localization](https://blazor.syncfusion.com/documentation/common/localization) documentation for detailed steps on implementing localization in Blazor components.
 

@@ -120,7 +120,7 @@ Add the Direct Line secret to `Web.config`:
 
 ## Configure Chat UI
 
-Use the [MessageSend](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfChatUI.html#Syncfusion_Blazor_InteractiveChat_SfChatUI_MessageSend) event to handle message exchanges. This event is triggered before a message is sent, allowing you to forward it to the bot via the Direct Line API. Add the bot's reply to the [Messages](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfChatUI.html#Syncfusion_Blazor_InteractiveChat_SfChatUI_Messages) collection (via a reference to the component) to programmatically display it in the Chat UI.
+Use the [MessageSend](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfChatUI.html#Syncfusion_Blazor_InteractiveChat_SfChatUI_MessageSend) event to handle message exchanges. This event is triggered before a message is sent, allowing you to forward it to the bot via the Direct Line API. Use the `Messages` collection (via a reference to the component) to programmatically add the bot's reply to the Chat UI.
 
 Create or modify a Razor component (e.g., `Pages/Chat.razor`) to integrate the Chat UI with the Direct Line API:
 
@@ -189,6 +189,7 @@ Create or modify a Razor component (e.g., `Pages/Chat.razor`) to integrate the C
 
         // Send message to bot via JSInterop
         await JS.InvokeVoidAsync("sendToBot", directLine, args.Message.Text, currentUserId);
+        args.Cancel = true; // Prevent default send
     }
 
     private Task OnCreated()
@@ -201,7 +202,6 @@ Create or modify a Razor component (e.g., `Pages/Chat.razor`) to integrate the C
     public async Task ReceiveBotMessage(string messageText)
     {
         ChatUI.Messages.Add(new ChatMessage { Text = messageText, Author = BotUserModel });
-        await InvokeAsync(StateHasChanged);
     }
 }
 

@@ -9,7 +9,7 @@ documentation: ug
 
 # Response actions in Inline AI Assist component
 
-You can render response action popup by using `Items` property in the `ResponseActions` component.
+You can render response action popup by using `Items` property in the `ResponseActions` tag helper.
 
 ## Built-in response items
 
@@ -34,7 +34,7 @@ Each response item object can include the following properties:
 
 ## Response interactions
 
-The `ItemSelect` event of the `ResponseActions` is triggered when an item is selected from the response popup in the Inline AI Assist component. Its `ResponseItemSelectEventArgs` argument provides the selected item in the `Item` property and a `Cancel` property to prevent the selected item from being processed.
+The `ItemSelect` event is triggered when an item is selected from the response popup in the Inline AI Assist component.
 
 The below example demonstrates the `ResponseActions` tag
 

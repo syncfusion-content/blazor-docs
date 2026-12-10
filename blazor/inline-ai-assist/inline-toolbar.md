@@ -114,20 +114,20 @@ By default, the inline toolbar renders the `Send` item which allows users to sen
 
 You can add `InlineToolbarItem` components inside the `InlineToolbar` to add custom items for the inline toolbar in the Inline AI Assist. The custom items will be added with the existing built-in items in the inline toolbar.
 
-Each toolbar item can include the following properties:
+Each toolbar item object can include the following properties:
 
-| Property    | Type       | Default  | Description                                                        |
-|-------------|------------|----------|--------------------------------------------------------------------|
-| `IconCss`   | string     | ''       | Specifies the CSS class for the item's icon.                       |
-| `Type`      | ItemType   | `Button` | Specifies the type of the toolbar item, such as `Button`, `Separator`, and `Input`. |
-| `Text`      | string     | ''       | Specifies the text label for the toolbar item.                     |
-| `Template`  | RenderFragment | null | Specifies a custom template for the toolbar item.                  |
-| `Visible`   | boolean    | true     | Specifies whether to show or hide the toolbar item.                |
-| `Disabled`  | boolean    | false    | Specifies whether the toolbar item is disabled and unselectable.   |
-| `Tooltip`   | string     | ''       | Specifies the tooltip text displayed on hover.                     |
-| `CssClass`  | string     | ''       | Specifies custom CSS classes for styling the toolbar item.         |
-| `Align`     | ItemAlign  | `Right`  | Specifies the alignment of the toolbar item (Left, Center, Right). |
-| `TabIndex`  | int        | -1       | Specifies the tab order for keyboard navigation.                   |
+| Property    | Type    | Default  | Description                                                        |
+|-------------|---------|----------|--------------------------------------------------------------------|
+| `IconCss`   | string  | ''       | Specifies the CSS class for the item's icon.                       |
+| `Type`      | string  | 'Button' | Supports three types of items: `Button`, `Separator`, and `Input`. |
+| `Text`      | string  | ''       | Specifies the text label for the toolbar item.                     |
+| `Template`  | string  | ''       | Specifies a custom template for the toolbar item.                  |
+| `Visible`   | boolean | true     | Specifies whether to show or hide the toolbar item.                |
+| `Disabled`  | boolean | false    | Specifies whether the toolbar item is disabled and unselectable.   |
+| `Tooltip`   | string  | ''       | Specifies the tooltip text displayed on hover.                     |
+| `CssClass`  | string  | ''       | Specifies custom CSS classes for styling the toolbar item.         |
+| `Align`     | string  | 'Left'   | Specifies the alignment of the toolbar item (Left, Center, Right). |
+| `TabIndex`  | number  | -1       | Specifies the tab order for keyboard navigation.                   |
 
 Below sample demonstrates the usage of custom toolbar items in Inline Assist control.
 
@@ -219,7 +219,7 @@ Below sample demonstrates the usage of custom toolbar items in Inline Assist con
 
 ## Toolbar ItemClick event
 
-The `ItemClick` event of the `InlineToolbar` is triggered when the inline toolbar item is clicked. Its `ToolbarItemClickEventArgs` argument provides the clicked item in the `Item` property, a `Cancel` property to prevent the default action, and the `Event` property with the mouse event information.
+The `ItemClick` event is triggered when the inline toolbar item is clicked.
 
 {% tabs %}
 {% highlight razor tabtitle="razor" %}
