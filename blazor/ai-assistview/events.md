@@ -205,7 +205,7 @@ The [ConversationForked](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor
 @using Syncfusion.Blazor.InteractiveChat
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    <SfAIAssistView ShowConversationHistory="true" AllowConversationBranching="true" ConversationForked="OnConversationForked" PromptRequested="PromptRequest"></SfAIAssistView>
+    <SfAIAssistView ShowConversationHistory="true" ConversationForked="OnConversationForked" PromptRequested="PromptRequest"></SfAIAssistView>
 </div>
 
 @code {
