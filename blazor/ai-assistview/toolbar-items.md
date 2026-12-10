@@ -43,9 +43,9 @@ In the following example, AI AssistView component rendered with footer toolbar i
 
 ### Toolbar positioning
 
-You can use the [ToolbarPosition](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ToolbarPosition.html) property to customize footer toolbar position. It has two modes such as [Inline](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ToolbarPosition.html#Syncfusion_Blazor_InteractiveChat_ToolbarPosition_Inline), and [Bottom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ToolbarPosition.html#Syncfusion_Blazor_InteractiveChat_ToolbarPosition_Bottom). By default, the ToolbarPosition is `Inline`.
+You can use the [ToolbarPosition](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ToolbarPosition.html) property to customize footer toolbar position. It has two modes such as [Inline](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ToolbarPosition.html#Syncfusion_Blazor_InteractiveChat_ToolbarPosition_Inline), and [Bottom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ToolbarPosition.html#Syncfusion_Blazor_InteractiveChat_ToolbarPosition_Bottom). By default, the ToolbarPosition is `Bottom`.
 
-By setting ToolbarPosition as `Bottom`, footer items will be rendered at the bottom with a dedicated footer area .
+With `Bottom`, footer items are rendered at the bottom with a dedicated footer area. By setting ToolbarPosition as `Inline`, footer items are rendered inline with the prompt input.
 
 ```cshtml
 
@@ -198,7 +198,7 @@ You can customize the toolbar icons by using the [IconCss](https://help.syncfusi
 
 #### Setting item type
 
-You can change the toolbar item type by using the [Type](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewToolbarItem.html#Syncfusion_Blazor_InteractiveChat_AssistViewToolbarItem_Type) property. The `Type` supports three types of items such as `Button`, `Separator`, `Spacer` and `Input`. By default, the type is `Button`.
+You can change the toolbar item type by using the [Type](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewToolbarItem.html#Syncfusion_Blazor_InteractiveChat_AssistViewToolbarItem_Type) property. The `Type` supports four types of items such as `Button`, `Separator`, `Spacer` and `Input`. By default, the type is `Button`.
 
 In the following example, toolbar item type is set as `Button`.
 
@@ -619,7 +619,7 @@ You can define [ItemClicked](https://help.syncfusion.com/cr/blazor/Syncfusion.Bl
 
 ### Response
 
-By default, the response toolbar renders the built-in items like `copy`, `like`, and `dislike` items to perform response copy and perform rating actions.
+By default, the response toolbar renders the built-in items like `copy`, `read aloud`, `like`, and `dislike` items to perform response copy, read the response aloud and perform rating actions. The `like` and `dislike` items are rendered only when [EnableFeedback](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_EnableFeedback) is `true`.
 
 In the following example, AI AssistView renders with built-in toolbar items.
 
