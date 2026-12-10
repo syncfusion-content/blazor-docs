@@ -13,7 +13,6 @@ The AI AssistView component can keep a list of saved conversations and show them
 
 Refer to the [Conversation History demo](https://blazor.syncfusion.com/demos/ai-assistview/conversation-history?theme=fluent2) for a live example.
 
-[Image Placeholder]
 
 ## Enable conversation history
 
@@ -50,7 +49,6 @@ Use the [ActiveConversationId](https://help.syncfusion.com/cr/blazor/Syncfusion.
     </SfAIAssistView>
 </div>
 
-<p>Active conversation: @activeConversationId</p>
 
 @code {
     private string activeConversationId = "chat-1";
@@ -88,7 +86,7 @@ Use the [ActiveConversationId](https://help.syncfusion.com/cr/blazor/Syncfusion.
 
 ```
 
-[Image Placeholder]
+![Blazor AI AssistView Conservation History](./images/ai-assistview-Conservation-History.webp)
 
 ## Manage conversations
 

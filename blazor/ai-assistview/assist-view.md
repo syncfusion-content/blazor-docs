@@ -254,7 +254,7 @@ You can also use the [ScrollToBottomAsync](https://help.syncfusion.com/cr/blazor
 
 ```
 
-[Image Placeholder]
+![Blazor AI AssistView Smart auto-scroll](./images/ai-assistview-smart-scroll.webp)
 
 ## Sources and citations
 
@@ -304,7 +304,7 @@ Use the [ShowCitations](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.
 
 ```
 
-[Image Placeholder]
+![Blazor AI AssistView Show Citation](./images/ai-assistview-show-citations.webp)
 
 ## Quote selected text
 
@@ -353,7 +353,7 @@ The quoted text is available as the `Quote` property of the `AssistViewPromptReq
 
 ```
 
-[Image Placeholder]
+![Blazor AI AssistView Quote selected text](./images/ai-assistview-Qutoted-Text.webp)
 
 ## Math equation rendering
 
@@ -386,5 +386,5 @@ The AI AssistView renders LaTeX math in response text, including text that is st
 
 ```
 
-[Image Placeholder]
+![Blazor AI AssistView Math Equation](./images/ai-assistview-math-equation.webp)
 
