@@ -256,7 +256,6 @@ Each [AssistViewBranchInfo](https://help.syncfusion.com/cr/blazor/Syncfusion.Bla
     <button @onclick="ShowBranches">Open branch list</button>
     <SfAIAssistView @ref="assistView"
                     ShowConversationHistory="true"
-                    AllowConversationBranching="true"
                     ConversationHistory="@conversations"
                     ActiveConversationId="chat-1"
                     ConversationForked="@OnConversationForked"

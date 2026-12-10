@@ -229,7 +229,7 @@ You can also use the [ScrollToBottomAsync](https://help.syncfusion.com/cr/blazor
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
     <button @onclick="ScrollToLatest">Scroll to bottom</button>
-    <SfAIAssistView @ref="assistView" EnableScrollToBottom="true" Prompts="@prompts" PromptRequested="@PromptRequest"></SfAIAssistView>
+    <SfAIAssistView @ref="assistView" Prompts="@prompts" PromptRequested="@PromptRequest"></SfAIAssistView>
 </div>
 
 @code {
@@ -249,105 +249,6 @@ You can also use the [ScrollToBottomAsync](https://help.syncfusion.com/cr/blazor
     {
         await Task.Delay(500);
         args.Response = "This is a fixed reply. Connect the component to your AI service to generate real responses.";
-    }
-}
-
-```
-
-[Image Placeholder]
-
-## Sources and citations
-
-Use the [Sources](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewPrompt.html#Syncfusion_Blazor_InteractiveChat_AssistViewPrompt_Sources) property of a prompt to attach the sources that a response cites. In the response text, write a number in square brackets, such as `[1]`, to cite a source. The marker is rendered as a citation chip that shows the source domain. Hovering or clicking the chip opens a preview with the title, link and snippet of the source. When a prompt has sources and the response is complete, a **Sources** button below the response lists all sources.
-
-Each [AssistViewSource](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewSource.html) has the following properties:
-
-| Property | Type | Description |
-|----------|------|-------------|
-| `Title` | `string?` | Title shown in the citation chip and the sources list. |
-| `Url` | `string?` | Link of the source. |
-| `Domain` | `string?` | Domain shown on the chip. The host of `Url` is used when it is empty. |
-| `Snippet` | `string?` | Excerpt shown in the preview and the sources list. |
-| `Index` | `int?` | One-based citation number. The position in the list is used when it is not set. |
-
-Use the [ShowCitations](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_ShowCitations) property to show or hide the citation chips and the **Sources** button. By default, this property is `true`.
-
-```cshtml
-
-@using Syncfusion.Blazor.InteractiveChat
-
-<div class="aiassist-container" style="height: 400px; width: 650px;">
-    <SfAIAssistView ShowCitations="true" Prompts="@prompts" PromptRequested="@PromptRequest"></SfAIAssistView>
-</div>
-
-@code {
-    private List<AssistViewPrompt> prompts = new List<AssistViewPrompt>()
-    {
-        new AssistViewPrompt()
-        {
-            Prompt = "What is Blazor?",
-            Response = "Blazor is a .NET web framework that runs C# in the browser or on the server [1]. Components are reusable UI building blocks [2].",
-            Sources = new List<AssistViewSource?>()
-            {
-                new AssistViewSource() { Title = "Blazor overview", Url = "https://learn.microsoft.com/aspnet/core/blazor", Domain = "learn.microsoft.com", Snippet = "Blazor lets you build interactive web UIs using C# instead of JavaScript.", Index = 1 },
-                new AssistViewSource() { Title = "Blazor components", Url = "https://learn.microsoft.com/aspnet/core/blazor/components", Domain = "learn.microsoft.com", Snippet = "A component is a self-contained chunk of UI.", Index = 2 }
-            }
-        }
-    };
-
-    private async Task PromptRequest(AssistViewPromptRequestedEventArgs args)
-    {
-        await Task.Delay(500);
-        args.Response = "This is a fixed reply. Connect the component to your AI service to generate real responses.";
-    }
-}
-
-```
-
-[Image Placeholder]
-
-## Quote selected text
-
-Users can quote part of a response in their next prompt. When text is selected in a response, a floating quote button appears next to the selection. Clicking the button, or pressing <kbd>Alt</kbd> + <kbd>Q</kbd>, adds the selected text as a quote preview above the prompt input. The preview can be removed before the prompt is sent. When the prompt is submitted, the quoted text is sent with it.
-
-The [QuoteAdded](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_QuoteAdded) event is triggered when the quote is added. Its [QuoteAddedEventArgs](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.QuoteAddedEventArgs.html) has the following properties:
-
-| Property | Type | Description |
-|----------|------|-------------|
-| `QuotedText` | `string` | The text selected by the user. |
-| `MessageId` | `string` | Identifier of the message that contains the quoted text. |
-| `CharacterCount` | `int` | Number of characters in the quoted text. |
-
-The quoted text is available as the `Quote` property of the `AssistViewPromptRequestedEventArgs` in the [PromptRequested](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_PromptRequested) event, and as the `Quote` property of the prompt in the `Prompts` collection.
-
-```cshtml
-
-@using Syncfusion.Blazor.InteractiveChat
-
-<div class="aiassist-container" style="height: 400px; width: 650px;">
-    <SfAIAssistView Prompts="@prompts" QuoteAdded="@OnQuoteAdded" PromptRequested="@PromptRequest"></SfAIAssistView>
-</div>
-
-<p>@status</p>
-
-@code {
-    private string status = "Select text in the response and press Alt+Q.";
-    private List<AssistViewPrompt> prompts = new List<AssistViewPrompt>()
-    {
-        new AssistViewPrompt() { Prompt = "What is AI?", Response = "AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem-solving, and decision-making." }
-    };
-
-    private void OnQuoteAdded(QuoteAddedEventArgs args)
-    {
-        status = $"Quoted {args.CharacterCount} characters: {args.QuotedText}";
-    }
-
-    private async Task PromptRequest(AssistViewPromptRequestedEventArgs args)
-    {
-        await Task.Delay(500);
-        args.Response = string.IsNullOrEmpty(args.Quote)
-            ? "This is a fixed reply."
-            : $"You quoted: {args.Quote}";
     }
 }
 

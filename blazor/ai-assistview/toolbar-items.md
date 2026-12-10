@@ -835,7 +835,7 @@ The `AgentFeedback.Positive` and `AgentFeedback.Negative` constants hold the rat
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
     <button @onclick="ShowFeedback">Show feedback</button>
-    <SfAIAssistView EnableFeedback="true" Prompts="@prompts" PromptRequested="@PromptRequest"></SfAIAssistView>
+    <SfAIAssistView Prompts="@prompts" PromptRequested="@PromptRequest"></SfAIAssistView>
 </div>
 
 <p>@summary</p>
