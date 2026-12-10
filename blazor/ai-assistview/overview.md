@@ -53,6 +53,12 @@ The core chat experience is built from prompts, responses, and suggestions. The 
 | **[Adding prompt suggestions](./assist-view#adding-prompt-suggestions)** | Show recommended questions to users | Faster task discovery |
 | **[Update response as markdown](./assist-view#update-response-as-markdown)** | Render rich text, lists, and code in responses | Professional AI output |
 | **[Enable scroll to bottom icon](./assist-view#enable-scroll-to-bottom-icon)** | Jump to the latest response in long chats | Easy long-conversation navigation |
+| **[Smart auto-scroll](./assist-view#smart-auto-scroll)** | Follow streamed responses and pause when the user scrolls up | Uninterrupted reading |
+| **[Conversation history](./conversation-history)** | Save, switch, rename, pin, archive, branch and export conversations | Persistent chat sessions |
+| **[Sources and citations](./assist-view#sources-and-citations)** | Show citation chips and a sources list for responses | Trustworthy answers |
+| **[Quote selected text](./assist-view#quote-selected-text)** | Quote part of a response in the next prompt | Precise follow-up questions |
+| **[Math equation rendering](./assist-view#math-equation-rendering)** | Render LaTeX equations in responses | Clear technical answers |
+| **[Answer feedback](./toolbar-items#answer-feedback)** | Rate responses with like and dislike and collect reasons | Quality insights |
 
 ## Toolbars & actions
 
