@@ -867,7 +867,8 @@ The `AgentFeedback.Positive` and `AgentFeedback.Negative` constants hold the rat
 
 ```
 
-[Image Placeholder]
+![Blazor AI AssistView Answer Feedback](./images/ai-assistview-answer-feedback.webp)
+
 
 ## Adding custom toolbar items
 

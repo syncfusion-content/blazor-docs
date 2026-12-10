@@ -53,7 +53,7 @@ Each [AssistViewSource](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.
 
 ```
 
-[Image Placeholder]
+![Blazor AI AssistView Show Citation](./images/ai-assistview-show-citations.webp)
 
 ## Show or hide citations
 

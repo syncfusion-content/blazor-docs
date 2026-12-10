@@ -254,7 +254,7 @@ You can also use the [ScrollToBottomAsync](https://help.syncfusion.com/cr/blazor
 
 ```
 
-[Image Placeholder]
+![Blazor AI AssistView Smart auto-scroll](./images/ai-assistview-smart-scroll.webp)
 
 ## Math equation rendering
 
@@ -287,5 +287,5 @@ The AI AssistView renders LaTeX math in response text, including text that is st
 
 ```
 
-[Image Placeholder]
+![Blazor AI AssistView Math Equation](./images/ai-assistview-math-equation.webp)
 

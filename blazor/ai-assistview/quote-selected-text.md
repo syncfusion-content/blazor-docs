@@ -54,4 +54,4 @@ The quoted text is available as the `Quote` property of the `AssistViewPromptReq
 
 ```
 
-[Image Placeholder]
+![Blazor AI AssistView Quote selected text](./images/ai-assistview-Qutoted-Text.webp)
