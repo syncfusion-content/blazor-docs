@@ -30,7 +30,7 @@ In the following sample, the selected value displays combined text from `FirstNa
 
 ## Summary template
 
-Replace the selected-item chips with a custom summary by using the `SummaryTemplate` property. Use the `SummaryTagCount` property to set how many selected items are shown as chips before the summary appears. The default value of `SummaryTagCount` is `3`.
+Replace the selected-item chips with a custom summary by using the [SummaryTemplate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.DropDowns.MultiSelectModel-1.html#Syncfusion_Blazor_DropDowns_MultiSelectModel_1_SummaryTemplate) property. Use the [SummaryTagCount](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.DropDowns.SfMultiSelect-2.html#Syncfusion_Blazor_DropDowns_SfMultiSelect_2_SummaryTagCount) property to set how many selected items are shown as chips before the summary appears. The default value of `SummaryTagCount` is `3`.
 
 The summary is rendered only when the number of selected items is strictly greater than `SummaryTagCount`. For example, when `SummaryTagCount` is `3`:
 
