@@ -46,3 +46,23 @@ Combine custom numeric format specifiers to create tailored display patterns. Th
 ```
 
 ![Blazor Numeric TextBox with custom format](./images/blazor-numerictextbox-custom-format.webp)
+
+## Show thousand separator while typing
+
+By default, the NumericTextBox applies group (thousand) separators only after the input loses focus. Set the [ShowThousandSeparatorOnType](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Inputs.SfNumericTextBox-1.html#Syncfusion_Blazor_Inputs_SfNumericTextBox_1_ShowThousandSeparatorOnType) property to `true` to display group separators while the user types. The property is a `bool` and its default value is `false`, so the feature is opt-in.
+
+The grouping pattern follows the current culture. For example, the same digits appear as `1,234,567` in `en-US` and as `12,34,567` in `hi-IN`.
+
+```cshtml
+@using Syncfusion.Blazor.Inputs
+
+<SfNumericTextBox TValue="double?" Value=1234567 Format="n0" ShowThousandSeparatorOnType="true" Placeholder="Enter a number" FloatLabelType="@FloatLabelType.Auto"></SfNumericTextBox>
+```
+
+When the property is enabled:
+
+* Group separators appear as the user types.
+* Values pasted into the input are grouped automatically based on the current culture.
+* The underlying numeric value does not change. Only the displayed text is grouped.
+
+N> `ShowThousandSeparatorOnType` affects how numbers are formatted during editing only. It is disabled by default.
