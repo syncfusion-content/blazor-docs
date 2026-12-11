@@ -52,52 +52,65 @@ The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-A
 
 ### Pager container
 
-| Selector | Attribute | Purpose |
-|----------|-----------|---------|
-| `.e-pager` | `role="navigation"` | Identifies the pager root as a navigation landmark. |
-| `.e-pager` | `aria-label="Pager Container"` | Gives the navigation landmark an accessible name. |
-| `.e-pagercontainer` | `role="navigation"` | Identifies the group of page items and navigation buttons. |
+**Selector:** `.e-pager`
+
+| Attribute | Purpose |
+|-----------|---------|
+| `role="navigation"` | Identifies the pager root as a navigation landmark. |
+| `aria-label="Pager Container"` | Gives the navigation landmark an accessible name. |
+
+**Selector:** `.e-pagercontainer`
+
+| Attribute | Purpose |
+|-----------|---------|
+| `role="navigation"` | Identifies the group of page items and navigation buttons. |
 
 ### Navigation buttons
 
-The first, previous, next, and last buttons use the same attributes. The compact buttons for small screens (`.e-mfirst`, `.e-mprev`, `.e-mnext`, and `.e-mlast`) use the same attributes too.
+The compact buttons for small screens (`.e-mfirst`, `.e-mprev`, `.e-mnext`, and `.e-mlast`) use the same attributes.
 
-| Selector | Attribute | Purpose |
-|----------|-----------|---------|
-| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `role="button"` | Identifies the icon as a button. |
-| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `title` | Shows the purpose of the button. |
-| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `aria-label` | Announces the purpose of the button. |
-| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `aria-disabled="true"` or `"false"` | Sets `true` when the button cannot move in its direction. |
+**Selector:** `.e-first`, `.e-prev`, `.e-next`, `.e-last`
+
+| Attribute | Purpose |
+|-----------|---------|
+| `role="button"` | Identifies the icon as a button. |
+| `title` | Shows the purpose of the button. |
+| `aria-label` | Announces the purpose of the button. |
+| `aria-disabled="true"` or `"false"` | Sets `true` when the button cannot move in its direction. |
 
 ### Ellipsis links
 
-The ellipsis links move the selection to the previous or next group of pages.
+**Selector:** `.e-pp`, `.e-np`
 
-| Selector | Attribute | Purpose |
-|----------|-----------|---------|
-| `.e-pp` (previous group) | `title`, `aria-label` | Announces the purpose of the link. |
-| `.e-np` (next group) | `title`, `aria-label` | Announces the purpose of the link. |
+| Attribute | Purpose |
+|-----------|---------|
+| `title` | Shows the purpose of the link. |
+| `aria-label` | Announces the purpose of the link. |
 
 ### Page items
 
-| Selector | Attribute | Purpose |
-|----------|-----------|---------|
-| `.e-numericitem` | `aria-label="Page <n> of <total> Pages"` | Announces the page number and the total number of pages. |
+**Selector:** `.e-numericitem`
+
+| Attribute | Purpose |
+|-----------|---------|
+| `aria-label="Page <n> of <total> Pages"` | Announces the page number and the total number of pages. |
 
 ### Page-size dropdown
 
-The page-size dropdown is a `SfDropDownList` inside `.e-pagesizes`. It sets `PageSize` when the user selects an item.
+**Selector:** `.e-pagerdropdown`
 
-| Selector | Attribute | Purpose |
-|----------|-----------|---------|
-| `.e-pagerdropdown` | `aria-label` | Announces the purpose of the dropdown. |
-| `.e-pagerdropdown` | `aria-labelledby="sfpager_items_label"` | Links the dropdown to its visible label. |
+| Attribute | Purpose |
+|-----------|---------|
+| `aria-label` | Announces the purpose of the dropdown. |
+| `aria-labelledby="sfpager_items_label"` | Links the dropdown to its visible label. |
 
 ### External message
 
-| Selector | Attribute | Purpose |
-|----------|-----------|---------|
-| `.e-pagerexternalmsg` | `aria-label` | Gives the external message block an accessible name when `ShowExternalMessage` is `true`. |
+**Selector:** `.e-pagerexternalmsg`
+
+| Attribute | Purpose |
+|-----------|---------|
+| `aria-label` | Gives the external message block an accessible name when `ShowExternalMessage` is `true`. |
 
 
 ## Keyboard navigation
