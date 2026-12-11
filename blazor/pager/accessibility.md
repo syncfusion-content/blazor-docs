@@ -65,9 +65,9 @@ The first, previous, next, and last buttons use the same attributes. The compact
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
 | `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `role="button"` | Identifies the icon as a button. |
-| | `title` | Shows the purpose of the button, for example, **First Page**, **Previous Page**, **Next Page**, or **Last Page**. |
-| | `aria-label` | Announces the purpose of the button. It uses the same text as `title`. |
-| | `aria-disabled="true"` or `"false"` | Sets `true` when the button cannot move in its direction, for example, the **Previous** button on the first page. |
+| | `title` | Shows the purpose of the button. |
+| | `aria-label` | Announces the purpose of the button. |
+| | `aria-disabled="true"` or `"false"` | Sets `true` when the button cannot move in its direction. |
 
 ### Ellipsis links
 
@@ -75,14 +75,14 @@ The ellipsis links move the selection to the previous or next group of pages.
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-pp` (previous group) | `title`, `aria-label` | Announces the purpose of the link, for example, **Previous Pager**. |
-| `.e-np` (next group) | `title`, `aria-label` | Announces the purpose of the link, for example, **Next Pager**. |
+| `.e-pp` (previous group) | `title`, `aria-label` | Announces the purpose of the link. |
+| `.e-np` (next group) | `title`, `aria-label` | Announces the purpose of the link. |
 
 ### Page items
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-numericitem` | `aria-label="Page <n> of <total> Pages"` | Announces the page number and the total number of pages. It replaces the visible number, for example, `Page 6 of 20 Pages`. |
+| `.e-numericitem` | `aria-label="Page <n> of <total> Pages"` | Announces the page number and the total number of pages. |
 
 ### Page-size dropdown
 
@@ -90,9 +90,9 @@ The page-size dropdown is a `SfDropDownList` inside `.e-pagesizes`. It sets `Pag
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-pagerdropdown` | `aria-label` | Announces the purpose of the dropdown, for example, **Pager dropdown**. |
-| | `aria-labelledby="sfpager_items_label"` | Points to the visible label, so the dropdown name matches the text on screen. |
-| `.e-constant` | `id="sfpager_items_label"` | Holds the visible label, for example, **Items per page**, that the dropdown references. |
+| `.e-pagerdropdown` | `aria-label` | Announces the purpose of the dropdown. |
+| | `aria-labelledby="sfpager_items_label"` | Links the dropdown to its visible label. |
+| `.e-constant` | `id="sfpager_items_label"` | Identifies the visible label that the dropdown references. |
 
 ### External message
 
