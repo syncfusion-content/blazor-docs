@@ -1,7 +1,7 @@
 ---
 layout: post
 title: State Management in Blazor Docking Layout Component | Syncfusion
-description: Learn how to close and reopen panes, control render mode, and save, load, reset, and persist the layout in the Syncfusion Blazor Docking Layout component.
+description: Learn how to close and reopen panes, control render mode, and save, load, and reset the layout in the Syncfusion Blazor Docking Layout component.
 platform: Blazor
 control: Docking Layout
 documentation: ug
