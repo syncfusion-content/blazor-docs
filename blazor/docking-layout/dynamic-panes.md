@@ -22,7 +22,7 @@ Use the `AddPaneAsync` method to add a pane. Pass a `PaneModel` that describes t
 <button class="e-btn" @onclick="RemoveNotes">Remove Notes</button>
 
 <div style="height:360px;">
-    <SfDockingLayout @ref="dock" ID="dynamic-dock" OnPaneAdded="@(args => Log($"added {args.PaneId}"))" OnPaneRemoved="@(args => Log($"removed {args.PaneId}"))">
+    <SfDockingLayout @ref="dock" ID="dynamic-dock" PaneAdded="@(args => Log($"added {args.PaneId}"))" PaneRemoved="@(args => Log($"removed {args.PaneId}"))">
         <DockingLayoutPanes>
             <DockingLayoutPane Id="explorer" Title="Explorer" Size="220px"><p>Explorer</p></DockingLayoutPane>
             <DockingLayoutPane Id="editor" Title="Editor" Size="auto" IsDocument="true"><p>Editor</p></DockingLayoutPane>
@@ -50,7 +50,7 @@ Use the `AddPaneAsync` method to add a pane. Pass a `PaneModel` that describes t
     private void Log(string message) { /* write to your log */ }
 }
 ```
-[Blazor Docking Layout](./images/add-pane.gif)
+![Adding a Pane in Blazor Docking Layout](./images/add-pane.gif)
 
 The `PaneModel` class has the same options as the `DockingLayoutPane` component, such as `Id`, `Title`, `IconCss`, `IsDocument`, `Size`, `MinSize`, `MaxSize`, `AllowClose`, `AllowDock`, `AllowFloat`, `AllowMaximize`, `AllowAutoHide`, `IsLocked`, `ChildContent`, and `HeaderTemplate`. See [Panes](./panes).
 
@@ -58,7 +58,7 @@ The `PaneModel` class has the same options as the `DockingLayoutPane` component,
 
 Use the `RemovePaneAsync` method to remove a pane permanently. Unlike closing, a removed pane cannot be reopened with `OpenPaneAsync`. See [Close and reopen panes](./state-management#close-and-reopen-panes).
 
-N> A pane declared in markup comes back when the parent component re-renders its markup. To hide such a pane, close it with `ClosePaneAsync` instead. The `OnPaneAdded` event is not triggered for panes declared in markup.
+N> A pane declared in markup comes back when the parent component re-renders its markup. To hide such a pane, close it with `ClosePaneAsync` instead. The `PaneAdded` event is not triggered for panes declared in markup.
 
 ## Query the layout
 

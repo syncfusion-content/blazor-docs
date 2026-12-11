@@ -34,7 +34,7 @@ Every pane needs a unique `Id`. The `Id` is used by the layout methods and appea
     </SfDockingLayout>
 </div>
 ```
-[Blazor Docking Layout](./images/panes.webp)
+![Blazor Docking Layout with Panes](./images/panes.webp)
 
 Panes are arranged along the `Orientation` of `DockingLayoutPanes`. The default value is `Orientation.Horizontal`, which places panes side by side. Set `Orientation.Vertical` to stack them. To build nested arrangements, use `DockingLayoutSplit` and `DockingLayoutTabGroup`. See [Docking, Tabs, and Drag and Drop](./docking-and-tabs#tab-groups) and [Resizing](./resizing#nested-splits).
 
@@ -79,7 +79,7 @@ A pane gets its content from `ChildContent`. Content written directly inside the
 | `ChildContent` | The markup of the pane. | Yes |
 | `ContentRef` | A name for the content. | No |
 
-N> A saved layout is loaded against the panes that are declared in markup or added with `AddPaneAsync`, and the content of those panes is rendered. A layout that names a pane `Id` that is not declared is rejected and triggers `OnLoadFailed`. See [State Management](./state-management#load-a-layout).
+N> A saved layout is loaded against the panes that are declared in markup or added with `AddPaneAsync`, and the content of those panes is rendered. A layout that names a pane `Id` that is not declared is rejected and triggers `LoadFailed`. See [State Management](./state-management#load-a-layout).
 
 ## Document panes and tool panes
 
@@ -133,7 +133,7 @@ Use `HeaderTemplate` to replace the tab header text with your own markup.
     </DockingLayoutPanes>
 </SfDockingLayout>
 ```
-[Blazor Docking Layout](./images/template.webp)
+![Blazor Docking Layout with Header Template](./images/template.webp)
 
 ## Pane sizing
 
@@ -163,7 +163,7 @@ The following properties of `DockingLayoutPane` control what a user can do with 
 | `AllowMaximize` | `true` | When `false`, the maximize button does nothing. |
 | `AllowAutoHide` | `true` | When `false`, the pin and auto-hide action is not shown. |
 | `IsLocked` | `false` | When `true`, the user can neither drag nor close the pane. |
-| `AllowedDropTargets` | `null` | The IDs of the panes or groups where this pane can be dropped. |
+
 
 N> These properties restrict user actions only. Methods such as `DockPaneAsync`, `ClosePaneAsync`, and `FloatPaneAsync` still work for these panes. Use the cancelable events to block code-initiated actions as well. See [Events](./events).
 

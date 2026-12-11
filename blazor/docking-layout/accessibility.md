@@ -97,7 +97,7 @@ The following key shortcuts operate the Blazor Docking Layout without a pointing
 
 ### Keyboard move mode
 
-Move mode is the keyboard alternative to drag and drop. The same `OnDrop` and `OnPaneDocked` events are triggered, and the same drop restrictions apply.
+Move mode is the keyboard alternative to drag and drop. The same `OnDrop` and `PaneDocked` events are triggered, and the same drop restrictions apply.
 
 | Key | Action |
 | --- | --- |

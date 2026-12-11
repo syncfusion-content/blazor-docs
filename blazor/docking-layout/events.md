@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Events in Blazor Docking Layout Component | Syncfusion
-description: Handle Blazor Docking Layout events such as Created, OnDrop, OnPaneClose, OnResizeStop, and OnLayoutChanged for pane actions.
+description: Handle Blazor Docking Layout events such as Created, OnDrop, OnPaneClose, OnResizeStop, and LayoutChanged for pane actions.
 platform: Blazor
 control: Docking Layout
 documentation: ug
@@ -15,14 +15,14 @@ This section explains the events of the Blazor Docking Layout component that are
 | --- | --- |
 | [Lifecycle](#lifecycle) | `Created`, `Destroyed` |
 | [Drag and drop](#drag-and-drop) | `OnDragStart`, `OnDragStop` |
-| [Dock](#dock) | `OnDrop`, `OnPaneDocked` |
-| [Close](#close) | `OnPaneClose`, `OnPaneClosed` |
+| [Dock](#dock) | `OnDrop`, `PaneDocked` |
+| [Close](#close) | `OnPaneClose`, `PaneClosed` |
 | [Resize](#resize) | `OnResizeStart`, `OnResizing`, `OnResizeStop` |
-| [Float, maximize, and restore](#float-maximize-and-restore) | `OnPaneFloat`, `OnPaneFloated`, `OnPaneMaximize`, `OnPaneMaximized`, `OnPaneRestored` |
-| [Auto-hide](#auto-hide) | `OnAutoHideChanging`, `OnAutoHideChanged` |
-| [Add and remove](#add-and-remove) | `OnPaneAdded`, `OnPaneRemoved` |
-| [Active pane and layout changes](#active-pane-and-layout-changes) | `OnActivePaneChanged`, `OnLayoutChanged` |
-| [Errors](#errors) | `OnLoadFailed`, `OnVetoTimeout` |
+| [Float, maximize, and restore](#float-maximize-and-restore) | `OnPaneFloat`, `PaneFloated`, `OnPaneMaximize`, `PaneMaximized`, `PaneRestored` |
+| [Auto-hide](#auto-hide) | `OnAutoHideChanging`, `AutoHideChanged` |
+| [Add and remove](#add-and-remove) | `PaneAdded`, `PaneRemoved` |
+| [Active pane and layout changes](#active-pane-and-layout-changes) | `ActivePaneChanged`, `LayoutChanged` |
+| [Errors](#errors) | `LoadFailed`, `OnCancelableEventTimeout` |
 
 ## Event arguments
 
@@ -78,26 +78,26 @@ The `Trigger` property is an `ActionTrigger` value.
 | `Api` | The action was started by calling a method of the layout, such as `ClosePaneAsync`. |
 | `Restore` | The action is the result of loading a saved layout with `LoadLayoutAsync`. |
 
-## Veto timeout
+## Cancelable event timeout
 
-A cancelable handler may run asynchronous work. The layout waits for the handler for the time set in the `VetoTimeout` property. The default value is 250 milliseconds, and `TimeSpan.Zero` waits without a limit.
+A cancelable handler may run asynchronous work. The layout waits for the handler for the time set in the `CancelableEventTimeout` property. The default value is 250 milliseconds, and `TimeSpan.Zero` waits without a limit.
 
 When the time runs out:
 
 * The action continues as if it was not canceled.
 * A `Cancel` that is set late is ignored.
-* The `OnVetoTimeout` event is triggered. Its `VetoTimeoutEventArgs` has the `EventName`, the `PaneId`, and the `Timeout`.
+* The `OnCancelableEventTimeout` event is triggered. Its `CancelableEventTimeoutEventArgs` has the `EventName`, the `PaneId`, and the `Timeout`.
 
-Keep the handlers of cancelable events short, or increase `VetoTimeout` when the decision needs more time.
+Keep the handlers of cancelable events short, or increase `CancelableEventTimeout` when the decision needs more time.
 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
 
 
-<SfDockingLayout ID="veto-dock" Height="300px"
-                 VetoTimeout="TimeSpan.FromSeconds(2)"
+<SfDockingLayout ID="cancelable-dock" Height="300px"
+                 CancelableEventTimeout="TimeSpan.FromSeconds(2)"
                  OnPaneClose="ConfirmClose"
-                 OnVetoTimeout="@(args => Log($"{args.EventName} timed out for {args.PaneId}"))">
+                 OnCancelableEventTimeout="@(args => Log($"{args.EventName} timed out for {args.PaneId}"))">
     <DockingLayoutPanes>
         <DockingLayoutPane Id="editor" Title="Editor" IsDocument="true"><p>Editor</p></DockingLayoutPane>
         <DockingLayoutPane Id="notes" Title="Notes" Size="200px"><p>Notes</p></DockingLayoutPane>
@@ -149,14 +149,14 @@ The `Destroyed` event triggers when the layout is disposed. Do not call methods 
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `OnDragStart` | `PaneDragStartEventArgs` | Triggers when a pane drag begins. Set `Cancel` to `true` to stop the drag. |
-| `OnDragStop` | `PaneDragStopEventArgs` | Triggers when a drag ends, including canceled drags. `Cancelled` tells whether the drag ended without docking. |
+| `OnDragStop` | `PaneDragStopEventArgs` | Triggers when a drag ends, including canceled drags. `IsCanceled` tells whether the drag ended without docking. |
 
 ## Dock
 
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `OnDrop` | `PaneDropEventArgs` | Triggers before a pane docks. Has `TargetId` and `Position`. Set `Cancel` to `true` to stop the drop. |
-| `OnPaneDocked` | `PaneDockedEventArgs` | Triggers after a pane docked. Has `TargetId` and `Position`. |
+| `PaneDocked` | `PaneDockedEventArgs` | Triggers after a pane docked. Has `TargetId` and `Position`. |
 
 For a drop on an edge of the layout, `TargetId` is empty. `DockPaneAsync` and `MovePaneAsync` trigger the same events as a drag and drop.
 
@@ -166,7 +166,7 @@ For a drop on an edge of the layout, `TargetId` is empty. `DockPaneAsync` and `M
 
 <SfDockingLayout Height="300px" ID="drop-dock"
                  OnDrop="OnDropHandler"
-                 OnPaneDocked="@(args => Log($"{args.PaneId} -> {args.TargetId} ({args.Position})"))">
+                 PaneDocked="@(args => Log($"{args.PaneId} -> {args.TargetId} ({args.Position})"))">
     <DockingLayoutPanes>
         <DockingLayoutPane Id="a" Title="A" Size="200px"><p>A</p></DockingLayoutPane>
         <DockingLayoutPane Id="b" Title="B" Size="auto" IsDocument="true"><p>B</p></DockingLayoutPane>
@@ -188,7 +188,7 @@ For a drop on an edge of the layout, `TargetId` is empty. `DockPaneAsync` and `M
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `OnPaneClose` | `PaneCloseEventArgs` | Triggers before a pane closes. Set `Cancel` to `true` to keep the pane open. |
-| `OnPaneClosed` | `PaneClosedEventArgs` | Triggers after a pane closed. |
+| `PaneClosed` | `PaneClosedEventArgs` | Triggers after a pane closed. |
 
 ## Resize
 
@@ -198,44 +198,44 @@ For a drop on an edge of the layout, `TargetId` is empty. `DockPaneAsync` and `M
 | `OnResizing` | `SeparatorResizeEventArgs` | Triggers repeatedly while a bar is dragged, at most once every 100 ms. |
 | `OnResizeStop` | `SeparatorResizeEventArgs` | Triggers when the drag ends. `Sizes` holds the final sizes. |
 
-`SeparatorResizeEventArgs` has the `Path` of the split, the `SeparatorIndex`, the `Sizes` of the panes, the `Cancel` flag, and `Cancelled`.
+`SeparatorResizeEventArgs` has the `Path` of the split, the `SeparatorIndex`, the `Sizes` of the panes, the `Cancel` flag, and `IsCanceled`.
 
 ## Float, maximize, and restore
 
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `OnPaneFloat` | `PaneFloatEventArgs` | Triggers before a pane floats. Set `Cancel` to `true` to stop it. |
-| `OnPaneFloated` | `PaneFloatedEventArgs` | Triggers after a pane floated. Has the final `Bounds`. |
+| `PaneFloated` | `PaneFloatedEventArgs` | Triggers after a pane floated. Has the final `Bounds`. |
 | `OnPaneMaximize` | `PaneMaximizeEventArgs` | Triggers before a pane maximizes. Set `Cancel` to `true` to stop it. |
-| `OnPaneMaximized` | `PaneMaximizedEventArgs` | Triggers after a pane maximized. |
-| `OnPaneRestored` | `PaneRestoredEventArgs` | Triggers after a pane is restored. |
+| `PaneMaximized` | `PaneMaximizedEventArgs` | Triggers after a pane maximized. |
+| `PaneRestored` | `PaneRestoredEventArgs` | Triggers after a pane is restored. |
 
 ## Auto-hide
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `OnAutoHideChanging` | `AutoHideChangeEventArgs` | Triggers before a pane is auto-hidden or pinned. Set `Cancel` to `true` to stop it. |
-| `OnAutoHideChanged` | `AutoHideChangeEventArgs` | Triggers after the change. `IsPinned` is `true` after a pin. `Edge` holds the edge. |
+| `OnAutoHideChanging` | `AutoHideChangeEventArgs` | Triggers before a pane is auto-hidden or pinned. `IsPinned` is `true` when the pane is about to be pinned. Set `Cancel` to `true` to stop it. |
+| `AutoHideChanged` | `AutoHideChangedEventArgs` | Triggers after the change. `IsPinned` is `true` after a pin. `Edge` holds the edge. It cannot be canceled. |
 
 ## Add and remove
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `OnPaneAdded` | `PaneChangeEventArgs` | Triggers after a pane is added with `AddPaneAsync`. It is not triggered for panes declared in markup. |
-| `OnPaneRemoved` | `PaneChangeEventArgs` | Triggers after a pane is removed with `RemovePaneAsync`. |
+| `PaneAdded` | `PaneChangeEventArgs` | Triggers after a pane is added with `AddPaneAsync`. It is not triggered for panes declared in markup. |
+| `PaneRemoved` | `PaneChangeEventArgs` | Triggers after a pane is removed with `RemovePaneAsync`. |
 
 ## Active pane and layout changes
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `OnActivePaneChanged` | `ActivePaneChangeEventArgs` | Triggers when another pane becomes active. Has the `PreviousPaneId`. |
-| `OnLayoutChanged` | `LayoutChangeEventArgs` | Triggers after every completed layout change. `Kind` tells what changed (`Dock`, `Float`, `AutoHide`, `Pin`, `Close`, `Open`, `Maximize`, `Minimize`, `Restore`, `Resize`, `Reorder`, `Add`, `Remove`, `Load`, or `Reset`). `Layout` holds the layout as JSON. |
+| `ActivePaneChanged` | `ActivePaneChangeEventArgs` | Triggers when another pane becomes active. Has the `PreviousPaneId`. |
+| `LayoutChanged` | `LayoutChangeEventArgs` | Triggers after every completed layout change. `Kind` tells what changed (`Dock`, `Float`, `AutoHide`, `Pin`, `Close`, `Open`, `Maximize`, `Minimize`, `Restore`, `Resize`, `Reorder`, `Add`, `Remove`, `Load`, or `Reset`). `Layout` holds the layout as JSON. |
 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
 
 
-<SfDockingLayout Height="300px" ID="layout-dock" OnLayoutChanged="OnLayoutChangedHandler">
+<SfDockingLayout Height="300px" ID="layout-dock" LayoutChanged="LayoutChangedHandler">
     <DockingLayoutPanes>
         <DockingLayoutPane Id="a" Title="A" Size="200px"><p>A</p></DockingLayoutPane>
         <DockingLayoutPane Id="b" Title="B" Size="auto" IsDocument="true"><p>B</p></DockingLayoutPane>
@@ -243,7 +243,7 @@ For a drop on an edge of the layout, `TargetId` is empty. `DockPaneAsync` and `M
 </SfDockingLayout>
 
 @code {
-    private void OnLayoutChangedHandler(LayoutChangeEventArgs args)
+    private void LayoutChangedHandler(LayoutChangeEventArgs args)
     {
         // args.Kind tells what changed. args.Layout holds the layout JSON.
     }
@@ -254,15 +254,15 @@ For a drop on an edge of the layout, `TargetId` is empty. `DockPaneAsync` and `M
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `OnLoadFailed` | `LayoutLoadFailedEventArgs` | Triggers when `LoadLayoutAsync` rejects a layout. Has the `Path` of the first invalid value and a `Message`. |
-| `OnVetoTimeout` | `VetoTimeoutEventArgs` | Triggers when a cancelable handler did not finish within `VetoTimeout`. See [Veto timeout](#veto-timeout). |
+| `LoadFailed` | `LayoutLoadFailedEventArgs` | Triggers when `LoadLayoutAsync` rejects a layout. Has the `Path` of the first invalid value and a `Message`. |
+| `OnCancelableEventTimeout` | `CancelableEventTimeoutEventArgs` | Triggers when a cancelable handler did not finish within `CancelableEventTimeout`. See [Cancelable event timeout](#cancelable-event-timeout). |
 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
 
 
 <SfDockingLayout ID="error-dock" Height="300px"
-                 OnLoadFailed="@(args => Log($"{args.Path}: {args.Message}"))">
+                 LoadFailed="@(args => Log($"{args.Path}: {args.Message}"))">
     <DockingLayoutPanes>
         <DockingLayoutPane Id="editor" Title="Editor" IsDocument="true"><p>Editor</p></DockingLayoutPane>
     </DockingLayoutPanes>
