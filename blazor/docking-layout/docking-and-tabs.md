@@ -15,7 +15,7 @@ Users rearrange the layout by dragging a pane tab and dropping it on another pan
 
 The `LayoutMode` property decides how strictly the layout protects its structure.
 
-| `DockingMode` | Behavior |
+| `DockingLayoutMode` | Behavior |
 | --- | --- |
 | `Classic` | Keeps a central document area. Drop zones that would break this rule are disabled (greyed out), and the last document pane cannot be closed or floated. This is the default value. |
 | `Free` | Does not restrict where panes are docked. |
@@ -26,7 +26,7 @@ Mark the panes that form the central area with `IsDocument="true"`. See [Panes](
 @using Syncfusion.Blazor.Layouts
 
 
-<SfDockingLayout ID="free-dock" LayoutMode="DockingMode.Free" Height="300px">
+<SfDockingLayout ID="free-dock" LayoutMode="DockingLayoutMode.Free" Height="300px">
     <DockingLayoutPanes>
         <DockingLayoutPane Id="a" Title="Pane A"><p>A</p></DockingLayoutPane>
         <DockingLayoutPane Id="b" Title="Pane B"><p>B</p></DockingLayoutPane>
@@ -61,7 +61,7 @@ While a pane is dragged, the layout shows indicators that tell where the pane wi
 * The active tile of the drop guide is highlighted. A tile that is not allowed for the dragged pane is disabled, for example the center tile of a document group for a tool pane in `Classic` mode.
 * A line between tabs shows the new tab position when a tab is reordered inside its group.
 
-A drop outside any zone, or a drop after <kbd>Escape</kbd>, leaves the layout unchanged, and `OnDragStop` reports `Cancelled`.
+A drop outside any zone, or a drop after <kbd>Escape</kbd>, leaves the layout unchanged, and `OnDragStop` reports `IsCanceled`.
 
 ### Drag with the keyboard
 
@@ -73,7 +73,7 @@ The drop guide is shown by default. Set `EnableDockNavigator` to `false` to hide
 
 * Set `AllowDock="false"` on a pane to prevent it from being dragged. `DockPaneAsync` then returns `false` for that pane.
 * Set `IsLocked="true"` to block the user from dragging or closing the pane.
-* Set `AllowedDropTargets` on a pane or group to a list of target IDs. The pane can only be dropped on those targets. The check runs in the browser, so no server round trip occurs during a drag.
+* Set `AllowDock="false"` on a pane that must stay where it is, and handle `OnDrop` to allow or reject specific targets.
 
 ### Cancel a drag or a drop
 
@@ -86,7 +86,7 @@ Use the `OnDragStart` event to stop a drag and the `OnDrop` event to stop a drop
     <SfDockingLayout ID="dnd-dock"
                      OnDragStart="OnDragStartHandler"
                      OnDrop="OnDropHandler"
-                     OnPaneDocked="@(args => Log($"Docked {args.PaneId} -> {args.TargetId} ({args.Position})"))">
+                     PaneDocked="@(args => Log($"Docked {args.PaneId} -> {args.TargetId} ({args.Position})"))">
         <DockingLayoutPanes>
             <DockingLayoutPane Id="explorer" Title="Explorer" Size="220px" MinSize="120px">
                 <ul><li>Program.cs</li><li>App.razor</li></ul>
@@ -117,7 +117,7 @@ Use the `OnDragStart` event to stop a drag and the `OnDrop` event to stop a drop
 }
 ```
 
-During a drag, `TargetId` is the active pane of the group under the pointer. If a handler needs asynchronous work, the layout waits for the time set in `VetoTimeout` (250 ms by default). If the time runs out, the action continues, a late `Cancel` is ignored, and `OnVetoTimeout` is triggered.
+During a drag, `TargetId` is the active pane of the group under the pointer. If a handler needs asynchronous work, the layout waits for the time set in `CancelableEventTimeout` (250 ms by default). If the time runs out, the action continues, a late `Cancel` is ignored, and `OnCancelableEventTimeout` is triggered.
 
 ## Dock from code
 
@@ -127,7 +127,7 @@ During a drag, `TargetId` is the active pane of the group under the pointer. If 
 * `ReorderTabAsync(id, index)` changes the tab position of a pane inside its group.
 * `AddPaneAsync(pane, targetId, position)` adds a new pane at a target. See [Dynamic Panes](./dynamic-panes).
 
-`DockPaneAsync` and `MovePaneAsync` return `true` when the layout changed, and `false` when an ID is unknown, the pane is not dockable, or an event handler canceled the operation. The same `OnDrop` and `OnPaneDocked` events are triggered as for a user drag.
+`DockPaneAsync` and `MovePaneAsync` return `true` when the layout changed, and `false` when an ID is unknown, the pane is not dockable, or an event handler canceled the operation. The same `OnDrop` and `PaneDocked` events are triggered as for a user drag.
 
 ## Tab groups
 
@@ -147,17 +147,17 @@ Panes that are docked at the center of each other share one tab group. Declare a
     </DockingLayoutPanes>
 </SfDockingLayout>
 ```
-[Blazor Docking Layout](./images/tabgroup.webp)
+![Blazor Docking Layout with Tab Group](./images/tabgroup.webp)
 
 | Property | Description |
 | --- | --- |
-| `Id` | The group identifier. It is the target for `AddPaneAsync` and `AllowedDropTargets`. |
+| `Id` | The group identifier. It is the target for `AddPaneAsync`. |
 | `ActivePaneId` | The pane that is active initially. It must name a pane in the group. |
 | `AllowReorder` | Allows reordering tabs by dragging them or with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>←</kbd>/<kbd>→</kbd>. The default value is `true`. |
-| `AllowEmpty` | Keeps the group in the layout after its last pane leaves. |
-| `AllowClose`, `AllowDock`, `IsLocked`, `AllowedDropTargets` | Apply the same restriction to every pane of the group. |
+| `Size` | The size of the group inside its parent split. The default value is `auto`. |
+| `ChildContent` | The `DockingLayoutPane` components of the group. |
 
-Use `ActivatePaneAsync` to activate a tab from code and `ReorderTabAsync(id, index)` to change the tab order. The `OnActivePaneChanged` event is triggered when another pane becomes active.
+Use `ActivatePaneAsync` to activate a tab from code and `ReorderTabAsync(id, index)` to change the tab order. The `ActivePaneChanged` event is triggered when another pane becomes active.
 
 N> `AllowReorder` limits the user only. `ReorderTabAsync` still reorders the tabs.
 
@@ -178,7 +178,7 @@ Set `TabOverflow` to decide what happens when tabs do not fit:
 
 
 <SfDockingLayout ID="free-layout" Height="300px" Width="100%"
-                     LayoutMode="DockingMode.Free"
+                     LayoutMode="DockingLayoutMode.Free"
                      TabStripPosition="TabStripPosition.Bottom"
                      TabOverflow="TabOverflow.Menu">
         <DockingLayoutPanes Orientation="Orientation.Horizontal">
@@ -191,7 +191,7 @@ Set `TabOverflow` to decide what happens when tabs do not fit:
         </DockingLayoutPanes>
     </SfDockingLayout>
 ```
-[Blazor Docking Layout](./images/tab-strip-position.webp)
+![Blazor Docking Layout with Tab Strip Position](./images/tab-strip-position.webp)
 
 ## Tab menu
 

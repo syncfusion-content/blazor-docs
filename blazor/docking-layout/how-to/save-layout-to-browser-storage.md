@@ -11,15 +11,15 @@ documentation: ug
 
 This article shows how to keep the arrangement of the Docking Layout in the browser `localStorage`, so that the user finds the layout as they left it.
 
-The layout is saved in the [OnLayoutChanged](../events#active-pane-and-layout-changes) event, which is triggered after every completed layout change. It is restored with `LoadLayoutAsync` after the first render, because `localStorage` is not available during prerendering.
+The layout is saved in the [LayoutChanged](../events#active-pane-and-layout-changes) event, which is triggered after every completed layout change. It is restored with `LoadLayoutAsync` after the first render, because `localStorage` is not available during prerendering.
 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
 @inject IJSRuntime JS
 
 <div style="height:400px;">
-    <SfDockingLayout @ref="dock" ID="storage-dock" OnLayoutChanged="SaveLayout"
-                     OnLoadFailed="@(args => Console.WriteLine($"Stored layout ignored: {args.Message}"))">
+    <SfDockingLayout @ref="dock" ID="storage-dock" LayoutChanged="SaveLayout"
+                     LoadFailed="@(args => Console.WriteLine($"Stored layout ignored: {args.Message}"))">
         <DockingLayoutPanes>
             <DockingLayoutPane Id="explorer" Title="Explorer" Size="220px"><p>Explorer</p></DockingLayoutPane>
             <DockingLayoutPane Id="editor" Title="Editor" Size="auto" IsDocument="true"><p>Editor</p></DockingLayoutPane>
@@ -66,11 +66,11 @@ The layout is saved in the [OnLayoutChanged](../events#active-pane-and-layout-ch
     }
 }
 ```
-[Blazor Docking Layout](../images/reset-layout.gif)
+![Saving and Restoring Layout in Blazor Docking Layout](../images/reset-layout.gif)
 
 Follow these points:
 
-* Declare every pane that the saved layout can contain. A saved layout that names a pane that is not declared is rejected, and the `OnLoadFailed` event is triggered.
+* Declare every pane that the saved layout can contain. A saved layout that names a pane that is not declared is rejected, and the `LoadFailed` event is triggered.
 * Use a storage key that is specific to your application and page.
 * The stored text can be edited by the user. `LoadLayoutAsync` validates it, and the current layout stays unchanged when it is not valid.
 
