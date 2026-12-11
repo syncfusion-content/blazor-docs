@@ -85,9 +85,7 @@ Create a configuration file in your project folder to configure the server for y
 {% endhighlight %}
 {% highlight bash tabtitle="BoldCreate" %}
 
-// Go to **Customize -> MCPs -> This computer**.
-// Select Global (every folder) or the desired project scope.
-// Click **Edit mcp.json**.
+// Create a `.boldcreate/mcp.json` file in the root of your workspace:
 // Add the following configuration to the opened mcp.json file and save it.
 
 {
@@ -104,6 +102,8 @@ Create a configuration file in your project folder to configure the server for y
   }
 }
 
+// Save the file. BoldCreate automatically detects the configuration and connects to the MCP server.
+// Go to **Customize -> MCPs -> This computer**.
 // Click **Check** to reload and discover the MCP server.
 
 {% endhighlight %}
