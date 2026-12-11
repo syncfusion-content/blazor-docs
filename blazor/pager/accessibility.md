@@ -48,15 +48,48 @@ The table below lists the accessibility features supported by the Blazor Pager c
 
 ## WAI-ARIA
 
-The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/)) roles and attributes to improve interoperability with assistive technologies.
+The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/)) roles and attributes to improve interoperability with assistive technologies. The tables below list each element by its CSS class selector, the attribute it uses, and its purpose.
 
-| **Element**         | **Purpose**                                      | **Applied Role / Attribute**       |
-|----------------------|--------------------------------------------------|-------------------------------------|
-| Pager root container | Identifies the region as page navigation        | `role="navigation"`                |
-| Pager wrapper        | Groups the collection of page selectors         | `role="pager"`                     |
-| Page selector        | Represents an interactive control for page selection | `role="button"`                |
-| Navigation region    | Provides an accessible name for the navigation area | `aria-label="<descriptive text>"` |
+### Pager container
 
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-pager` | `role="navigation"` | Identifies the pager root as a navigation landmark. |
+| | `aria-label="Pager Container"` | Gives the navigation landmark an accessible name. |
+| `.e-pagercontainer` | `role="navigation"` | Identifies the group of page items and navigation buttons. |
+
+### Navigation buttons
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `role="button"` | Identifies the icon as a button. |
+| | `title` | Shows the purpose of the button. |
+| | `aria-label` | Announces the purpose of the button. |
+| | `aria-disabled="true"` or `"false"` | Sets `true` when the button cannot move in its direction. |
+
+### Ellipsis links
+
+The ellipsis links move the selection to the previous or next group of pages.
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-pp` (previous group) | `title`, `aria-label` | Announces the purpose of the link. |
+| `.e-np` (next group) | `title`, `aria-label` | Announces the purpose of the link. |
+
+### Page items
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-numericitem` | `aria-label="Page <n> of <total> Pages"` | Announces the page number and the total number of pages. |
+
+### Page-size dropdown
+
+The page-size dropdown is a `SfDropDownList` inside `.e-pagesizes`. It sets `PageSize` when the user selects an item.
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-pagerdropdown` | `aria-label` | Announces the purpose of the dropdown. |
+| | `aria-labelledby="sfpager_items_label"` | Links the dropdown to its visible label. |
 
 ## Keyboard navigation
 
