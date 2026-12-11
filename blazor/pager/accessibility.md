@@ -50,8 +50,6 @@ The table below lists the accessibility features supported by the Blazor Pager c
 
 The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/)) roles and attributes to improve interoperability with assistive technologies. The tables below list each element by its CSS class selector, the attribute it uses, and its purpose.
 
-The text in `title` and `aria-label` attributes comes from the Pager localization resources. Replace the default English text with [globalization](./globalization) settings to show translated text.
-
 ### Pager container
 
 | Selector | Attribute | Purpose |
