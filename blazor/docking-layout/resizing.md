@@ -62,7 +62,7 @@ Use `DockingLayoutSplit` to build rows and columns inside the layout. Each split
 
 
 <div style="height:420px;">
-    <SfDockingLayout ID="split-dock" LayoutMode="DockingMode.Free">
+    <SfDockingLayout ID="split-dock" LayoutMode="DockingLayoutMode.Free">
         <DockingLayoutPanes Orientation="Orientation.Vertical">
             <DockingLayoutSplit Orientation="Orientation.Horizontal" Size="60%">
                 <DockingLayoutPane Id="explorer" Title="Explorer" Size="30%"><p>Explorer</p></DockingLayoutPane>
@@ -76,7 +76,7 @@ Use `DockingLayoutSplit` to build rows and columns inside the layout. Each split
     </SfDockingLayout>
 </div>
 ```
-[Blazor Docking Layout](./images/nested-splitter.webp)
+![Blazor Docking Layout with Nested Splits](./images/nested-splitter.webp)
 
 ## Collapse panes
 
@@ -85,7 +85,7 @@ Set `AllowCollapse="true"` on a `DockingLayoutSplit` to show collapse arrows on 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
 
-<SfDockingLayout ID="collapse-dock" Height="300px" LayoutMode="DockingMode.Free">
+<SfDockingLayout ID="collapse-dock" Height="300px" LayoutMode="DockingLayoutMode.Free">
     <DockingLayoutPanes>
         <DockingLayoutSplit Orientation="Orientation.Horizontal" AllowCollapse="true">
             <DockingLayoutPane Id="left" Title="Left" Size="200px"><p>Left</p></DockingLayoutPane>

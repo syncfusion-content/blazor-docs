@@ -84,7 +84,7 @@ Pin an auto-hidden pane with the pin button in its flyout, or call `PinPaneAsync
 | Event | Description |
 | --- | --- |
 | `OnAutoHideChanging` | Triggers before a pane is auto-hidden or pinned. `IsPinned` tells which way the pane is going. Set `Cancel` to `true` to stop the change. |
-| `OnAutoHideChanged` | Triggers after the change. `IsPinned` is `true` after a pin and `false` after an auto-hide. `Edge` holds the edge. |
+| `AutoHideChanged` | Triggers after the change. `IsPinned` is `true` after a pin and `false` after an auto-hide. `Edge` holds the edge. |
 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
@@ -92,7 +92,7 @@ Pin an auto-hidden pane with the pin button in its flyout, or call `PinPaneAsync
 
 <SfDockingLayout Height="300px" ID="autohide-events"
                  OnAutoHideChanging="@(args => args.Cancel = args.PaneId == "editor")"
-                 OnAutoHideChanged="@(args => Log($"{args.PaneId} pinned: {args.IsPinned}, edge: {args.Edge}"))">
+                 AutoHideChanged="@(args => Log($"{args.PaneId} pinned: {args.IsPinned}, edge: {args.Edge}"))">
     <DockingLayoutPanes>
         <DockingLayoutPane Id="editor" Title="Editor" IsDocument="true"><p>Editor</p></DockingLayoutPane>
         <DockingLayoutPane Id="output" Title="Output" Size="240px"><p>Output</p></DockingLayoutPane>

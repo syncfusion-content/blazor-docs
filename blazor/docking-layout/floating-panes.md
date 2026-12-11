@@ -48,7 +48,7 @@ To float a pane from code, call the `FloatPaneAsync` method with the pane `Id`. 
 }
 ```
 
-[Blazor Docking Layout](./images/float-pane.gif)
+![Floating a Pane in Blazor Docking Layout](./images/float-pane.gif)
 
 N> In the default `Classic` [layout mode](./docking-and-tabs#layout-modes), the last document pane cannot be floated.
 
@@ -122,7 +122,7 @@ A pane can be maximized so it fills the layout. A floating panel has a maximize 
     private SfDockingLayout dock;
 }
 ```
-[Blazor Docking Layout](./images/maximize-pane.gif)
+![Maximizing a Pane in Blazor Docking Layout](./images/maximize-pane.gif)
 
 ## Re-dock a floating pane
 
@@ -144,10 +144,10 @@ N> These settings restrict user actions only. The `FloatPaneAsync` and `Maximize
 | Event | Description |
 | --- | --- |
 | `OnPaneFloat` | Triggers before a pane floats. Set `Cancel` to `true` in the event arguments to stop it. |
-| `OnPaneFloated` | Triggers after a pane floated. The arguments hold the final `Bounds`. |
+| `PaneFloated` | Triggers after a pane floated. The arguments hold the final `Bounds`. |
 | `OnPaneMaximize` | Triggers before a pane maximizes. Set `Cancel` to `true` to stop it. |
-| `OnPaneMaximized` | Triggers after a pane maximized. |
-| `OnPaneRestored` | Triggers after a pane is restored. |
+| `PaneMaximized` | Triggers after a pane maximized. |
+| `PaneRestored` | Triggers after a pane is restored. |
 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
@@ -155,7 +155,7 @@ N> These settings restrict user actions only. The `FloatPaneAsync` and `Maximize
 
 <SfDockingLayout Height="300px" ID="floating-events"
                  OnPaneFloat="@(args => args.Cancel = blockFloat)"
-                 OnPaneFloated="@(args => Log($"floated {args.PaneId}"))">
+                 PaneFloated="@(args => Log($"floated {args.PaneId}"))">
     <DockingLayoutPanes>
         <DockingLayoutPane Id="a" Title="A"><p>A</p></DockingLayoutPane>
         <DockingLayoutPane Id="b" Title="B" IsDocument="true"><p>B</p></DockingLayoutPane>
