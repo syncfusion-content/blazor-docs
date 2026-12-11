@@ -55,7 +55,7 @@ The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-A
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
 | `.e-pager` | `role="navigation"` | Identifies the pager root as a navigation landmark. |
-| `.e-pager` | `aria-label="Pager Container"` | Gives the navigation landmark an accessible name. |
+| | `aria-label="Pager Container"` | Gives the navigation landmark an accessible name. |
 | `.e-pagercontainer` | `role="navigation"` | Identifies the group of page items and navigation buttons. |
 
 ### Navigation buttons
@@ -65,9 +65,9 @@ The first, previous, next, and last buttons use the same attributes. The compact
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
 | `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `role="button"` | Identifies the icon as a button. |
-| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `title` | Shows the purpose of the button. |
-| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `aria-label` | Announces the purpose of the button. |
-| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `aria-disabled="true"` or `"false"` | Sets `true` when the button cannot move in its direction. |
+| | `title` | Shows the purpose of the button. |
+| | `aria-label` | Announces the purpose of the button. |
+| | `aria-disabled="true"` or `"false"` | Sets `true` when the button cannot move in its direction. |
 
 ### Ellipsis links
 
@@ -91,7 +91,8 @@ The page-size dropdown is a `SfDropDownList` inside `.e-pagesizes`. It sets `Pag
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
 | `.e-pagerdropdown` | `aria-label` | Announces the purpose of the dropdown. |
-| `.e-pagerdropdown` | `aria-labelledby="sfpager_items_label"` | Links the dropdown to its visible label. |
+| | `aria-labelledby="sfpager_items_label"` | Links the dropdown to its visible label. |
+| `.e-constant` | `id="sfpager_items_label"` | Identifies the visible label that the dropdown references. |
 
 ### External message
 
