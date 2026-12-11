@@ -217,3 +217,133 @@ You can use the [ResponseIconCss](https://help.syncfusion.com/cr/blazor/Syncfusi
 
 You can use the [EnableScrollToBottom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_EnableScrollToBottom) property to show or hide the scroll-to-bottom indicator. By default, this property is `true`. When enabled, a floating icon/button appears when the user scrolls away from the bottom of the conversation. Clicking this icon smoothly scrolls the view to the bottom to display the latest response.
 
+### Smart auto-scroll
+
+While a response is streaming, the AI AssistView follows the new content and keeps the latest text in view. When the user scrolls up, auto-scroll pauses so the user can read earlier content without being pulled down. Clicking the scroll-to-bottom button scrolls to the latest response and resumes auto-scroll. If [EnableScrollToBottom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_EnableScrollToBottom) is `false`, neither auto-scroll nor the button is rendered.
+
+You can also use the [ScrollToBottomAsync](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_ScrollToBottomAsync) method to scroll to the latest content from code. The method has no effect while auto-scroll is paused by the user.
+
+```cshtml
+
+@using Syncfusion.Blazor.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <button @onclick="ScrollToLatest">Scroll to bottom</button>
+    <SfAIAssistView @ref="assistView" Prompts="@prompts" PromptRequested="@PromptRequest"></SfAIAssistView>
+</div>
+
+@code {
+    private SfAIAssistView assistView;
+    private List<AssistViewPrompt> prompts = new List<AssistViewPrompt>()
+    {
+        new AssistViewPrompt() { Prompt = "What is AI?", Response = "AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem-solving, and decision-making." },
+        new AssistViewPrompt() { Prompt = "Give me a long answer.", Response = string.Join("\n\n", Enumerable.Range(1, 15).Select(i => $"Paragraph {i}: Artificial Intelligence covers learning, reasoning, perception and language understanding.")) }
+    };
+
+    private async Task ScrollToLatest()
+    {
+        await assistView.ScrollToBottomAsync();
+    }
+
+    private async Task PromptRequest(AssistViewPromptRequestedEventArgs args)
+    {
+        await Task.Delay(500);
+        args.Response = "This is a fixed reply. Connect the component to your AI service to generate real responses.";
+    }
+}
+
+```
+
+![Blazor AI AssistView Smart auto-scroll](./images/ai-assistview-smart-scroll.webp)
+
+## Math equation rendering
+
+The AI AssistView renders LaTeX math in response text, including text that is streamed. Wrap an equation in `$$ ... $$` to render it as a block equation, or in `$ ... $` to render it inline. Equations adapt to the light and dark themes. Math inside code spans and code blocks is shown as written. No property is needed to turn this on.
+
+```cshtml
+@using Syncfusion.Blazor.InteractiveChat
+
+<div class="aiassist-container" style="height: 400px; width: 650px;">
+    <SfAIAssistView ID="mathAIAssistView"
+                PromptSuggestions="@PromptSuggestions"
+                PromptRequested="@OnPromptRequest"
+                ResponseStopped="@OnResponseStopped">
+    <AssistViews>
+        <AssistView Header="Math Equations">
+            <BannerTemplate>
+                <div class="banner-content">
+                    <span class="e-icons e-calculation"></span>
+                    <h3>Math Equations</h3>
+                    <i>LaTeX formulas in answers render with KaTeX.</i>
+                </div>
+            </BannerTemplate>
+        </AssistView>
+    </AssistViews>
+</SfAIAssistView>
+</div>
+
+@code {
+    private CancellationTokenSource? activeRequest;
+
+private List<string> PromptSuggestions { get; set; } = new()
+{
+    "Derive the quadratic formula",
+    "Compound interest: 10,000 at 7% a year plus 500 a month for 10 years",
+    "Explain the Fourier transform with its formula"
+};
+
+private async Task OnPromptRequest(AssistViewPromptRequestedEventArgs args)
+{
+    activeRequest?.Cancel();
+
+    var request = new CancellationTokenSource();
+    activeRequest = request;
+    await Task.Delay(300, request.Token);
+    args.Response = GetMathResponse(args.Prompt);
+}
+
+private Task OnResponseStopped(ResponseStoppedEventArgs args)
+{
+    activeRequest?.Cancel();
+    return Task.CompletedTask;
+}
+
+private static string GetMathResponse(string prompt)
+{
+    if (prompt.Contains("quadratic", StringComparison.OrdinalIgnoreCase))
+    {
+        return """
+            For the equation $ax^2 + bx + c = 0$, the solutions are:
+
+            $$
+            x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+            $$
+            """;
+    }
+
+    if (prompt.Contains("compound interest", StringComparison.OrdinalIgnoreCase))
+    {
+        return """
+            With monthly deposits made at the end of each month, the balance is:
+
+            $$
+            A = P(1+i)^n + PMT \left(\frac{(1+i)^n - 1}{i}\right)
+            $$
+
+            Here, $i = \frac{0.07}{12}$ and $n = 120$.
+            """;
+    }
+
+    return """
+        The Fourier transform of $f(t)$ is:
+
+        $$
+        F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-i\omega t}\,dt
+        $$
+        """;
+    }
+}
+```
+
+![Blazor AI AssistView Math Equation](./images/ai-assistview-math-equation.webp)
+

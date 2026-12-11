@@ -387,11 +387,11 @@ Use this to reflect real-time reasoning progress when streaming multi-step respo
 
 ## Configure thinking block template
  
-You can use the `ThinkingStageTemplate` tag, to customize the thinking block rendering. The template receives a context object with the following properties:
+You can use the `ThinkingBlockTemplate` tag, to customize the thinking block rendering. The template receives a context object with the following properties:
  
 | Context property | Type | Description |
 |---|---|---|
-| `Blocks` | `ThinkingBlock` | The full thinking block model. |
+| `Block` | `ThinkingBlock` | The full thinking block model. |
 | `BlockIndex` | `number` | Zero-based index of this block in the `Blocks` collection. |
  
 ```cshtml
@@ -400,12 +400,11 @@ You can use the `ThinkingStageTemplate` tag, to customize the thinking block ren
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
     <SfAIAssistView PromptRequested="@PromptRequest" Prompts="@prompts">
-        <ThinkingStageTemplate>
+        <ThinkingBlockTemplate>
             <div class="custom-stage-item">
-                <span class="e-icons @context.Stage.IconCss"></span>
-                <div class="custom-stage-content">@context.Stage.Content</div>
+                <div class="custom-stage-content">@context.Block.Title</div>
             </div>
-        </ThinkingStageTemplate>
+        </ThinkingBlockTemplate>
     </SfAIAssistView>
 </div>
 
@@ -448,7 +447,7 @@ You can use the `ThinkingStageTemplate` tag, to customize the thinking block ren
 ```
 ![Blazor AI AssistView Block Template](./images/chain-of-thoughts-template.webp)
  
-> When `ThinkingStageTemplate` is set, the default collapsible header, spinner, and Timeline rendering are completely replaced by your template. Collapse/expand behavior and spinner life cycle management must be handled within the template itself.
+> When `ThinkingBlockTemplate` is set, the default collapsible header, spinner, and Timeline rendering are completely replaced by your template. Collapse/expand behavior and spinner life cycle management must be handled within the template itself.
  
 ## Configure item template
 
