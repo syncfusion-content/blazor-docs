@@ -57,7 +57,7 @@ The core chat experience is built from prompts, responses, and suggestions. The 
 | **[Conversation history](./conversation-history)** | Save, switch, rename, pin, archive, branch and export conversations | Persistent chat sessions |
 | **[Sources and citations](./sources-and-citations)** | Show citation chips and a sources list for responses | Trustworthy answers |
 | **[Quote selected text](./quote-selected-text)** | Quote part of a response in the next prompt | Precise follow-up questions |
-| **[Math equation rendering](./assist-view#math-equation-rendering)** | Render LaTeX equations in responses | Clear technical answers |
+| **[Math equations](./math-equations)** | Render LaTeX equations in responses | Clear technical answers |
 | **[Answer feedback](./toolbar-items#answer-feedback)** | Rate responses with like and dislike and collect reasons | Quality insights |
 
 ## Toolbars & actions
