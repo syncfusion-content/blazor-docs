@@ -60,8 +60,6 @@ The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-A
 
 ### Navigation buttons
 
-The first, previous, next, and last buttons use the same attributes. The compact buttons for small screens (`.e-mfirst`, `.e-mprev`, `.e-mnext`, and `.e-mlast`) use the same attributes too.
-
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
 | `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `role="button"` | Identifies the icon as a button. |
