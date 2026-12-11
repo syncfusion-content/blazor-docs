@@ -92,7 +92,6 @@ The page-size dropdown is a `SfDropDownList` inside `.e-pagesizes`. It sets `Pag
 |----------|-----------|---------|
 | `.e-pagerdropdown` | `aria-label` | Announces the purpose of the dropdown. |
 | | `aria-labelledby="sfpager_items_label"` | Links the dropdown to its visible label. |
-| `.e-constant` | `id="sfpager_items_label"` | Identifies the visible label that the dropdown references. |
 
 ### External message
 
