@@ -58,7 +58,7 @@ An auto-hidden pane is shown as a tab on a rail along its edge. Selecting the ta
 
 ## Open mode
 
-The `AutoHideOpenMode` property decides what the user must do to open a flyout from the rail. Use `Click` to avoid flyouts that open by accident when the pointer crosses the rail, and `Hover` for a quick look at a pane without a click.
+The `AutoHideOpenMode` property decides what the user must do to open a flyout from the rail. Use `Click` to avoid flyout that open by accident when the pointer crosses the rail, and `Hover` for a quick look at a pane without a click.
 
 | `AutoHideOpenMode` | Behavior |
 | --- | --- |
