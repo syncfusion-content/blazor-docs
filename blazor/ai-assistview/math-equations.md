@@ -9,11 +9,11 @@ documentation: ug
 
 # Math Equations in Blazor AI AssistView
 
-AI responses often contain formulas. The AI AssistView renders LaTeX math in responses with KaTeX, so equations are shown as formatted mathematics instead of raw markup.
+AI responses often contain formulas. The AI AssistView renders LaTeX math in responses with `KaTeX`, so equations are shown as formatted mathematics instead of raw markup.
 
 ## Writing math in responses
 
-Math is written in LaTeX in the response text, and the AI AssistView renders it with KaTeX. Users can ask a math question, or pick a suggestion, and the answer shows the equations formatted.
+Math is written in LaTeX in the response text, and the AI AssistView renders it with `KaTeX`. Users can ask a math question, or pick a suggestion, and the answer shows the equations formatted.
 
 This example returns an inline formula and a display equation, written in LaTeX, in a response.
 
