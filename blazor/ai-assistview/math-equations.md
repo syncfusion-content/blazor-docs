@@ -9,20 +9,13 @@ documentation: ug
 
 # Math Equations in Blazor AI AssistView
 
-AI responses often contain formulas. The AI AssistView renders LaTeX math in response text with [KaTeX](https://katex.org/), so equations appear as formatted mathematics instead of raw markup. No property is needed to turn this on.
+AI responses often contain formulas. The AI AssistView renders LaTeX math in responses with KaTeX, so equations are shown as formatted mathematics instead of raw markup.
 
 ## Writing math in responses
 
-Write math in LaTeX inside the response text. The AI AssistView finds the math delimiters and renders the equations. Use one of the following delimiters:
+Math is written in LaTeX in the response text, and the AI AssistView renders it with KaTeX. Users can ask a math question, or pick a suggestion, and the answer shows the equations formatted.
 
-| Delimiter | Rendering | Example |
-|-----------|-----------|---------|
-| `$ ... $` | Inline equation, placed within the text line. | `$ax^2 + bx + c = 0$` |
-| `$$ ... $$` | Block equation, placed on its own line and centered. | `$$ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} $$` |
-
-Math is rendered in both static and streamed responses. The equations adapt to the light and dark themes. Math inside code spans and code blocks is shown as written, so a formula that must stay literal can be placed in a code block.
-
-The sample below returns an inline formula and a block equation in each response. Users can type a math question or pick a prompt suggestion to get the formatted answer.
+This example returns an inline formula and a display equation, written in LaTeX, in a response.
 
 ```cshtml
 @using Syncfusion.Blazor.InteractiveChat
