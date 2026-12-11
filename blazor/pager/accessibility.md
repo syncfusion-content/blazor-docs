@@ -48,14 +48,59 @@ The table below lists the accessibility features supported by the Blazor Pager c
 
 ## WAI-ARIA
 
-The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/)) roles and attributes to improve interoperability with assistive technologies.
+The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/)) roles and attributes to improve interoperability with assistive technologies. The tables below list each element by its CSS class selector, the attribute it uses, and its purpose.
 
-| **Element**         | **Purpose**                                      | **Applied Role / Attribute**       |
-|----------------------|--------------------------------------------------|-------------------------------------|
-| Pager root container | Identifies the region as page navigation        | `role="navigation"`                |
-| Pager wrapper        | Groups the collection of page selectors         | `role="pager"`                     |
-| Page selector        | Represents an interactive control for page selection | `role="button"`                |
-| Navigation region    | Provides an accessible name for the navigation area | `aria-label="<descriptive text>"` |
+The text in `title` and `aria-label` attributes comes from the Pager localization resources. Replace the default English text with [globalization](./globalization) settings to show translated text.
+
+### Pager container
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-pager` | `role="navigation"` | Identifies the pager root as a navigation landmark. |
+| | `aria-label="Pager Container"` | Gives the navigation landmark an accessible name. |
+| `.e-pagercontainer` | `role="navigation"` | Identifies the group of page items and navigation buttons. |
+
+### Navigation buttons
+
+The first, previous, next, and last buttons use the same attributes. The compact buttons for small screens (`.e-mfirst`, `.e-mprev`, `.e-mnext`, and `.e-mlast`) use the same attributes too.
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `role="button"` | Identifies the icon as a button. |
+| | `title` | Shows the purpose of the button, for example, **First Page**, **Previous Page**, **Next Page**, or **Last Page**. |
+| | `aria-label` | Announces the purpose of the button. It uses the same text as `title`. |
+| | `aria-disabled="true"` or `"false"` | Sets `true` when the button cannot move in its direction, for example, the **Previous** button on the first page. |
+
+### Ellipsis links
+
+The ellipsis links move the selection to the previous or next group of pages.
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-pp` (previous group) | `title`, `aria-label` | Announces the purpose of the link, for example, **Previous Pager**. |
+| `.e-np` (next group) | `title`, `aria-label` | Announces the purpose of the link, for example, **Next Pager**. |
+
+### Page items
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-numericitem` | `aria-label="Page <n> of <total> Pages"` | Announces the page number and the total number of pages. It replaces the visible number, for example, `Page 6 of 20 Pages`. |
+
+### Page-size dropdown
+
+The page-size dropdown is a `SfDropDownList` inside `.e-pagesizes`. It sets `PageSize` when the user selects an item.
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-pagerdropdown` | `aria-label` | Announces the purpose of the dropdown, for example, **Pager dropdown**. |
+| | `aria-labelledby="sfpager_items_label"` | Points to the visible label, so the dropdown name matches the text on screen. |
+| `.e-constant` | `id="sfpager_items_label"` | Holds the visible label, for example, **Items per page**, that the dropdown references. |
+
+### External message
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-pagerexternalmsg` | `aria-label` | Gives the external message block an accessible name when `ShowExternalMessage` is `true`. |
 
 
 ## Keyboard navigation
