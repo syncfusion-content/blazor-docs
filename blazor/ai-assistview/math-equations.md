@@ -102,4 +102,5 @@ private static string GetMathResponse(string prompt)
 }
 ```
 
+
 ![Blazor AI AssistView Math Equation](./images/ai-assistview-math-equation.webp)
