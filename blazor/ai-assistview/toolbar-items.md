@@ -43,9 +43,9 @@ In the following example, AI AssistView component rendered with footer toolbar i
 
 ### Toolbar positioning
 
-You can use the [ToolbarPosition](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ToolbarPosition.html) property to customize footer toolbar position. It has two modes such as [Inline](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ToolbarPosition.html#Syncfusion_Blazor_InteractiveChat_ToolbarPosition_Inline), and [Bottom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ToolbarPosition.html#Syncfusion_Blazor_InteractiveChat_ToolbarPosition_Bottom). By default, the ToolbarPosition is `Inline`.
+You can use the [ToolbarPosition](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ToolbarPosition.html) property to customize footer toolbar position. It has two modes such as [Inline](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ToolbarPosition.html#Syncfusion_Blazor_InteractiveChat_ToolbarPosition_Inline), and [Bottom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ToolbarPosition.html#Syncfusion_Blazor_InteractiveChat_ToolbarPosition_Bottom). By default, the ToolbarPosition is `Bottom`.
 
-By setting ToolbarPosition as `Bottom`, footer items will be rendered at the bottom with a dedicated footer area .
+With `Bottom`, footer items are rendered at the bottom with a dedicated footer area. By setting ToolbarPosition as `Inline`, footer items are rendered inline with the prompt input.
 
 ```cshtml
 
@@ -198,7 +198,7 @@ You can customize the toolbar icons by using the [IconCss](https://help.syncfusi
 
 #### Setting item type
 
-You can change the toolbar item type by using the [Type](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewToolbarItem.html#Syncfusion_Blazor_InteractiveChat_AssistViewToolbarItem_Type) property. The `Type` supports three types of items such as `Button`, `Separator`, `Spacer` and `Input`. By default, the type is `Button`.
+You can change the toolbar item type by using the [Type](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewToolbarItem.html#Syncfusion_Blazor_InteractiveChat_AssistViewToolbarItem_Type) property. The `Type` supports four types of items such as `Button`, `Separator`, `Spacer` and `Input`. By default, the type is `Button`.
 
 In the following example, toolbar item type is set as `Button`.
 
@@ -619,7 +619,7 @@ You can define [ItemClicked](https://help.syncfusion.com/cr/blazor/Syncfusion.Bl
 
 ### Response
 
-By default, the response toolbar renders the built-in items like `copy`, `like`, and `dislike` items to perform response copy and perform rating actions.
+By default, the response toolbar renders the built-in items like `copy`, `read aloud`, `like`, and `dislike` items to perform response copy, read the response aloud and perform rating actions. The `like` and `dislike` items are rendered only when [EnableFeedback](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_EnableFeedback) is `true`.
 
 In the following example, AI AssistView renders with built-in toolbar items.
 
@@ -813,6 +813,63 @@ You can define [ItemClicked](https://help.syncfusion.com/cr/blazor/Syncfusion.Bl
 
 ```
 
+### Answer feedback
+
+The AI AssistView shows `like` and `dislike` items in the response toolbar so that users can rate a response. Use the [EnableFeedback](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_EnableFeedback) property to show or hide them. By default, this property is `true`. When you define your own response toolbar, add the `e-assist-like` and `e-assist-dislike` icons to the [ResponseToolbarItem](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ResponseToolbarItem.html) tag directive to show them.
+
+Clicking `like` marks the response as helpful. Clicking it again removes the rating. Clicking `dislike` opens a form with reason chips and a comment box. The reason ids are `notFactual`, `wrongTool`, `tooLong` and `formatting`.
+
+The rating is stored on the prompt in the [Prompts](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_Prompts) collection. Read it from the prompt:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `IsResponseHelpful` | `bool?` | `true` for like, `false` for dislike, and `null` when the response is not rated. |
+| `FeedbackReasons` | `List<string>?` | The reason ids selected on a dislike. |
+| `FeedbackComment` | `string?` | The comment entered on a dislike. |
+
+The `AgentFeedback.Positive` and `AgentFeedback.Negative` constants hold the rating values `positive` and `negative`, and the `FeedbackDraft` class holds the unsent reason selection and comment of the open form.
+
+```cshtml
+
+@using Syncfusion.Blazor.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <button @onclick="ShowFeedback">Show feedback</button>
+    <SfAIAssistView Prompts="@prompts" PromptRequested="@PromptRequest"></SfAIAssistView>
+</div>
+
+<p>@summary</p>
+
+@code {
+    private string summary = string.Empty;
+    private List<AssistViewPrompt> prompts = new List<AssistViewPrompt>()
+    {
+        new AssistViewPrompt() { Prompt = "What is AI?", Response = "AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem-solving, and decision-making." }
+    };
+
+    private void ShowFeedback()
+    {
+        var prompt = prompts[0];
+        summary = prompt.IsResponseHelpful switch
+        {
+            true => "Helpful",
+            false => $"Not helpful. Reasons: {string.Join(", ", prompt.FeedbackReasons ?? new List<string>())}. Comment: {prompt.FeedbackComment}",
+            _ => "Not rated"
+        };
+    }
+
+    private async Task PromptRequest(AssistViewPromptRequestedEventArgs args)
+    {
+        await Task.Delay(1000);
+        args.Response = "This is a fixed reply. Connect the component to your AI service to generate real responses.";
+    }
+}
+
+```
+
+![Blazor AI AssistView Answer Feedback](./images/ai-assistview-answer-feedback.webp)
+
+
 ## Adding custom toolbar items
 
 You can also add custom toolbar items in the AI AssistView by using the [AssistViewToolbarItem](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewToolbarItem.html), [PromptToolbarItem](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.PromptToolbarItem.html) & [ResponseToolbarItem](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.ResponseToolbarItem.html) tag directives.
@@ -894,4 +951,4 @@ You can use the [ResponseToolbarItem](https://help.syncfusion.com/cr/blazor/Sync
 
 #### Item clicked
 
-The [itemClicked](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.PromptToolbar.html#Syncfusion_Blazor_InteractiveChat_PromptToolbar_ItemClicked) event is triggered when a custom toolbar item is clicked. This event applies to both prompt and response toolbar items.
+The [ItemClicked](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.PromptToolbar.html#Syncfusion_Blazor_InteractiveChat_PromptToolbar_ItemClicked) event is triggered when a custom toolbar item is clicked. This event applies to both prompt and response toolbar items.
