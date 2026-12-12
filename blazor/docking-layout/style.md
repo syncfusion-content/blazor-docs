@@ -35,7 +35,7 @@ Use the `CssClass` property to add one or more space-separated class names to th
 
 ## Add HTML attributes
 
-Any attribute that does not match a parameter, such as `data-test` or `title`, is added to the root element.
+Any attribute that does not match a parameter, such as `data-test` or `title`, is added to the root element. Use this to add `data-*` attributes for test automation or a `title` without wrapping the layout in another element.
 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
@@ -49,6 +49,8 @@ Any attribute that does not match a parameter, such as `data-test` or `title`, i
 ```
 
 ## CSS class reference
+
+The following classes are rendered by the Docking Layout. Use them in your own rules, scoped with the `CssClass` property, to change the appearance of a part of the layout.
 
 | Class | Element |
 | --- | --- |

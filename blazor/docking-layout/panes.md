@@ -83,7 +83,7 @@ N> A saved layout is loaded against the panes that are declared in markup or add
 
 ## Document panes and tool panes
 
-Panes are of two kinds:
+Every pane is either a document pane or a tool pane. The kind decides which panes can share a tab group, and which pane the layout protects in `Classic` mode:
 
 | Kind | How to declare | Typical use |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ In `Free` mode, these rules do not apply.
 
 ## Header template
 
-Use `HeaderTemplate` to replace the tab header text with your own markup.
+Use `HeaderTemplate` to replace the tab header text with your own markup, for example to show an icon, a badge, or formatted text. The `Title` is still used as the accessible name of the tab and in the announcements of screen readers, so set it even when a template is used.
 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
@@ -137,7 +137,7 @@ Use `HeaderTemplate` to replace the tab header text with your own markup.
 
 ## Pane sizing
 
-`Size`, `MinSize`, and `MaxSize` accept `px` and `%` values. The default `Size` is `auto`, which shares the remaining space.
+`Size`, `MinSize`, and `MaxSize` accept `px` and `%` values. They apply along the direction of the split that holds the pane, which is the width for panes placed side by side and the height for stacked panes. The default `Size` is `auto`, which shares the remaining space.
 
 | Property | Description |
 | --- | --- |
@@ -153,7 +153,7 @@ The layout has `Width` and `Height` properties that accept any CSS length. Both 
 
 ## Pane permissions
 
-The following properties of `DockingLayoutPane` control what a user can do with a pane.
+Each of the following properties of `DockingLayoutPane` turns off one user action for a pane. Use `IsLocked` to block dragging and closing together.
 
 | Property | Default | Description |
 | --- | --- | --- |

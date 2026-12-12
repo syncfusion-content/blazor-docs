@@ -62,6 +62,8 @@ N> A pane declared in markup comes back when the parent component re-renders its
 
 ## Query the layout
 
+Use the following methods to read the current state of the layout, for example to build a menu of panes, to find the pane that has focus, or to check where a pane is docked. The methods return read-only snapshots of the state at the time of the call. To change the layout, use the methods that dock, move, close, add, or remove panes.
+
 | Method | Description |
 | --- | --- |
 | `GetPaneAsync(id)` | Gets the `PaneModel` for a pane `Id`, or `null` when the pane does not exist. |
