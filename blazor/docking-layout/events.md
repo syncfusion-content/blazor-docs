@@ -70,7 +70,7 @@ The cancelable events are triggered for actions started by the user and for acti
 
 ## Action trigger values
 
-The `Trigger` property is an `ActionTrigger` value.
+The `Trigger` property is an `ActionTrigger` value. It tells a handler who started the action, so that the same event can treat a click of the user and a call from your code differently.
 
 | `ActionTrigger` | Meaning |
 | --- | --- |
@@ -119,6 +119,8 @@ Keep the handlers of cancelable events short, or increase `CancelableEventTimeou
 
 ## Lifecycle
 
+The lifecycle events tell your application when the Docking Layout is ready to use and when it is removed from the page. Use them to run initialization code once, or to release resources that your application created for the layout.
+
 ### Created
 
 The `Created` event triggers once after the first interactive render. It is not triggered during prerendering.
@@ -146,12 +148,16 @@ The `Destroyed` event triggers when the layout is disposed. Do not call methods 
 
 ## Drag and drop
 
+The drag events surround the whole drag of a pane tab. `OnDragStart` is cancelable and runs when the user begins to drag, and `OnDragStop` runs when the drag ends, whether the pane was docked or the drag was canceled. Use them to restrict which panes can be dragged or to track drag operations.
+
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `OnDragStart` | `PaneDragStartEventArgs` | Triggers when a pane drag begins. Set `Cancel` to `true` to stop the drag. |
 | `OnDragStop` | `PaneDragStopEventArgs` | Triggers when a drag ends, including canceled drags. `IsCanceled` tells whether the drag ended without docking. |
 
 ## Dock
+
+The dock events are triggered when a pane is placed relative to another pane or to an edge of the layout, by a drag and drop or by methods such as `DockPaneAsync`. `OnDrop` runs before the pane docks and can cancel it. `PaneDocked` runs after the layout has changed.
 
 | Event | Arguments | Description |
 | --- | --- | --- |
@@ -185,12 +191,16 @@ For a drop on an edge of the layout, `TargetId` is empty. `DockPaneAsync` and `M
 
 ## Close
 
+The close events are triggered when a pane is closed with the close button, the keyboard, or `ClosePaneAsync`. `OnPaneClose` runs before the pane closes and can keep it open. `PaneClosed` runs after the pane closed. A closed pane can be opened again with `OpenPaneAsync`.
+
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `OnPaneClose` | `PaneCloseEventArgs` | Triggers before a pane closes. Set `Cancel` to `true` to keep the pane open. |
 | `PaneClosed` | `PaneClosedEventArgs` | Triggers after a pane closed. |
 
 ## Resize
+
+The resize events follow a splitter bar drag from start to end. `OnResizeStart` can stop the drag, `OnResizing` reports the sizes while the bar moves, and `OnResizeStop` reports the final sizes. All three use the same argument type.
 
 | Event | Arguments | Description |
 | --- | --- | --- |
@@ -202,6 +212,8 @@ For a drop on an edge of the layout, `TargetId` is empty. `DockPaneAsync` and `M
 
 ## Float, maximize, and restore
 
+These events are triggered when a pane is detached into a floating panel, when a pane is enlarged to fill the layout, and when a maximized pane returns to its previous size and position. The `OnPaneFloat` and `OnPaneMaximize` events run before the action and can cancel it. The remaining events run after the action completed.
+
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `OnPaneFloat` | `PaneFloatEventArgs` | Triggers before a pane floats. Set `Cancel` to `true` to stop it. |
@@ -212,6 +224,8 @@ For a drop on an edge of the layout, `TargetId` is empty. `DockPaneAsync` and `M
 
 ## Auto-hide
 
+These events are triggered when a pane moves to an auto-hide rail or is pinned back into the docked layout. `OnAutoHideChanging` runs before the change and can cancel it. `AutoHideChanged` runs after the change and cannot be canceled. See [Auto-Hide](./auto-hide).
+
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `OnAutoHideChanging` | `AutoHideChangeEventArgs` | Triggers before a pane is auto-hidden or pinned. `IsPinned` is `true` when the pane is about to be pinned. Set `Cancel` to `true` to stop it. |
@@ -219,12 +233,16 @@ For a drop on an edge of the layout, `TargetId` is empty. `DockPaneAsync` and `M
 
 ## Add and remove
 
+These events are triggered when your application adds a pane at runtime with `AddPaneAsync` or removes it permanently with `RemovePaneAsync`. See [Dynamic Panes](./dynamic-panes).
+
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `PaneAdded` | `PaneChangeEventArgs` | Triggers after a pane is added with `AddPaneAsync`. It is not triggered for panes declared in markup. |
 | `PaneRemoved` | `PaneChangeEventArgs` | Triggers after a pane is removed with `RemovePaneAsync`. |
 
 ## Active pane and layout changes
+
+`ActivePaneChanged` reports which tab the user is working in. `LayoutChanged` is the single event to use when you need to react to any change of the arrangement, for example to save the layout. It is triggered after every completed change, and `Layout` holds the new layout so that you can store it.
 
 | Event | Arguments | Description |
 | --- | --- | --- |
@@ -251,6 +269,8 @@ For a drop on an edge of the layout, `TargetId` is empty. `DockPaneAsync` and `M
 ```
 
 ## Errors
+
+These events report problems that the layout handles for you without raising an exception. `LoadFailed` is triggered when a saved layout is rejected, and the current layout stays unchanged. `OnCancelableEventTimeout` is triggered when a cancelable handler takes longer than the time that the layout waits for it.
 
 | Event | Arguments | Description |
 | --- | --- | --- |

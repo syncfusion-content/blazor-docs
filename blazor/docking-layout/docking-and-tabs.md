@@ -13,7 +13,7 @@ Users rearrange the layout by dragging a pane tab and dropping it on another pan
 
 ## Layout modes
 
-The `LayoutMode` property decides how strictly the layout protects its structure.
+The `LayoutMode` property decides how strictly the layout protects its structure. Use `Classic` for an application that has a main working area, such as an editor, surrounded by tool panes. Use `Free` when all panes are equal and users may arrange them in any way.
 
 | `DockingLayoutMode` | Behavior |
 | --- | --- |
@@ -36,16 +36,17 @@ Mark the panes that form the central area with `IsDocument="true"`. See [Panes](
 
 ## Dock positions
 
-Docking a pane relative to a target uses the `DockPosition` enumeration.
+A pane is always docked relative to a target pane, and the `DockPosition` enumeration says on which side. The drop guide, `DockPaneAsync`, `MovePaneAsync`, and `AddPaneAsync` all use the same values.
 
 | `DockPosition` | Result |
 | --- | --- |
 | `Center` | Adds the pane as a tab in the target group. |
-| `Top`, `Bottom`, `Left`, `Right` | Splits the target and places the pane on that side. |
+| `Top`, `Bottom` | Splits the target and places the pane above or below it. |
+| `Left`, `Right` | Splits the target and places the pane before or after it. These are the left and right sides, and they are reversed in right-to-left layouts. |
 
 ## Drag and drop
 
-Drag a tab onto another pane. A drop guide shows the possible drop zones:
+Users move a pane by dragging its tab onto another pane. While the tab is dragged, a drop guide appears over the pane under the pointer and shows where the pane can be placed:
 
 * The center of the guide groups the dragged pane with the pane under the pointer as a tab.
 * An arrow tile splits the pane under the pointer.
@@ -55,7 +56,7 @@ Press <kbd>Escape</kbd> while dragging to cancel the drag.
 
 ### Drop indicators
 
-While a pane is dragged, the layout shows indicators that tell where the pane will land:
+The layout previews the result of a drop before the pointer is released, so the user can see the change without committing to it. While a pane is dragged, the following indicators are shown:
 
 * A highlighted preview rectangle covers the area that the dragged pane will take after the drop.
 * The active tile of the drop guide is highlighted. A tile that is not allowed for the dragged pane is disabled, for example the center tile of a document group for a tool pane in `Classic` mode.
@@ -71,13 +72,15 @@ The drop guide is shown by default. Set `EnableDockNavigator` to `false` to hide
 
 ### Restrict dragging and dropping
 
+Use the following pane settings to control what the user can drag. The settings restrict the user only, and the events in the next section can restrict a drop in more detail.
+
 * Set `AllowDock="false"` on a pane to prevent it from being dragged. `DockPaneAsync` then returns `false` for that pane.
 * Set `IsLocked="true"` to block the user from dragging or closing the pane.
 * Set `AllowDock="false"` on a pane that must stay where it is, and handle `OnDrop` to allow or reject specific targets.
 
 ### Cancel a drag or a drop
 
-Use the `OnDragStart` event to stop a drag and the `OnDrop` event to stop a drop. Set `Cancel` to `true` in the event arguments.
+Use the `OnDragStart` event to stop a drag and the `OnDrop` event to stop a drop. Set `Cancel` to `true` in the event arguments. `OnDragStart` runs when the drag begins and identifies the pane in `PaneId`, so use it to keep specific panes in place. `OnDrop` runs when the pointer is released and also has the `TargetId` and `Position`, so use it to refuse specific targets or positions.
 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
@@ -121,6 +124,8 @@ During a drag, `TargetId` is the active pane of the group under the pointer. If 
 
 ## Dock from code
 
+The layout can be rearranged from your application without user interaction. The following methods take the `Id` of a pane and, where needed, a target pane and a `DockPosition`:
+
 * `DockPaneAsync(id, targetId, position)` docks a pane relative to a target pane. Without a target, it re-docks a floating pane.
 * `MovePaneAsync(id, targetId, position)` moves a pane to a new position relative to a target.
 
@@ -163,7 +168,7 @@ N> `AllowReorder` limits the user only. `ReorderTabAsync` still reorders the tab
 
 ## Tab strip position and overflow
 
-Set `TabStripPosition` to place the tab strip at the `Top` (default), `Bottom`, `Start`, or `End` of a group.
+Set `TabStripPosition` to place the tab strip at the `Top` (default), `Bottom`, `Start`, or `End` of a group. `Start` and `End` follow the reading direction, so `Start` is the left side in left-to-right layouts and the right side in right-to-left layouts.
 
 Set `TabOverflow` to decide what happens when tabs do not fit:
 

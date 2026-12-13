@@ -13,7 +13,7 @@ The Blazor Docking Layout component exposes its structure to assistive technolog
 
 ## Accessibility compliance
 
-The following table shows how the component meets the accessibility criteria.
+The following table rates how the component meets each accessibility criterion, using the legend below the table. Right-to-left support is complete, and the other criteria are partly met. See the note after the legend for the known keyboard limitation of floating panes.
 
 | Accessibility Criteria | Compatibility |
 | -- | -- |
@@ -81,9 +81,11 @@ N> Give every pane a meaningful `Title`. When you use a `HeaderTemplate`, the ac
 
 ## Keyboard interaction
 
-The following key shortcuts operate the Blazor Docking Layout without a pointing device.
+Every pointer action of the Blazor Docking Layout has a keyboard alternative. The shortcuts are grouped by the part of the layout that has focus: tabs, the keyboard move mode, splitter bars, and the auto-hide rail with its flyout and menus. On a Mac, <kbd>⌃</kbd> is Control, <kbd>⇧</kbd> is Shift, and <kbd>⌥</kbd> is Option.
 
 ### Tabs
+
+The tab strip of each group is a single stop in the <kbd>Tab</kbd> sequence. These shortcuts move between tabs, reorder them, close them, and open the tab menu while a tab has focus.
 
 | Windows | Mac | Actions |
 | --- | --- | --- |
@@ -110,6 +112,8 @@ A preview rectangle shows the selected drop zone, and the live region announces 
 
 ### Splitter bars
 
+Each splitter bar between two docked panes is focusable, so that the panes can be resized without a pointing device. The shortcuts apply while a bar has focus.
+
 | Windows | Mac | Actions |
 | --- | --- | --- |
 | <kbd>←</kbd> / <kbd>→</kbd> | <kbd>←</kbd> / <kbd>→</kbd> | On a vertical splitter bar (panes side by side), moves the bar by 10 px. |
@@ -121,6 +125,8 @@ A preview rectangle shows the selected drop zone, and the live region announces 
 Bars respect `MinSize` and `MaxSize`. The size is committed shortly after the last key press, and the live region announces the new size.
 
 ### Auto-hide rail, flyout, and menus
+
+These shortcuts move focus along the tabs of an auto-hide rail, open and close the flyout of an auto-hidden pane, and operate the menus of the layout, such as the tab menu and the tab list menu.
 
 | Windows | Mac | Actions |
 | --- | --- | --- |
@@ -137,6 +143,8 @@ Bars respect `MinSize` and `MaxSize`. The size is committed shortly after the la
 N> Alt + Shift shortcuts can clash with the shortcuts of the operating system or of a screen reader, for example input language switching. In that case, use the tab menu (<kbd>Shift</kbd> + <kbd>F10</kbd>) to dock, float, or auto-hide a pane.
 
 ## Focus management
+
+The layout moves focus for you when panes change, so that keyboard and screen reader users do not lose their place after a pane is docked, closed, or opened. It also never traps focus. The following rules apply:
 
 * The tab strip uses a roving `tabindex`. Only the active tab is in the <kbd>Tab</kbd> sequence, and the arrow keys move between the tabs.
 * When a pane is activated, reopened, or docked from code or from the keyboard, focus moves to the tab of that pane, so the user does not lose their place.

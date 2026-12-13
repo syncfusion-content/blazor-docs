@@ -56,7 +56,7 @@ N> A closed pane stays declared in the layout and can be reopened. To remove a p
 
 ### Closed-pane list
 
-`GetClosedPanesAsync` returns a list of `ClosedPaneInfo` objects, one for each closed pane.
+`GetClosedPanesAsync` returns a `ClosedPaneInfo` for every pane that is currently closed, and an empty list when no pane is closed. Use the list to find out which panes the user can reopen.
 
 | Property | Description |
 | --- | --- |
@@ -68,7 +68,7 @@ Use the list to build a menu of closed panes that the user can reopen. See [Rest
 
 ## Pane render mode
 
-`RenderMode` controls what happens to the content of an inactive tab. It accepts the `PaneRenderMode` values.
+Only the active tab of a group is visible, so `RenderMode` decides what happens to the content of the other tabs: it is either kept in the page but hidden, or removed and created again when its tab is activated. It accepts the `PaneRenderMode` values.
 
 | `PaneRenderMode` | Behavior | Use when |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ In this example, the `Notes` pane keeps its text when another tab is activated, 
 
 ## Active pane
 
-The active pane is the selected tab of the group that was used last. A pane becomes active when:
+The active pane is the selected tab of the group that was used last. Your application can read it, change it, and react when it changes. A pane becomes active when:
 
 * The user selects its tab, or moves to it with the arrow keys.
 * It is docked or reopened.
@@ -133,7 +133,7 @@ Use `GetActivePaneAsync` to read the active pane, and the `ActivePaneChanged` ev
 
 ## Load a layout
 
-`LoadLayoutAsync(json)` replaces the current layout with a saved one and returns `true` when the layout was applied.
+`LoadLayoutAsync(json)` replaces the current layout with a saved one, usually the JSON that `SaveLayoutAsync` returned, and returns `true` when the layout was applied. The layout is validated before anything changes, so a rejected layout leaves the current arrangement untouched.
 
 The layout is validated before anything changes. A layout is rejected, and the current layout stays unchanged, when:
 

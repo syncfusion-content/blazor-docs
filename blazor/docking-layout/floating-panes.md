@@ -13,7 +13,7 @@ A floating pane is detached from the docked layout and shown in its own movable 
 
 ## Float a pane
 
-Users can float a pane in either of the following ways:
+A docked pane can be detached into a floating panel by the user or by your code. The pane stays part of the layout while it floats, and it can be docked again at any time. Floating can be turned off for the whole layout or for individual panes. See [Restrict floating and maximizing](#restrict-floating-and-maximizing). Users can float a pane in either of the following ways:
 
 * Double-click the pane tab.
 * Right-click the tab (or press the <kbd>Context Menu</kbd> key or <kbd>Shift</kbd> + <kbd>F10</kbd>) and choose **Float**.
@@ -54,7 +54,7 @@ N> In the default `Classic` [layout mode](./docking-and-tabs#layout-modes), the 
 
 ## Floating bounds
 
-The position and size of a floating pane are described by the `FloatingBounds` class, which has the `Left`, `Top`, `Width`, and `Height` properties.
+The position and size of a floating pane are described by the `FloatingBounds` class, which has the `Left`, `Top`, `Width`, and `Height` properties. All values are in pixels, and `Left` and `Top` are measured from the top-left corner of the layout. A `Width` or `Height` of `0` lets the layout choose the size.
 
 * Use `GetFloatingBoundsAsync` to read the bounds of a pane. It returns `null` when the pane is not floating.
 * Use `SetFloatingBoundsAsync` to move or resize a floating pane.
@@ -130,6 +130,8 @@ A floating pane returns to the layout when the user chooses **Dock** from its **
 
 ## Restrict floating and maximizing
 
+Floating and maximizing are available for every pane by default. Use the following settings to turn them off for the whole layout or for individual panes.
+
 | Setting | Effect |
 | --- | --- |
 | `SfDockingLayout.AllowFloat` | Set to `false` to disable floating for all panes. The default value is `true`. |
@@ -140,6 +142,8 @@ A floating pane returns to the layout when the user chooses **Dock** from its **
 N> These settings restrict user actions only. The `FloatPaneAsync` and `MaximizePaneAsync` methods still work for such panes. Use the events below to block code-initiated actions as well.
 
 ## Floating events
+
+The layout triggers events before and after a pane floats or maximizes, and after it is restored. The events that run before the action can cancel it.
 
 | Event | Description |
 | --- | --- |
