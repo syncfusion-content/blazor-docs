@@ -27,7 +27,7 @@ You can use the `EditorTemplate` tag to customize the default footer area and ma
 
 ## Response template
 
-You can use the `<Responsetemplate></ResponseTemplate>` tag to customize response items within the Inline AI Assist. The template context includes the `Response` and `ToolbarItems` values.
+You can use the `<ResponseTemplate></ResponseTemplate>` tag to customize response items within the Inline AI Assist. The template context includes the `Response` and `ResponseItems` values.
 
 {% tabs %}
 {% highlight razor tabtitle=".razor" %}
