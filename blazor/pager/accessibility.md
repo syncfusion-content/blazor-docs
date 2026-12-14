@@ -54,18 +54,18 @@ The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-A
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-pager` | `role="navigation"` | Identifies the pager root as a navigation landmark. |
-| | `aria-label="Pager Container"` | Gives the navigation landmark an accessible name. |
-| `.e-pagercontainer` | `role="navigation"` | Identifies the group of page items and navigation buttons. |
+| `.e-pager` | `role="navigation"` | Marks the whole pager as a navigation region, so screen readers can jump to it. |
+| | `aria-label="Pager Container"` | Names the navigation region, so users hear what it is before they enter it. |
+| `.e-pagercontainer` | `role="navigation"` | Marks the page items and navigation buttons as a navigation group. |
 
 ### Navigation buttons
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `role="button"` | Identifies the icon as a button. |
-| | `title` | Shows the purpose of the button. |
-| | `aria-label` | Announces the purpose of the button. |
-| | `aria-disabled="true"` or `"false"` | Sets `true` when the button cannot move in its direction. |
+| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `role="button"` | Tells assistive technology that the icon is a button the user can activate. |
+| | `title` | Shows a tooltip that says where the button moves, such as the first or previous page. |
+| | `aria-label` | Announces where the button moves when a screen reader reaches it. |
+| | `aria-disabled="true"` or `"false"` | Tells users that the button has no effect in its direction, such as Previous on the first page. |
 
 ### Ellipsis links
 
@@ -73,14 +73,14 @@ The ellipsis links move the selection to the previous or next group of pages.
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-pp` (previous group) | `title`, `aria-label` | Announces the purpose of the link. |
-| `.e-np` (next group) | `title`, `aria-label` | Announces the purpose of the link. |
+| `.e-pp` (previous group) | `title`, `aria-label` | Shows and announces that the link moves to the previous group of pages. |
+| `.e-np` (next group) | `title`, `aria-label` | Shows and announces that the link moves to the next group of pages. |
 
 ### Page items
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-numericitem` | `aria-label="Page <n> of <total> Pages"` | Announces the page number and the total number of pages. |
+| `.e-numericitem` | `aria-label="Page <n> of <total> Pages"` | Announces which page the item opens and how many pages exist in total. |
 
 ### Page-size dropdown
 
@@ -88,8 +88,8 @@ The page-size dropdown is a `SfDropDownList` inside `.e-pagesizes`. It sets `Pag
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-pagerdropdown` | `aria-label` | Announces the purpose of the dropdown. |
-| | `aria-labelledby="sfpager_items_label"` | Links the dropdown to its visible label. |
+| `.e-pagerdropdown` | `aria-label` | Names the dropdown, so screen readers announce it as the page-size control. |
+| | `aria-labelledby="sfpager_items_label"` | Uses the visible "Items per page" label as the dropdown name, so the name matches what sighted users see. |
 
 ## Keyboard navigation
 
@@ -106,6 +106,8 @@ The Blazor Pager component supports keyboard interactions to ensure accessibilit
 | <kbd>End</kbd>                      | <kbd>End</kbd>                      | Navigate to the last page                |
 | <kbd>Alt</kbd> + <kbd>Page Up</kbd> | <kbd>⌥</kbd> + <kbd>Page Up</kbd>   | Navigate to the previous pager group     |
 | <kbd>Alt</kbd> + <kbd>Page Down</kbd>| <kbd>⌥</kbd> + <kbd>Page Down</kbd> | Navigate to the next pager group         |
+
+For a live demo of the keyboard interactions, see the [Pager keyboard navigation demo](https://blazor.syncfusion.com/demos/pager/keyboard-navigation?theme=fluent2).
 
 
 ## Ensuring accessibility
