@@ -468,6 +468,10 @@ The following table lists the components and their script file names.
         <td>sf-dashboard-layout.min.js</td>
     </tr>
     <tr>
+        <td>Docking Layout</td>
+        <td>sf-docking-layout.min.js</td>
+    </tr>
+    <tr>
         <td>Sidebar</td>
         <td>sf-sidebar.min.js</td>
     </tr>
