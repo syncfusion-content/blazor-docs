@@ -55,17 +55,17 @@ The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-A
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
 | `.e-pager` | `role="navigation"` | Identifies the pager as a navigation region. |
-| | `aria-label="Pager Container"` | Announces the name of the navigation region. |
+| | `aria-label="Pager Container"` | Names the navigation region "Pager Container". |
 | `.e-pagercontainer` | `role="navigation"` | Identifies the page items and navigation buttons as a navigation group. |
 
 ### Navigation buttons
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `role="button"` | Identifies the icon as a button. |
-| | `title` | Shows the purpose of the button. |
-| | `aria-label` | Announces the purpose of the button. |
-| | `aria-disabled="true"` or `"false"` | Sets `true` when the button cannot move in its direction. |
+| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `role="button"` | Announces the icon as a button. |
+| | `title` | Shows the page the button moves to. |
+| | `aria-label` | Announces the page the button moves to. |
+| | `aria-disabled="true"` or `"false"` | Announces the button as unavailable when it cannot move in its direction. |
 
 ### Ellipsis links
 
@@ -73,8 +73,8 @@ The ellipsis links move the selection to the previous or next group of pages.
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-pp` (previous group) | `title`, `aria-label` | Announces the purpose of the link. |
-| `.e-np` (next group) | `title`, `aria-label` | Announces the purpose of the link. |
+| `.e-pp` (previous group) | `title`, `aria-label` | Announces the previous group of pages. |
+| `.e-np` (next group) | `title`, `aria-label` | Announces the next group of pages. |
 
 ### Page items
 
@@ -88,8 +88,8 @@ The page-size dropdown is a `SfDropDownList` inside `.e-pagesizes`. It sets `Pag
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-pagerdropdown` | `aria-label` | Announces the purpose of the dropdown. |
-| | `aria-labelledby="sfpager_items_label"` | Links the dropdown to its visible label. |
+| `.e-pagerdropdown` | `aria-label` | Announces the page-size dropdown. |
+| | `aria-labelledby="sfpager_items_label"` | Uses the visible Items per page label as the dropdown name. |
 
 ## Keyboard navigation
 
