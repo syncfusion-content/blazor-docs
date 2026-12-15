@@ -2,6 +2,7 @@
 
 <SfAutoComplete TValue="string" TItem="Country" Placeholder="Select a country" AllowCustom=true DataSource="@LocalData">
     <AutoCompleteFieldSettings Value="Name" />
+     <AutoCompleteEvents TValue="string" TItem="Country" ValueChange="@OnChange"/>
 </SfAutoComplete>
 
 @code {
@@ -19,4 +20,7 @@
         new Country { Name = "India", Code = "IN" },
         new Country { Name = "United States", Code = "US" }
     };
+    public void OnChange(Syncfusion.Blazor.DropDowns.ChangeEventArgs<string, Country> args) {
+        var NewValue = args.Value;
+    }
 }

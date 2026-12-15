@@ -1,6 +1,10 @@
 @using Syncfusion.Blazor.DropDowns
 @using System.ComponentModel.DataAnnotations
 
+@using Syncfusion.Blazor.DropDowns
+@using Syncfusion.Blazor.Buttons
+@using System.ComponentModel.DataAnnotations
+
 <EditForm Model="@customer" OnValidSubmit="@Save">
     <DataAnnotationsValidator />
     <SfAutoComplete TValue="string" TItem="City" Placeholder="City" AllowCustom=true DataSource="@Cities" @bind-Value="@customer.City">
@@ -8,7 +12,7 @@
         <AutoCompleteEvents TValue="string" TItem="City" ValueChange="@OnCityChange" />
     </SfAutoComplete>
     <ValidationMessage For="@(() => customer.City)" />
-    <button type="submit">Save</button>
+    <SfButton OnClick="@Save">Save</SfButton>
 </EditForm>
 
 <p>@status</p>
