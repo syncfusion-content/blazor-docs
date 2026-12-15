@@ -152,11 +152,11 @@ These components work under strict CSP for most features, but specific advanced 
 
 | Category | Components | 
 |----------|------------|
-| Data Management | Pivot Table - [Click here for feature details](../pivot-table/content-security-policy) |
-| Charts | Circular Gauge - [Click here for feature details](../circular-gauge/content-security-policy)<br> Heatmap Chart - [Click here for feature details](../heatmap-chart/content-security-policy) |
-| Navigation | TreeView - [Click here for feature details](../treeview/content-security-policy) |
-| Maps | Maps -[Click here for feature details](../maps/content-security-policy) |
-| ChatUI | ChatUI -[Click here for feature details](../chat-ui/content-security-policy) |
+| Data Management | Pivot Table - [Click here for feature details](https://help.syncfusion.com/grid-sdk/blazor/pivot-table/content-security-policy) |
+| Charts | Circular Gauge - [Click here for feature details](https://help.syncfusion.com/chart-sdk/blazor/circular-gauge/content-security-policy)<br> Heatmap Chart - [Click here for feature details](https://help.syncfusion.com/chart-sdk/blazor/heatmap-chart/content-security-policy) |
+| Navigation | TreeView - [Click here for feature details](https://blazor.syncfusion.com/documentation/treeview/content-security-policy) |
+| Maps | Maps -[Click here for feature details](https://help.syncfusion.com/chart-sdk/blazor/maps/content-security-policy) |
+| ChatUI | ChatUI -[Click here for feature details](https://blazor.syncfusion.com/documentation/chat-ui/content-security-policy) |
 
 ### Scenario 3: passing inline styles via component properties
 

@@ -49,6 +49,8 @@ The following ARIA attributes are used in the AI AssistView component:
 | `aria-orientation` | Specifies the orientation of the toolbar. |
 | `aria-disabled` | Indicates whether the toolbar or element is currently disabled and not interactive. |
 | `aria-multiline` | Indicates that a textbox accepts multiple lines of input or only a single line. |
+| `aria-haspopup` | Indicates that a citation chip opens a source preview dialog. |
+| `aria-expanded` | Indicates whether the source preview of a citation chip is open. |
 
 ## Keyboard interaction
 
@@ -65,6 +67,8 @@ The following keyboard shortcuts are supported by the AI AssistView component.
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | <kbd>Enter</kbd> / <kbd>Space</kbd> | Select the focused item or activate the selected option. |
 | <kbd>Home</kbd> | <kbd>Home</kbd> | Moves focus to the first toolbar element. |
 | <kbd>End</kbd> | <kbd>End</kbd> | Moves focus to the last toolbar element. |
+<b>AI AssistView Responses</b>|||
+| <kbd>Alt</kbd> + <kbd>Q</kbd> | <kbd>⌥</kbd> + <kbd>Q</kbd> | Quotes the text selected in a response into the prompt input. |
 
 ## Ensuring accessibility
 

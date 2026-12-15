@@ -217,3 +217,41 @@ You can use the [ResponseIconCss](https://help.syncfusion.com/cr/blazor/Syncfusi
 
 You can use the [EnableScrollToBottom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_EnableScrollToBottom) property to show or hide the scroll-to-bottom indicator. By default, this property is `true`. When enabled, a floating icon/button appears when the user scrolls away from the bottom of the conversation. Clicking this icon smoothly scrolls the view to the bottom to display the latest response.
 
+### Smart auto-scroll
+
+While a response is streaming, the AI AssistView follows the new content and keeps the latest text in view. When the user scrolls up, auto-scroll pauses so the user can read earlier content without being pulled down. Clicking the scroll-to-bottom button scrolls to the latest response and resumes auto-scroll. If [EnableScrollToBottom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_EnableScrollToBottom) is `false`, neither auto-scroll nor the button is rendered.
+
+You can also use the [ScrollToBottomAsync](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_ScrollToBottomAsync) method to scroll to the latest content from code. The method has no effect while auto-scroll is paused by the user.
+
+```cshtml
+
+@using Syncfusion.Blazor.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <button @onclick="ScrollToLatest">Scroll to bottom</button>
+    <SfAIAssistView @ref="assistView" Prompts="@prompts" PromptRequested="@PromptRequest"></SfAIAssistView>
+</div>
+
+@code {
+    private SfAIAssistView assistView;
+    private List<AssistViewPrompt> prompts = new List<AssistViewPrompt>()
+    {
+        new AssistViewPrompt() { Prompt = "What is AI?", Response = "AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem-solving, and decision-making." },
+        new AssistViewPrompt() { Prompt = "Give me a long answer.", Response = string.Join("\n\n", Enumerable.Range(1, 15).Select(i => $"Paragraph {i}: Artificial Intelligence covers learning, reasoning, perception and language understanding.")) }
+    };
+
+    private async Task ScrollToLatest()
+    {
+        await assistView.ScrollToBottomAsync();
+    }
+
+    private async Task PromptRequest(AssistViewPromptRequestedEventArgs args)
+    {
+        await Task.Delay(500);
+        args.Response = "This is a fixed reply. Connect the component to your AI service to generate real responses.";
+    }
+}
+
+```
+
+![Blazor AI AssistView Smart auto-scroll](./images/ai-assistview-smart-scroll.webp)

@@ -137,7 +137,7 @@ To enable the built-in Text-to-Speech functionality, add the `e-assist-audio` ic
 
 ## Configuring the speech settings
 
-You can use the [TextToSpeechSettings](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewTextToSpeech.html) tag to customize the speech synthesis behavior using the following available properties such as [Language](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewTextToSpeech.html#Syncfusion_Blazor_InteractiveChat_AssistViewTextToSpeech_Language), [SpeechPitch](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewTextToSpeech.html#Syncfusion_Blazor_InteractiveChat_AssistViewTextToSpeech_SpeechPitch), [SpeechRate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewTextToSpeech.html#Syncfusion_Blazor_InteractiveChat_AssistViewTextToSpeech_SpeechRate), [Volume](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewTextToSpeech.html#Syncfusion_Blazor_InteractiveChat_AssistViewTextToSpeech_Volume) and [Voice](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewTextToSpeech.html#Syncfusion_Blazor_InteractiveChat_AssistViewTextToSpeech_Voice).
+You can use the [AssistViewTextToSpeech](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewTextToSpeech.html) tag to customize the speech synthesis behavior using the following available properties such as [Language](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewTextToSpeech.html#Syncfusion_Blazor_InteractiveChat_AssistViewTextToSpeech_Language), [SpeechPitch](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewTextToSpeech.html#Syncfusion_Blazor_InteractiveChat_AssistViewTextToSpeech_SpeechPitch), [SpeechRate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewTextToSpeech.html#Syncfusion_Blazor_InteractiveChat_AssistViewTextToSpeech_SpeechRate), [Volume](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewTextToSpeech.html#Syncfusion_Blazor_InteractiveChat_AssistViewTextToSpeech_Volume) and [Voice](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.AssistViewTextToSpeech.html#Syncfusion_Blazor_InteractiveChat_AssistViewTextToSpeech_Voice).
 
 {% tabs %}
 {% highlight c# tabtitle="razor" %}
@@ -152,8 +152,8 @@ You can use the [TextToSpeechSettings](https://help.syncfusion.com/cr/blazor/Syn
             <ResponseToolbarItem IconCss="e-icons e-assist-like" Tooltip="Like"></ResponseToolbarItem>
             <ResponseToolbarItem IconCss="e-icons e-assist-dislike" Tooltip="Need Improvement"></ResponseToolbarItem>
         </ResponseToolbar>
-        <AIAssistViewTextToSpeechSettings Language="en-US" SpeechPitch="1" SpeechRate="1" Volume="1">
-        </AIAssistViewTextToSpeechSettings>
+        <AssistViewTextToSpeech Language="en-US" SpeechPitch="1" SpeechRate="1" Volume="1">
+        </AssistViewTextToSpeech>
     </SfAIAssistView>
 </div>
 

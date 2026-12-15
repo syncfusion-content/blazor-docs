@@ -9,7 +9,7 @@ documentation: ug
 
 # Inline toolbar in Blazor Inline AI Assist
 
-You can render the inline toolbar items by using the `Items` property in the `InlineToolbarItem` tag helper.
+You can render the inline toolbar items by adding `InlineToolbarItem` components inside the `InlineToolbar` component.
 
 ## Configure the toolbar and positioning
 
@@ -44,12 +44,10 @@ By settings ToolbarPosition as `Bottom`, footer items will be rendered at the bo
     </div>
     <SfInlineAIAssist @ref="inlineAssist" RelateTo="#summarizeButton" PromptRequested="OnPromptRequestAsync">
         <InlineToolbar ToolbarPosition="@currentToolbarPosition" ItemClick="OnToolbarItemClickAsync">
-            <InlineToolbarItems>
-                @foreach (var item in toolbarItems)
-                {
-                    <InlineToolbarItem Text="@item.Text" IconCss="@item.IconCss" Tooltip="@item.Tooltip"></InlineToolbarItem>
-                }
-            </InlineToolbarItems>
+            @foreach (var item in toolbarItems)
+            {
+                <InlineToolbarItem Text="@item.Text" IconCss="@item.IconCss" Tooltip="@item.Tooltip"></InlineToolbarItem>
+            }
         </InlineToolbar>
         <ResponseActions ItemSelect="OnItemSelectAsync"></ResponseActions>
     </SfInlineAIAssist>
@@ -114,7 +112,7 @@ By default, the inline toolbar renders the `Send` item which allows users to sen
 
 ## Adding custom items
 
-You can use the `InlineToolbarSettings` property to add custom items for the inline toolbar in the Inline AI Assist. The custom items will be added with the existing built-in items in the inline toolbar.
+You can add `InlineToolbarItem` components inside the `InlineToolbar` to add custom items for the inline toolbar in the Inline AI Assist. The custom items will be added with the existing built-in items in the inline toolbar.
 
 Each toolbar item object can include the following properties:
 
@@ -125,7 +123,6 @@ Each toolbar item object can include the following properties:
 | `Text`      | string  | ''       | Specifies the text label for the toolbar item.                     |
 | `Template`  | string  | ''       | Specifies a custom template for the toolbar item.                  |
 | `Visible`   | boolean | true     | Specifies whether to show or hide the toolbar item.                |
-| `Id`        | string  | ''       | Specifies a unique identifier for the toolbar item.                |
 | `Disabled`  | boolean | false    | Specifies whether the toolbar item is disabled and unselectable.   |
 | `Tooltip`   | string  | ''       | Specifies the tooltip text displayed on hover.                     |
 | `CssClass`  | string  | ''       | Specifies custom CSS classes for styling the toolbar item.         |
@@ -165,12 +162,10 @@ Below sample demonstrates the usage of custom toolbar items in Inline Assist con
     </div>
     <SfInlineAIAssist @ref="inlineAssist" RelateTo="#summarizeButton" PromptRequested="OnPromptRequestAsync">
         <InlineToolbar ItemClick="OnToolbarItemClickAsync">
-            <InlineToolbarItems>
-                @foreach (var item in toolbarItems)
-                {
-                    <InlineToolbarItem Text="@item.Text" IconCss="@item.IconCss" Tooltip="@item.Tooltip"></InlineToolbarItem>
-                }
-            </InlineToolbarItems>
+            @foreach (var item in toolbarItems)
+            {
+                <InlineToolbarItem Text="@item.Text" IconCss="@item.IconCss" Tooltip="@item.Tooltip"></InlineToolbarItem>
+            }
         </InlineToolbar>
         <ResponseActions ItemSelect="OnItemSelectAsync"></ResponseActions>
     </SfInlineAIAssist>
