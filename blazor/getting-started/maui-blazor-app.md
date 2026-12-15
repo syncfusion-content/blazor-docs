@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with MAUI Blazor App in Visual Studio | Syncfusion®
 description: Check out the documentation for getting started with MAUI Blazor App and Blazor Components in Visual Studio and much more.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 

@@ -228,6 +228,6 @@ The floating label displays the placeholder as a label above the TextArea when f
 
 ## See also
 
-1. [Getting Started with Blazor WebAssembly App](../getting-started/blazor-webassembly-app)
-2. [Getting Started with Blazor Web App](../getting-started/blazor-web-app)
-3. [Getting Started with Blazor Server App](../getting-started/blazor-server-side-visual-studio)
+1. [Getting Started with Blazor WebAssembly App](https://blazor.syncfusion.com/documentation/getting-started/blazor-webassembly-app)
+2. [Getting Started with Blazor Server App](https://blazor.syncfusion.com/documentation/getting-started/blazor-server-side-visual-studio)
+3. [Getting Started with Blazor Web App](https://blazor.syncfusion.com/documentation/getting-started/blazor-web-app)

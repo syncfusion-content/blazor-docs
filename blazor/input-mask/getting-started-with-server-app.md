@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor Input Mask in Server App | Syncfusion
 description: Learn how to get started with the Syncfusion Blazor Input Mask in a Blazor Server app with installation and setup steps.
 platform: Blazor
-component: Input Mask
+control: Input Mask
 documentation: ug
 ---
 

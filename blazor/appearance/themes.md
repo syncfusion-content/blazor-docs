@@ -3,7 +3,7 @@ layout: post
 title: Apply and Customize Blazor Themes | Syncfusion®
 description: Learn how to use Blazor themes via static web assets, CDN, LibMan, or NPM, optimize with lite CSS, and explore theme customization options.
 platform: Blazor
-component: Appearance
+control: Appearance
 documentation: ug
 ---
 

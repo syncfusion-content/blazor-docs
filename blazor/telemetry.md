@@ -3,7 +3,7 @@ layout: post
 title: Telemetry Usage Details in Blazor | Syncfusion
 description: Syncfusion® Telemetry collects anonymous usage data in Blazor to improve product quality, track feature adoption, and guide product planning.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 

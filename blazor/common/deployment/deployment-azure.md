@@ -3,7 +3,7 @@ layout: post
 title: Deploy a Blazor Web App to Azure App Service | Syncfusion®
 description: Learn here all the features about deploying the Blazor application with Blazor Components to Azure App Service.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 

@@ -407,7 +407,7 @@ app.Run();
 
     <main>
         <div class="top-row px-4">
-            <a href="https://docs.microsoft.com/aspnet/" target="_blank" aria-label="About ASP.NET">About</a>
+            <a href="https://learn.microsoft.com/aspnet/" target="_blank" aria-label="About ASP.NET">About</a>
         </div>
 
         <article class="content px-4">

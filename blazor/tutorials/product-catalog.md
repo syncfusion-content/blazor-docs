@@ -1793,5 +1793,4 @@ N> [View sample in GitHub](https://github.com/SyncfusionExamples/blazor-integrat
 
 * [Build a order management dashboard in Blazor](./order-management-dashboard.md)
 * [Creating a shopping cart with Blazor components](./shopping-cart.md)
-* [Build a Blazor stay reservation app](./build-a-blazor-stay-reservation-app.md)
 

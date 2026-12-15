@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with WinForms Blazor App in VS | Syncfusion®
 description: Check out the documentation for getting started with WinForms Blazor App and Blazor Components in Visual Studio and explore here to more details.
 platform: Blazor
-component: Common
+control: Common
 documentation: ug
 ---
 

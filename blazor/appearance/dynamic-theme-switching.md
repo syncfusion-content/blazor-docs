@@ -3,7 +3,7 @@ layout: post
 title: Change Theme Dynamically in Blazor Applications | Syncfusion®
 description: Learn how to switch Blazor themes dynamically in Web App and WebAssembly apps using a dropdown, query strings, and JavaScript interop.
 platform: Blazor
-component: Appearance
+control: Appearance
 documentation: ug
 ---
 
@@ -204,7 +204,7 @@ Include the `ThemeSwitcher` component in your `~/Components/Layout/MainLayout.ra
         <div class="theme-switcher">
             <ThemeSwitcher />
         </div>
-        <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+        <a href="https://learn.microsoft.com/aspnet/core/" target="_blank" aria-label="Learn more about ASP.NET Core (opens in a new tab)">About</a>
     </div>
 
     <article class="content px-4">
@@ -278,7 +278,7 @@ Modify your `~/Layout/MainLayout.razor` file to include the theme switcher dropd
                     <DropDownListEvents TItem="ThemeDetails" TValue="string" ValueChange="OnThemeChange"></DropDownListEvents>
                 </SfDropDownList>
             </div>
-            <a href="https://learn.microsoft.com/aspnet/" target="_blank">About</a>
+            <a href="https://learn.microsoft.com/aspnet/" target="_blank" aria-label="Learn more about ASP.NET (opens in a new tab)">About</a>
         </div>
 
         <article class="content px-4">
