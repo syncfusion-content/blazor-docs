@@ -9,7 +9,7 @@ documentation: ug
 
 # Custom Value in Blazor AutoComplete
 
-The [AutoComplete](https://www.syncfusion.com/blazor-components/blazor-autocomplete) supports entering custom values that are not present in the predefined data set. This behavior is controlled by the [AllowCustom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.DropDowns.AutoCompleteModel.html#Syncfusion_Blazor_DropDowns_AutoCompleteModel_AllowCustom) property, which is enabled by default. When enabled, the component accepts text that does not match any item and stores it in `Value`, so it is available through `@bind-Value` and the `ValueChange` event.
+The [Blazor AutoComplete](https://www.syncfusion.com/blazor-components/blazor-autocomplete) supports entering custom values that are not present in the predefined data set. This behavior is controlled by the [AllowCustom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.DropDowns.AutoCompleteModel.html#Syncfusion_Blazor_DropDowns_AutoCompleteModel_AllowCustom) property, which is enabled by default. When enabled, the component accepts text that does not match any item and stores it in `Value`, so it is available through `@bind-Value` and the `ValueChange` event.
 
 {% highlight Razor %}
 
@@ -39,7 +39,7 @@ The following example uses the event inside an `EditForm`. It requires a value a
 
 {% endhighlight %}
 
-N> Custom text is not checked against the data source. Normalize it (trim, and compare without case) and validate it on the server before you save it. Otherwise "nyc" and "NYC" are stored as different values.
+N> Custom text is not checked against the data source. Trim it, compare it case-insensitively, and validate it on the server before saving. Otherwise "nyc" and "NYC" are stored as different values.
 
 ## When to use custom values
 
