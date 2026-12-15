@@ -51,12 +51,12 @@ Specify the direction of the Blazor In-place Editor using the `EnableRtl` proper
 
 Formatting is a way of representing the value in different formats. Format the following components using their `Format` property when they are directly configured in the editor component.
 
-* [DatePicker](../datepicker/date-format)
-* [DateRangePicker](../daterangepicker/globalization)
-* [DateTimePicker](../datetime-picker/globalization)
-* [NumericTextBox](../numeric-textbox/formats)
-* [Slider](../range-slider/format)
-* [TimePicker](../timepicker/globalization)
+* [DatePicker](https://help.syncfusion.com/scheduler-sdk/blazor/date-picker/date-format)
+* [DateRangePicker](https://help.syncfusion.com/scheduler-sdk/blazor/daterange-picker/globalization)
+* [DateTimePicker](https://help.syncfusion.com/scheduler-sdk/blazor/datetime-picker/globalization)
+* [NumericTextBox](https://blazor.syncfusion.com/documentation/numeric-textbox/formats)
+* [Slider](https://blazor.syncfusion.com/documentation/range-slider/format)
+* [TimePicker](https://help.syncfusion.com/scheduler-sdk/blazor/time-picker/globalization)
 
 ```cshtml
 
