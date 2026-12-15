@@ -128,7 +128,7 @@ npx skills list
 The output includes the `syncfusion-blazor-*` skills you selected. Use `npx skills list -g` to list global skills.
 
 <ol start="2">
-  <li>Open the AI assistant in your IDE and confirm that the skills are discovered. In Visual Studio Code, type `/` in the chat input to see the available skills. For details, see <a href="https://code.visualstudio.com/docs/agent-customization/agent-skills#_use-skills-as-slash-commands">Use skills as slash commands</a>.</li>
+  <li>Open the AI assistant in your IDE and confirm that the skills are discovered. In Visual Studio Code, type `/` in the chat input to see the available skills. For details, see <a href="https://code.visualstudio.com/docs/agent-customization/agent-skills#_use-skills-as-slash-commands" aria-label="Learn how to use agent skills as slash commands">Use skills as slash commands</a>.</li>
   <li>Ask a question that matches a skill, for example, "Add a Syncfusion Blazor Scheduler with week view." Agents can load a skill when the request matches its description.</li>
   <li>Review the agent activity in the chat. Some agents, such as GitHub Copilot in Agent mode, show entries similar to the following when a skill is loaded:</li>
 </ol>
