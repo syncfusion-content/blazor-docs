@@ -113,29 +113,33 @@ After installation, your AI assistant can discover the skills and load them when
 
 Confirm that the skills are installed and that your AI assistant uses them.
 
-1. Run the following command to list the installed skills:
+<ol>
+  <li>Run the following command to list the installed skills:</li>
+</ol>
 
-      {% tabs %}
-      {% highlight bash tabtitle="NPM" %}
+{% tabs %}
+{% highlight bash tabtitle="NPM" %}
 
-      npx skills list
+npx skills list
 
-      {% endhighlight %}
-      {% endtabs %}
+{% endhighlight %}
+{% endtabs %}
 
-   The output includes the `syncfusion-blazor-*` skills you selected. Use `npx skills list -g` to list global skills.
+The output includes the `syncfusion-blazor-*` skills you selected. Use `npx skills list -g` to list global skills.
 
-2. Open the AI assistant in your IDE and confirm that the skills are discovered. In Visual Studio Code, type `/` in the chat input to see the available skills. For details, see [Use skills as slash commands](https://code.visualstudio.com/docs/agent-customization/agent-skills#_use-skills-as-slash-commands).
-3. Ask a question that matches a skill, for example, "Add a Syncfusion Blazor Scheduler with week view." Agents can load a skill when the request matches its description.
-4. Review the agent activity in the chat. Some agents, such as GitHub Copilot in Agent mode, show entries similar to the following when a skill is loaded:
+<ol start="2">
+  <li>Open the AI assistant in your IDE and confirm that the skills are discovered. In Visual Studio Code, type `/` in the chat input to see the available skills. For details, see <a href="https://code.visualstudio.com/docs/agent-customization/agent-skills#_use-skills-as-slash-commands">Use skills as slash commands</a>.</li>
+  <li>Ask a question that matches a skill, for example, "Add a Syncfusion Blazor Scheduler with week view." Agents can load a skill when the request matches its description.</li>
+  <li>Review the agent activity in the chat. Some agents, such as GitHub Copilot in Agent mode, show entries similar to the following when a skill is loaded:</li>
+</ol>
 
-   {% tabs %}
-   {% highlight bash tabtitle="CMD" %}
+{% tabs %}
+{% highlight bash tabtitle="CMD" %}
 
-   Read skill syncfusion-blazor-scheduler
+Read skill syncfusion-blazor-scheduler
 
-   {% endhighlight %}
-   {% endtabs %}
+{% endhighlight %}
+{% endtabs %}
 
 N> The activity text depends on the agent and its version. Installing a skill makes it available but does not guarantee that the agent selects it for every request. If no skill is shown, rephrase the prompt to mention the component by name.
 
