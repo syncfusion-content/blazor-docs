@@ -11,7 +11,7 @@ documentation: ug
 
 Adaptive layout refers to the ability of a component to adjust its structure and interaction behavior based on the available screen size and device. Blazor components use responsive layouts, overflow handling, media queries, and alternate display modes to keep content usable across desktop, tablet, and mobile devices.
 
-An adaptive layout can change the number of visible elements, reorganize component items, replace expanded controls with compact controls, enable scrolling or popup overflow, or switch to a mobile specific presentation. These changes help maintain readability and provide touch friendly interactions without requiring a separate version of the component for each device.
+An adaptive layout can change the number of visible elements, reorganize component items, replace expanded controls with compact controls, enable scrolling or popup overflow, or switch to a mobile-specific presentation. These changes help maintain readability and provide touch-friendly interactions without requiring a separate version of the component for each device.
 
 ## Responsive and adaptive layout concepts
 
@@ -34,7 +34,7 @@ The following table provides links to component specific adaptive layout documen
 |---|---|---|
 | AppBar | Adjusts its layout using CSS media queries for different screen sizes. | [AppBar design](https://blazor.syncfusion.com/documentation/appbar/design) |
 | Data Form | Provides adaptive layouts for form items and responsive column arrangements. | [Responsive Design](https://blazor.syncfusion.com/documentation/data-form/style-and-appearance#responsive-design) |
-| Dashboard Layout | Arranges, resizes, and moves panels responsively as the available layout width changes. | [Dashboard layout responsiveness](https://blazor.syncfusion.com/documentation/dashboard-layout/responsive-adaptive) |
+| Dashboard Layout | Arranges, resizes, and moves panels responsively as the available layout width changes. | [Dashboard layout responsiveness](https://help.syncfusion.com/chart-sdk/blazor/dashboard-layout/responsive-adaptive) |
 | Grid | Renders an adaptive UI, including mobile-friendly editing and filtering, with `EnableAdaptiveUI`. | [DataGrid adaptive view](https://help.syncfusion.com/grid-sdk/blazor/data-grid/adaptive-layout) |
 | ListView | Supports device specific templates and mobile contact layouts. | [Dynamic templates based on device](https://blazor.syncfusion.com/documentation/listview/how-to/dynamic-templates-in-listview-based-on-device) |
 | Media Query | Detects breakpoints and updates component properties dynamically. | [Media Query integration](https://blazor.syncfusion.com/documentation/media-query/media-query-integration) |
