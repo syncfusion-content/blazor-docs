@@ -7,9 +7,9 @@ control: Form Renderer
 documentation: ug
 ---
 
-# Validations in React Form Renderer component
+# Validations in Blazor Form Renderer component
 
-Validations make sure a form only accepts values that satisfy the rules declared in the schema. The Form Renderer runs validations declaratively — every rule lives next to the field it constrains, so the form's behavior is fully described by the JSON schema and no hand-written validators are needed.
+Validations make sure a form only accepts values that satisfy the rules declared in the schema. The Form Renderer runs validations declaratively — every rule lives next to the field it constrains, so the form's behavior is fully described by the JSON schema and no hand-written validator is needed.
 
 Validation runs in two situations:
 * **On submit** — when the user submits the form, the renderer validates its visible, enabled fields. The `OnSubmit` callback receives `FormRendererSubmitEventArgs`; its `IsValid` property indicates whether validation passed. Fields that fail validation display an error message.

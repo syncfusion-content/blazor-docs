@@ -42,7 +42,7 @@ A leaf condition (a single rule inside `rules`) has the following shape:
 | `field` | `string` | The `id` of the source field whose value is being checked. |
 | `operator` | `string` | The comparison to apply. See [The `operator` property](#the-operator-property) for the full list. |
 | `type` | `'string' \| 'number' \| 'date' \| 'boolean'` | Data type of the source field's value. Drives how the comparison is performed. |
-| `value` | `string \| number \| boolean \| null` | The value to compare against. Set to `null` for operators that do not need a value, such as `isempty` and `isnotempty`. |
+| `value` | `string \| number \| boolean \| null` | The value to compare against. |
 
 > Groups and leaves can be mixed: any entry inside `rules` can itself be a group with its own `condition` and `rules`. This lets you build expressions like `(A and B) or (C and not D)`.
 

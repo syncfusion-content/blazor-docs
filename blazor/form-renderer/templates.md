@@ -20,9 +20,6 @@ Use the `<FormRendererCustomWidgetSetting>` directive inside `<FormRendererCusto
 
 Multiple `<FormRendererCustomWidgetSetting>` entries can be added inside `<FormRendererCustomWidgetSettings>` to register templates for different widget types.
 
-Call `SetValueAsync` in the custom input's `@onchange` handler to update the value in the Form Renderer. Call `NotifyBlurAsync` when the input loses focus.
-
-
 ```razor
 @using Syncfusion.Blazor.FormRenderer
 
