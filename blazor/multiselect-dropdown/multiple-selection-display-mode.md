@@ -61,6 +61,8 @@ To use checkbox, inject the `CheckBoxSelection` module in the MultiSelect.
 
 ![Blazor MultiSelect Dropdown with CheckBox mode](./images/blazor-multiselect-dropdown-with-checkbox.webp)
 
+> To replace the selected-item chips with a custom summary, refer to the [Summary template](./templates#summary-template) section.
+
 ## Grouping checkbox
 
 Arrange the data source items by grouping them with checkbox mode in MultiSelect. Clicking the checkbox in group will select all the items grouped under it. Click the MultiSelect element and then type the character in the search box. It will display the filtered list items based on the typed characters and then select the multiple values through the checkbox.
