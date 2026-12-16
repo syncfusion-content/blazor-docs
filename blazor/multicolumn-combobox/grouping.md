@@ -28,8 +28,8 @@ Grouping gives users a first filter by eye before they read the column data. Use
 | Need | Use |
 |---|---|
 | Categories plus several columns of detail | MultiColumn ComboBox with `GroupByField` |
-| Categories with one text column | [ComboBox grouping](../combobox/grouping) |
-| Hierarchy deeper than one level | [DropDownTree](../dropdown-tree/getting-started) |
+| Categories with one text column | [Blazor ComboBox grouping](../combobox/grouping) |
+| Hierarchy deeper than one level | [Blazor DropDownTree](../dropdown-tree/getting-started) |
 
 Typical business uses:
 
@@ -47,7 +47,7 @@ Grouping uses one field. Items can have only one group level.
 | Property | Type | Description | Example |
 |---|---|---|---|
 | `GroupByField` | `string` | Field that supplies the group header. It must exist on the model. | `GroupByField="Department"` |
-| `DataSource` | `IEnumerable<TItem>` | Items to display. Order them by the group field first. | `DataSource="@Staff"` |
+| `DataSource` | `IEnumerable<TItem>` | Items to display. When grouping, order items by the group field first. | `DataSource="@Staff"` |
 | `ValueField` | `string` | Field stored in `Value`. Headers never become values. | `ValueField="EmployeeId"` |
 | `TextField` | `string` | Field shown in the input after selection. | `TextField="Name"` |
 | `PopupWidth` | `string` | Width of the popup. | `PopupWidth="600px"` |

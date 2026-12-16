@@ -11,7 +11,7 @@ documentation: ug
 
 The [Blazor AutoComplete](https://www.syncfusion.com/blazor-components/blazor-autocomplete) supports entering custom values that are not present in the predefined data set. This behavior is controlled by the [AllowCustom](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.DropDowns.AutoCompleteModel.html#Syncfusion_Blazor_DropDowns_AutoCompleteModel_AllowCustom) property, which is enabled by default. When enabled, the component accepts text that does not match any item and stores it in `Value`, so it is available through `@bind-Value` and the `ValueChange` event.
 
-{% highlight Razor %}
+{% highlight razor %}
 
 {% include_relative code-snippet/custom-value/custom-value-enable.razor %}
 
@@ -21,7 +21,7 @@ The [Blazor AutoComplete](https://www.syncfusion.com/blazor-components/blazor-au
 
 Set `AllowCustom="false"` when only items from the data source are valid, for example a list of supported shipping countries.
 
-{% highlight Razor %}
+{% highlight razor %}
 
 {% include_relative code-snippet/custom-value/custom-value-disable.razor %}
 
@@ -33,7 +33,7 @@ Handle the [ValueChange](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor
 
 The following example uses the event inside an `EditForm`. It requires a value and shows a message when a new city is entered.
 
-{% highlight Razor %}
+{% highlight razor %}
 
 {% include_relative code-snippet/custom-value/custom-value-form.razor %}
 
@@ -48,8 +48,8 @@ Allow custom values when users get suggestions but must not be blocked by an ite
 | Need | Use |
 |---|---|
 | Suggestions plus free text | AutoComplete with `AllowCustom="true"` |
-| Fixed list only | AutoComplete with `AllowCustom="false"`, or [DropDownList](../dropdown-list/getting-started) |
-| Custom value in a multi-column list | [MultiColumn ComboBox custom value](../multicolumn-combobox/custom-value) |
+| Fixed list only | AutoComplete with `AllowCustom="false"`, or [Blazor DropDownList](../dropdown-list/getting-started) |
+| Custom value in a multi-column list | [Blazor MultiColumn ComboBox custom value](../multicolumn-combobox/custom-value) |
 
 Typical business uses:
 
@@ -64,11 +64,11 @@ AutoComplete holds one value. It does not build a list of tags.
 
 ## Save and prevent duplicates
 
-Normalize custom text before you save it, and compare it with existing values without case. Back this with a unique index on the server, so two users cannot insert the same value at the same time. Return the stored row from the server and use its name in the UI.
+Normalize custom text before saving, and compare it case-insensitively against existing values. Back this with a unique index on the server, so two users cannot insert the same value at the same time. Return the stored row from the server and use its name in the UI.
 
 The following example saves a ticket label. It adds the label to the suggestion list only when no existing label matches.
 
-{% highlight Razor %}
+{% highlight razor %}
 
 {% include_relative code-snippet/custom-value/custom-value-save.razor %}
 
