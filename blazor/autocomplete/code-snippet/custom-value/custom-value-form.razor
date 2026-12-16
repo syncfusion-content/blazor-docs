@@ -2,14 +2,14 @@
 @using Syncfusion.Blazor.Buttons
 @using System.ComponentModel.DataAnnotations
 
-<EditForm Model="@customer" OnValidSubmit="@Save">
+<EditForm EditContext="@editContext" OnValidSubmit="@Save">
     <DataAnnotationsValidator />
-    <SfAutoComplete TValue="string" TItem="City" Placeholder="City" AllowCustom=true DataSource="@Cities" @bind-Value="@customer.City">
+    <SfAutoComplete TValue="string" TItem="City" Placeholder="City" AllowCustom=true DataSource="@Cities" Value="@customer.City">
         <AutoCompleteFieldSettings Value="Name" />
         <AutoCompleteEvents TValue="string" TItem="City" ValueChange="@OnCityChange" />
     </SfAutoComplete>
     <ValidationMessage For="@(() => customer.City)" />
-    <SfButton OnClick="@Save">Save</SfButton>
+
 </EditForm>
 
 <p>@status</p>
@@ -28,6 +28,7 @@
     }
 
     private Customer customer = new Customer();
+    private EditContext editContext = default!;
     private string status;
 
     private List<City> Cities = new List<City>
@@ -41,11 +42,20 @@
 
     private void OnCityChange(ChangeEventArgs<string, City> args)
     {
-        // ItemData is null when the typed text does not match a data source item.
-        status = args.ItemData == null && !string.IsNullOrWhiteSpace(args.Value)
-            ? $"New city entered: {args.Value.Trim()}"
-            : string.Empty;
+        customer.City = args.Value;
+        editContext.NotifyFieldChanged(new FieldIdentifier(customer, nameof(Customer.City)));
+
+        status = string.Empty;
+        if (editContext.Validate())
+        {
+            Save();
+        }
     }
 
     private void Save() => status = $"Saved {customer.City}.";
+
+    protected override void OnInitialized()
+    {
+        editContext = new EditContext(customer);
+    }
 }

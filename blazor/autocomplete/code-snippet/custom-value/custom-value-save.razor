@@ -1,14 +1,13 @@
 @using Syncfusion.Blazor.DropDowns
-@using Syncfusion.Blazor.Buttons
 @using System.ComponentModel.DataAnnotations
 
-<EditForm Model="@ticket" OnValidSubmit="@Save">
+<EditForm EditContext="@editContext" OnValidSubmit="@Save">
     <DataAnnotationsValidator />
-    <SfAutoComplete TValue="string" TItem="Label" Placeholder="Add a label" AllowCustom=true DataSource="@labels" @bind-Value="@ticket.Label" MinLength="2">
+    <SfAutoComplete TValue="string" TItem="Label" Placeholder="Add a label" AllowCustom=true DataSource="@labels" Value="@ticket.Label" MinLength="2">
         <AutoCompleteFieldSettings Value="Name" />
+        <AutoCompleteEvents TValue="string" TItem="Label" ValueChange="@OnLabelChange" />
     </SfAutoComplete>
     <ValidationMessage For="@(() => ticket.Label)" />
-    <SfButton OnClick="@Save">Save</SfButton>
 </EditForm>
 
 <p>@status</p>
@@ -28,6 +27,7 @@
     }
 
     private Ticket ticket = new Ticket();
+    private EditContext editContext = default!;
     private string status;
 
     // In production, load and save labels through your data access layer.
@@ -38,6 +38,18 @@
         new Label { Id = 3, Name = "Feature request" },
         new Label { Id = 4, Name = "Data export" }
     };
+
+    private void OnLabelChange(ChangeEventArgs<string, Label> args)
+    {
+        ticket.Label = args.Value;
+        editContext.NotifyFieldChanged(new FieldIdentifier(ticket, nameof(Ticket.Label)));
+
+        status = string.Empty;
+        if (editContext.Validate())
+        {
+            Save();
+        }
+    }
 
     private void Save()
     {
@@ -53,6 +65,11 @@
         {
             status = $"Used existing label '{existing.Name}'.";
         }
+    }
+
+    protected override void OnInitialized()
+    {
+        editContext = new EditContext(ticket);
     }
 }
 

@@ -13,7 +13,7 @@ The [Blazor MultiColumn ComboBox](https://www.syncfusion.com/blazor-components/b
 
 In the following example, product names are grouped by their category using the `GroupByField` property.
 
-{% highlight cshtml %}
+{% highlight razor %}
 
 {% include_relative code-snippet/grouping/grouping.razor %}
 
@@ -64,35 +64,11 @@ N> Make sure the field named in `GroupByField` exists on the model. If the name 
 
 The following example groups a product picker by category inside an `EditForm`. It uses `DataAnnotations` to require a selection and shows the validation message when the user submits without choosing a product.
 
-{% highlight cshtml %}
+{% highlight razor %}
 
 {% include_relative code-snippet/grouping/grouping-form.razor %}
 
 {% endhighlight %}
-
-## Advanced scenarios
-
-* **Remote data:** Bind with `SfDataManager` and order by the group field, then by the display field, on the server. See [Data binding](./data-binding).
-* **Large lists:** Use [Virtualization](./virtualization) or server-side filtering. Test them together with grouping in your app.
-* **Dynamic grouping:** Bind `GroupByField` to a variable and re-sort the data source when the variable changes.
-* **Group order:** The groups follow the order of the data source, so order the list by the group field to control the sequence.
-
-## Best practices
-
-* Keep group names short and consistent so that users can scan the headers.
-* Sort the data once when it loads. Do not sort it on every render.
-* Use `nameof(Product.Category)` for the group field name to avoid typing errors.
-* Validate the `ValueField` value, not the group.
-* For large lists, review [Virtualization](./virtualization) and [Filtering](./filtering), and test them together with grouping.
-
-## Troubleshooting
-
-| Issue | Cause | Resolution |
-|---|---|---|
-| No group headers appear. | `GroupByField` does not match a property name on the model. | Use the exact property name, including case. |
-| The same group appears more than once. | The data source is not ordered by the group field. | Order the data by the group field before binding. |
-| A header has no text. | The group field is null or empty for some items. | Set a default group name, such as `Other`, in the data. |
-| A group header cannot be selected. | Headers are labels, not items. | Select one of the items under the header. |
 
 ## See also
 

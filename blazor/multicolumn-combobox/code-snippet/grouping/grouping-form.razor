@@ -13,7 +13,7 @@
         </MultiColumnComboboxColumns>
     </SfMultiColumnComboBox>
     <ValidationMessage For="@(() => order.Sku)" />
-    <SfButton OnClick="@Submit">Add to order</SfButton>
+    <SfButton Type="ButtonType.Submit">Add to order</SfButton>
 </EditForm>
 
 <p>@message</p>
@@ -55,3 +55,4 @@
 
     private void Submit() => message = $"Added {order.Sku} to the order.";
 }
+
