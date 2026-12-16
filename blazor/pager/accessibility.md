@@ -67,7 +67,7 @@ The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-A
 | | `aria-label` | Announces the purpose of the button. |
 | | `aria-disabled="true"` or `"false"` | Sets `true` when the button cannot move in its direction. |
 
-### Ellipsis links
+### Page navigation links
 
 The ellipsis links move the selection to the previous or next group of pages.
 
@@ -76,13 +76,13 @@ The ellipsis links move the selection to the previous or next group of pages.
 | `.e-pp` (previous group) | `title`, `aria-label` | Announces the purpose of the link. |
 | `.e-np` (next group) | `title`, `aria-label` | Announces the purpose of the link. |
 
-### Page items
+### Numeric page items
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
 | `.e-numericitem` | `aria-label="Page <n> of <total> Pages"` | Announces the page number and the total number of pages. |
 
-### Page-size dropdown
+### Page size dropdown
 
 The page-size dropdown is a `SfDropDownList` inside `.e-pagesizes`. It sets `PageSize` when the user selects an item.
 
