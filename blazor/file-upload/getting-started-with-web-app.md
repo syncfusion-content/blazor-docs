@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor File Upload in Blazor Web App | Syncfusion
 description: Learn how to get started with the Syncfusion Blazor File Upload in a Blazor Web App with installation and setup steps.
 platform: Blazor
-component: File Upload
+control: File Upload
 documentation: ug
 ---
 

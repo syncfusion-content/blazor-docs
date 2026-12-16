@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Blazor Card in Blazor Web App | Syncfusion®
 description: Learn how to add the Syncfusion Blazor Card control to a Blazor Web App, with setup steps, examples, and customization options.
 platform: Blazor
-component: Card
+control: Card
 documentation: ug
 ---
 

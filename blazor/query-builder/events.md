@@ -4,6 +4,7 @@ title: Events in Blazor Query Builder | Syncfusion
 description: Handle Blazor Query Builder events such as Created, Destroyed, rule changes, and drag-and-drop actions.
 platform: Blazor
 control: Query Builder
+documentation: ug
 ---
 
 # Events in Blazor Query Builder

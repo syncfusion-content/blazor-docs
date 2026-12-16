@@ -1,8 +1,9 @@
 ---
+layout: post
 title: Securing Blazor Components with ASP.NET Core Identity | Syncfusion®
 description: Guide to configure ASP.NET Core Identity in an Interactive Server Blazor app and protect Blazor components (DataGrid, Charts).
 platform: blazor
-component: common
+control: common
 documentation: ug
 ---
 
