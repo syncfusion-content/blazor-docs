@@ -1,5 +1,4 @@
 @using Syncfusion.Blazor.DropDowns
-@using Syncfusion.Blazor.Buttons
 @using System.ComponentModel.DataAnnotations
 
 <EditForm EditContext="@editContext" OnValidSubmit="@Save">
@@ -48,7 +47,14 @@
         status = string.Empty;
         if (editContext.Validate())
         {
-            Save();
+            if (args.ItemData == null)
+            {
+                status = $"New city entered: {customer.City}.";
+            }
+            else
+            {
+                Save();
+            }
         }
     }
 
