@@ -39,7 +39,7 @@ The following example uses the event inside an `EditForm`. It requires a value a
 
 {% endhighlight %}
 
-N> Custom text is not checked against the data source. Trim it, compare it case-insensitively, and validate it on the server before saving. Otherwise "nyc" and "NYC" are stored as different values.
+N> Custom text is not checked against the data source. Trim it, compare it case-insensitively, and validate it on the server before saving. Otherwise "test" and "TEST" are stored as different values.
 
 ## When to use custom values
 
@@ -57,7 +57,7 @@ Typical business uses:
 |---|---|---|
 | Ticket labels | Suggest existing labels, accept new ones | Trim the text and prevent duplicates |
 | Customer master data | Suggest known cities or companies, accept new ones | Save new values after review |
-| Inventory onboarding | Suggest item types, accept a new type | Store it in a lookup table |
+| Inventory Onboarding | Suggest item types, accept a new type | Store it in a lookup table |
 | Skill portal | Suggest the skill catalog, accept new skills | Map synonyms to one entry |
 
 AutoComplete holds one value. It does not build a list of tags.
