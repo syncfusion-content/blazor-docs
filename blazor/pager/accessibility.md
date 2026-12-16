@@ -52,20 +52,62 @@ The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-A
 
 ### Pager container
 
-| Selector | Attribute | Purpose |
-|----------|-----------|---------|
-| `.e-pager` | `role="navigation"` | Identifies the pager as a navigation region. |
-| | `aria-label="Pager Container"` | Announces the name of the navigation region. |
-| `.e-pagercontainer` | `role="navigation"` | Identifies the page items and navigation buttons as a navigation group. |
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="2"><code>.e-pager</code></td>
+            <td><code>role="navigation"</code></td>
+            <td>Identifies the pager as a navigation region.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label="Pager Container"</code></td>
+            <td>Announces the name of the navigation region.</td>
+        </tr>
+        <tr>
+            <td><code>.e-pagercontainer</code></td>
+            <td><code>role="navigation"</code></td>
+            <td>Identifies the page items and navigation buttons as a navigation group.</td>
+        </tr>
+    </tbody>
+</table>
 
 ### Navigation buttons
 
-| Selector | Attribute | Purpose |
-|----------|-----------|---------|
-| `.e-first`, `.e-prev`, `.e-next`, `.e-last` | `role="button"` | Identifies the icon as a button. |
-| | `title` | Shows the purpose of the button. |
-| | `aria-label` | Announces the purpose of the button. |
-| | `aria-disabled="true"` or `"false"` | Sets `true` when the button cannot move in its direction. |
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="4"><code>.e-first</code>, <code>.e-prev</code>, <code>.e-next</code>, <code>.e-last</code></td>
+            <td><code>role="button"</code></td>
+            <td>Identifies the icon as a button.</td>
+        </tr>
+        <tr>
+            <td><code>title</code></td>
+            <td>Shows a tooltip describing whether the button goes to the first, previous, next, or last page.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label</code></td>
+            <td>Announces whether the button goes to the first, previous, next, or last page.</td>
+        </tr>
+        <tr>
+            <td><code>aria-disabled="true"</code> or <code>"false"</code></td>
+            <td>Indicates whether the button can be used to change pages; <code>true</code> means it is unavailable.</td>
+        </tr>
+    </tbody>
+</table>
 
 ### Page navigation links
 
@@ -73,8 +115,8 @@ The ellipsis links move the selection to the previous or next group of pages.
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-pp` (previous group) | `title`, `aria-label` | Announces the purpose of the link. |
-| `.e-np` (next group) | `title`, `aria-label` | Announces the purpose of the link. |
+| `.e-pp` (previous group) | `title`, `aria-label` | Announces that the link moves to the previous group of pages. |
+| `.e-np` (next group) | `title`, `aria-label` | Announces that the link moves to the next group of pages. |
 
 ### Numeric page items
 
@@ -86,10 +128,26 @@ The ellipsis links move the selection to the previous or next group of pages.
 
 The page-size dropdown is a `SfDropDownList` inside `.e-pagesizes`. It sets `PageSize` when the user selects an item.
 
-| Selector | Attribute | Purpose |
-|----------|-----------|---------|
-| `.e-pagerdropdown` | `aria-label` | Announces the purpose of the dropdown. |
-| | `aria-labelledby="sfpager_items_label"` | Links the dropdown to its visible label. |
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="2"><code>.e-pagerdropdown</code></td>
+            <td><code>aria-label</code></td>
+            <td>Announces the dropdown’s accessible name.</td>
+        </tr>
+        <tr>
+            <td><code>aria-labelledby="sfpager_items_label"</code></td>
+            <td>Provides the dropdown’s accessible name from the referenced element.</td>
+        </tr>
+    </tbody>
+</table>
 
 ## Keyboard navigation
 
