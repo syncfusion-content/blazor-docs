@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Allow Custom Values in Blazor AutoComplete Component | Syncfusion
+title: Custom Value in Blazor MultiColumn ComboBox | Syncfusion
 description: Allow users to add custom values to Blazor MultiColumn ComboBox using the AllowCustom property at runtime today.
 platform: Blazor
 control: MultiColumn ComboBox
