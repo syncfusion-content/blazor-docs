@@ -113,3 +113,4 @@ Here is an example of binding the `ImageResizing` event in `ImageEditorEvents`. 
     }
 }
 ```
+![Blazor Image Editor resizing event](./images/blazor-image-editor-resizing-event.webp)
