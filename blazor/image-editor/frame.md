@@ -37,7 +37,11 @@ The `DrawFrameAsync` method accepts nine parameters that define the frame proper
 
 - `lineCount` - Specifies the line count for the line frame type.
 
+Each frame type uses only some of these parameters. The examples below pass neutral values (`0` or `FrameLineStyle.Solid`) for parameters that a frame type does not use, and the comments in each handler list the parameters that apply to that frame type.
+
 Here is an example of applying frames using the `DrawFrameAsync` method.
+
+The `Toolbar` property is bound to an empty `customToolbarItem` collection. An empty collection hides the default toolbar, so the image is edited only with the frame buttons on this page.
 
 ```cshtml
 @using Syncfusion.Blazor.ImageEditor
@@ -59,34 +63,42 @@ Here is an example of applying frames using the `DrawFrameAsync` method.
     SfImageEditor ImageEditor;
     private List<ImageEditorToolbarItemModel> customToolbarItem = new List<ImageEditorToolbarItemModel>() { };
 
-    private async void CreatedAsync()
+    private async Task CreatedAsync()
     {
         await ImageEditor.OpenAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/bridge.png");
     }
 
-    private async void MatClick()
+    // DrawFrameAsync parameters, in order:
+    // frameType, color, gradientColor, size, inset, offset, borderRadius, frameLineStyle, lineCount
+
+    private async Task MatClick()
     {
-        await ImageEditor.DrawFrameAsync(FrameType.Mat, "red", "blue", 20, 20, 20, 20, FrameLineStyle.Solid, 1);
+        // Mat does not use inset, offset, borderRadius, frameLineStyle, or lineCount.
+        await ImageEditor.DrawFrameAsync(FrameType.Mat, "red", "blue", 20, 0, 0, 0, FrameLineStyle.Solid, 0);
     }
 
-    private async void BevelClick()
+    private async Task BevelClick()
     {
-        await ImageEditor.DrawFrameAsync(FrameType.Bevel, "red", "blue", 20, 20, 20, 20, FrameLineStyle.Solid, 1);
+        // Bevel does not use inset, offset, borderRadius, frameLineStyle, or lineCount.
+        await ImageEditor.DrawFrameAsync(FrameType.Bevel, "red", "blue", 20, 0, 0, 0, FrameLineStyle.Solid, 0);
     }
 
-    private async void LineClick()
+    private async Task LineClick()
     {
-        await ImageEditor.DrawFrameAsync(FrameType.Line, "red", "blue", 20, 20, 20, 20, FrameLineStyle.Solid, 1);
+        // Line uses all nine parameters: inset, offset, borderRadius, frameLineStyle, and lineCount apply only to Line.
+        await ImageEditor.DrawFrameAsync(FrameType.Line, "red", "blue", 20, 10, 5, 8, FrameLineStyle.Solid, 2);
     }
 
-    private async void InsetClick()
+    private async Task InsetClick()
     {
-        await ImageEditor.DrawFrameAsync(FrameType.Inset, "red", "blue", 20, 20, 20, 20, FrameLineStyle.Solid, 1);
+        // Inset uses size, inset, and offset. It does not use borderRadius, frameLineStyle, or lineCount.
+        await ImageEditor.DrawFrameAsync(FrameType.Inset, "red", "blue", 20, 10, 5, 0, FrameLineStyle.Solid, 0);
     }
 
-    private async void HookClick()
+    private async Task HookClick()
     {
-        await ImageEditor.DrawFrameAsync(FrameType.Hook, "red", "blue", 20, 20, 20, 20, FrameLineStyle.Solid, 1);
+        // Hook uses size and inset. It does not use offset, borderRadius, frameLineStyle, or lineCount.
+        await ImageEditor.DrawFrameAsync(FrameType.Hook, "red", "blue", 20, 10, 0, 0, FrameLineStyle.Solid, 0);
     }
 }
 ```
@@ -108,3 +120,42 @@ Parameters available in [FrameChangeEventArgs](https://help.syncfusion.com/cr/bl
 - [FrameChangeEventArgs.CurrentFrameSetting](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.FrameChangeEventArgs.html#Syncfusion_Blazor_ImageEditor_FrameChangeEventArgs_CurrentFrameSetting) - Frame settings (size, color, inset, offset, gradient color) to be applied after the change.
 
 - [FrameChangeEventArgs.Cancel](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.FrameChangeEventArgs.html#Syncfusion_Blazor_ImageEditor_FrameChangeEventArgs_Cancel) - Indicates whether to cancel the frame-changing action.
+
+Here is an example of binding the `FrameChanging` event in `ImageEditorEvents`. The handler reads the frame settings from `FrameChangeEventArgs` and cancels the change when the frame size is greater than 50.
+
+```cshtml
+@using Syncfusion.Blazor.ImageEditor
+@using Syncfusion.Blazor.Buttons
+
+<div style="padding-bottom: 15px">
+    <SfButton OnClick="MatClick">Mat</SfButton>
+</div>
+
+<SfImageEditor @ref="ImageEditor" Toolbar="customToolbarItem" Height="400">
+    <ImageEditorEvents Created="CreatedAsync" FrameChanging="FrameChanging"></ImageEditorEvents>
+</SfImageEditor>
+
+@code {
+    SfImageEditor ImageEditor;
+    private List<ImageEditorToolbarItemModel> customToolbarItem = new List<ImageEditorToolbarItemModel>() { };
+
+    private async Task CreatedAsync()
+    {
+        await ImageEditor.OpenAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/bridge.png");
+    }
+
+    private async Task MatClick()
+    {
+        await ImageEditor.DrawFrameAsync(FrameType.Mat, "red", "blue", 20, 0, 0, 0, FrameLineStyle.Solid, 0);
+    }
+
+    private void FrameChanging(FrameChangeEventArgs args)
+    {
+        // CurrentFrameSetting holds the settings to be applied. PreviousFrameSetting holds the settings before the change.
+        if (args.CurrentFrameSetting.Size > 50)
+        {
+            args.Cancel = true;
+        }
+    }
+}
+```
