@@ -458,9 +458,9 @@ You can use the [Template](https://help.syncfusion.com/cr/blazor/Syncfusion.Blaz
                 <Template>
                     <SfDropDownButton Content="English" CssClass="custom-dropdown" IconCss="e-icons e-translate">
                         <DropDownMenuItems>
-                            <DropDownMenuItem Text="हिंदी"></DropDownMenuItem>
-                            <DropDownMenuItem Text="தமிழ்"></DropDownMenuItem>
-                            <DropDownMenuItem Text="తెలుగు"></DropDownMenuItem>
+                            <DropDownMenuItem Text="German"></DropDownMenuItem>
+                            <DropDownMenuItem Text="French"></DropDownMenuItem>
+                            <DropDownMenuItem Text="Spanish"></DropDownMenuItem>
                         </DropDownMenuItems>
                     </SfDropDownButton>
                 </Template>
