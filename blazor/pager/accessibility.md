@@ -143,7 +143,7 @@ The page-size dropdown is a `SfDropDownList` inside `.e-pagesizes`. It sets `Pag
             <td>Announces the dropdown’s accessible name.</td>
         </tr>
         <tr>
-            <td><code>aria-labelledby="sfpager_items_label"</code></td>
+            <td><code>aria-labelledby</code></td>
             <td>Provides the dropdown’s accessible name from the referenced element.</td>
         </tr>
     </tbody>
