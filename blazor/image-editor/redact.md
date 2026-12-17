@@ -70,16 +70,16 @@ The following example demonstrates how to draw, select, delete, update, and get 
 @code {
     private SfImageEditor ImageEditor;
     private List<ImageEditorToolbarItemModel> customToolbarItem = new List<ImageEditorToolbarItemModel>() { };
-    private async void OpenAsync()
+    private async Task OpenAsync()
     {
         await ImageEditor.OpenAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/bridge.png");
     }
-    private async void addRedact()
+    private async Task addRedact()
     {
         ImageDimension Dimension = await ImageEditor.GetImageDimensionAsync();
         await ImageEditor.DrawRedactAsync(RedactType.Blur, Dimension.X.Value + 10, Dimension.Y.Value + 10, 200, 300);
     }
-    private async void updateRedact()
+    private async Task updateRedact()
     {
         RedactSettings[] redacts = await ImageEditor.GetRedactsAsync();
         if (redacts.Length > 0) {
@@ -87,14 +87,14 @@ The following example demonstrates how to draw, select, delete, update, and get 
            await  ImageEditor.UpdateRedactAsync(redacts[redacts.Length - 1]);
         }
     }
-    private async void selectRedact()
+    private async Task selectRedact()
     {
         RedactSettings[] redacts = await ImageEditor.GetRedactsAsync();
         if (redacts.Length > 0) {
             await ImageEditor.SelectRedactAsync(redacts[redacts.Length - 1].ID);
         }
     }
-    private async void deleteRedact()
+    private async Task deleteRedact()
     {
         RedactSettings[] redacts = await ImageEditor.GetRedactsAsync();
         if (redacts.Length > 0) {
