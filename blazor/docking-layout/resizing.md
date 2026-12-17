@@ -13,6 +13,8 @@ Docked panes are separated by splitter bars. Users resize neighboring panes by d
 
 ## Resize panes
 
+A splitter bar sits between two docked panes. Dragging the bar, or focusing it and using the keyboard, changes the sizes of the two panes next to it. The following actions are available:
+
 * **Pointer:** drag a splitter bar. Double-click a bar to share the space between its two panes equally.
 * **Keyboard:** focus a splitter bar and press the arrow keys to move it by 10 px, or <kbd>Shift</kbd> + arrow key to move it by 50 px. <kbd>Home</kbd> and <kbd>End</kbd> move the bar to its extremes. <kbd>Enter</kbd> collapses the first pane to its minimum and restores it on the next press.
 
@@ -62,7 +64,7 @@ Use `DockingLayoutSplit` to build rows and columns inside the layout. Each split
 
 
 <div style="height:420px;">
-    <SfDockingLayout ID="split-dock" LayoutMode="DockingMode.Free">
+    <SfDockingLayout ID="split-dock" LayoutMode="DockingLayoutMode.Free">
         <DockingLayoutPanes Orientation="Orientation.Vertical">
             <DockingLayoutSplit Orientation="Orientation.Horizontal" Size="60%">
                 <DockingLayoutPane Id="explorer" Title="Explorer" Size="30%"><p>Explorer</p></DockingLayoutPane>
@@ -76,7 +78,7 @@ Use `DockingLayoutSplit` to build rows and columns inside the layout. Each split
     </SfDockingLayout>
 </div>
 ```
-[Blazor Docking Layout](./images/nested-splitter.webp)
+![Blazor Docking Layout with Nested Splits](./images/nested-splitter.webp)
 
 ## Collapse panes
 
@@ -85,7 +87,7 @@ Set `AllowCollapse="true"` on a `DockingLayoutSplit` to show collapse arrows on 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
 
-<SfDockingLayout ID="collapse-dock" Height="300px" LayoutMode="DockingMode.Free">
+<SfDockingLayout ID="collapse-dock" Height="300px" LayoutMode="DockingLayoutMode.Free">
     <DockingLayoutPanes>
         <DockingLayoutSplit Orientation="Orientation.Horizontal" AllowCollapse="true">
             <DockingLayoutPane Id="left" Title="Left" Size="200px"><p>Left</p></DockingLayoutPane>
@@ -96,6 +98,8 @@ Set `AllowCollapse="true"` on a `DockingLayoutSplit` to show collapse arrows on 
 ```
 
 ## Resize events
+
+Use the resize events to follow or stop the drag of a splitter bar, for example to save the sizes or to update a dependent view.
 
 | Event | Description |
 | --- | --- |

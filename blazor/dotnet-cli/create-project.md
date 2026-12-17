@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Create Blazor Projects using Syncfusion .NET CLI | Syncfusion®
-description: Learn here about how to create a Syncfusion® Blazor Web App or WebAssembly App using the Syncfusion® .NET CLI (sfdotnet) through the interactive wizard or direct commands.
+description: Learn how to create a Syncfusion® Blazor Web App or WebAssembly App using the Syncfusion® .NET CLI (sfdotnet) through the interactive wizard or direct commands.
 platform: Blazor
 control: Syncfusion<sup>®</sup> .NET CLI
 documentation: UG
@@ -21,7 +21,7 @@ Run `sfdotnet new`, or select **Create a new project** from the main menu. The B
 
 2. **Application type:** Select **Blazor Web App** or **Blazor WebAssembly App (standalone)**.
 3. **Language:** C# is recorded automatically.
-4. **Target framework:** Select the .NET version. Only the target frameworks reported by the installed official template are offered; .NET 10 (`net10.0`) is the default when available.
+4. **Target framework:** Select the .NET version. Only the target frameworks reported by the installed official template are offered; .NET 10 (`net10.0`) is the default when available and .NET 11 (`net11.0`).
 5. **Interactive render mode and interactivity** (Blazor Web App only): Select **Server**, **WebAssembly**, or **Auto** render mode, and **Per page/component** or **Global** interactivity. A standalone WebAssembly app uses WebAssembly rendering automatically and does not prompt for an interactivity location.
 6. **Authentication:** Select **None** or **Individual accounts**. The official Blazor Web App Individual Accounts template is supported and requires HTTPS. Standalone WebAssembly Individual authentication requires an external identity-provider authority and client ID, so the CLI rejects that combination instead of generating placeholder credentials.
 7. **HTTPS:** Select **Yes** or **No**. HTTPS is fixed to **Yes** when **Individual accounts** is chosen.
@@ -173,7 +173,7 @@ Blazor Web App supports Server, WebAssembly, and Auto interactive render modes, 
 
 **Which .NET versions are supported?**
 
-The available target frameworks come from the installed official `blazor` and `blazorwasm` templates. .NET 10 (`net10.0`) is the default when available.
+The available target frameworks come from the installed official `blazor` and `blazorwasm` templates. .NET 10 (`net10.0`) is the default when available and .NET 11 (`net11.0`).
 
 **Can I overwrite an existing project?**
 
@@ -182,5 +182,6 @@ No. Neither `--force` nor confirmation authorizes overwriting an existing destin
 ## See also
 
 * [Manage packages in an existing project](/blazor/dotnet-cli/manage-packages)
+* [License activation](/blazor/dotnet-cli/licensing)
 * [Get started with Syncfusion Blazor Web App](https://blazor.syncfusion.com/documentation/getting-started/blazor-web-app)
 * [Interactive render modes in Blazor](https://blazor.syncfusion.com/documentation/common/interactive-render-mode)

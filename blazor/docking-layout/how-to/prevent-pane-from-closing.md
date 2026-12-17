@@ -62,7 +62,7 @@ Handle the `OnPaneClose` event and set `Cancel` to `true`. The `Trigger` propert
 }
 ```
 
-The layout waits for the handler for the time set in `VetoTimeout` (250 ms by default). Do the check in memory, or increase `VetoTimeout` when it needs more time. See [Veto timeout](../events#veto-timeout).
+The layout waits for the handler for the time set in `CancelableEventTimeout` (250 ms by default). Do the check in memory, or increase `CancelableEventTimeout` when it needs more time. See [Cancelable event timeout](../events#cancelable-event-timeout).
 
 ## See also
 
