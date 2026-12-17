@@ -15,6 +15,18 @@ Filters are predefined effects that modify an image’s appearance or mood. They
 
 The [ApplyImageFilterAsync](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.SfImageEditor.html#Syncfusion_Blazor_ImageEditor_SfImageEditor_ApplyImageFilterAsync_Syncfusion_Blazor_ImageEditor_ImageFilterOption_) method applies a filter to the image. Provide the desired filter as the first parameter using the [ImageFilterOption](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.ImageFilterOption.html) enumeration.
 
+The `ImageFilterOption` enumeration supports the following values:
+
+- `Default` - The default filter option.
+- `Chrome` - The chrome filter.
+- `Cold` - The cold filter.
+- `Warm` - The warm filter.
+- `Grayscale` - The grayscale filter.
+- `Sepia` - The sepia filter.
+- `Invert` - The invert filter.
+
+The example sets `Toolbar` to an empty collection, which hides the default toolbar so that only the sample's buttons are used.
+
 Here is an example of filtering using the `ApplyImageFilterAsync` method.
 
 ```cshtml
@@ -38,37 +50,37 @@ Here is an example of filtering using the `ApplyImageFilterAsync` method.
     SfImageEditor ImageEditor;
     private List<ImageEditorToolbarItemModel> customToolbarItem = new List<ImageEditorToolbarItemModel>() { };
 
-    private async void OpenAsync()
+    private async Task OpenAsync()
     {
         await ImageEditor.OpenAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/bridge.png");
     }
 
-    private async void ChromeClick()
+    private async Task ChromeClick()
     {
         await ImageEditor.ApplyImageFilterAsync(ImageFilterOption.Chrome);
     }
 
-    private async void ColdClick()
+    private async Task ColdClick()
     {
         await ImageEditor.ApplyImageFilterAsync(ImageFilterOption.Cold);
     }
 
-    private async void WarmClick()
+    private async Task WarmClick()
     {
         await ImageEditor.ApplyImageFilterAsync(ImageFilterOption.Warm);
     }
 
-    private async void GrayscaleClick()
+    private async Task GrayscaleClick()
     {
         await ImageEditor.ApplyImageFilterAsync(ImageFilterOption.Grayscale);
     }
 
-    private async void SepiaClick()
+    private async Task SepiaClick()
     {
         await ImageEditor.ApplyImageFilterAsync(ImageFilterOption.Sepia);
     }
 
-    private async void InvertClick()
+    private async Task InvertClick()
     {
         await ImageEditor.ApplyImageFilterAsync(ImageFilterOption.Invert);
     }
