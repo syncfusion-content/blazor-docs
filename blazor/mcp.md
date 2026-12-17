@@ -85,9 +85,9 @@ Create a configuration file in your project folder to configure the server for y
 {% endhighlight %}
 {% highlight bash tabtitle="BoldCreate" %}
 
-// Go to **Customize -> MCPs -> This computer**.
+// Go to `Customize -> MCPs -> This computer`.
 // Select Global (every folder) or the desired project scope.
-// Click **Edit mcp.json**.
+// Click `Edit mcp.json`.
 // Add the following configuration to the opened mcp.json file and save it.
 
 {
@@ -104,7 +104,7 @@ Create a configuration file in your project folder to configure the server for y
   }
 }
 
-// Click **Check** to reload and discover the MCP server.
+// Click `Check` to reload and discover the MCP server.
 
 {% endhighlight %}
 {% highlight bash tabtitle="Cursor" %}
@@ -128,7 +128,7 @@ Create a configuration file in your project folder to configure the server for y
 {% endhighlight %}
 {% highlight bash tabtitle="JetBrains Rider" %}
 
-// In JetBrains Rider, go to **Settings -> AI -> Air -> MCP Servers**.
+// In JetBrains Rider, go to `Settings -> AI -> Air -> MCP Servers`.
 // The JetBrains Air MCP configuration file is located at: `C:\Users\<username>\.jetbrains\mcp\mcp.json`
 // Add the following configuration to the mcpServers object in mcp.json:
 

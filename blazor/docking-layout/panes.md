@@ -34,7 +34,7 @@ Every pane needs a unique `Id`. The `Id` is used by the layout methods and appea
     </SfDockingLayout>
 </div>
 ```
-[Blazor Docking Layout](./images/panes.webp)
+![Blazor Docking Layout with Panes](./images/panes.webp)
 
 Panes are arranged along the `Orientation` of `DockingLayoutPanes`. The default value is `Orientation.Horizontal`, which places panes side by side. Set `Orientation.Vertical` to stack them. To build nested arrangements, use `DockingLayoutSplit` and `DockingLayoutTabGroup`. See [Docking, Tabs, and Drag and Drop](./docking-and-tabs#tab-groups) and [Resizing](./resizing#nested-splits).
 
@@ -79,11 +79,11 @@ A pane gets its content from `ChildContent`. Content written directly inside the
 | `ChildContent` | The markup of the pane. | Yes |
 | `ContentRef` | A name for the content. | No |
 
-N> A saved layout is loaded against the panes that are declared in markup or added with `AddPaneAsync`, and the content of those panes is rendered. A layout that names a pane `Id` that is not declared is rejected and triggers `OnLoadFailed`. See [State Management](./state-management#load-a-layout).
+N> A saved layout is loaded against the panes that are declared in markup or added with `AddPaneAsync`, and the content of those panes is rendered. A layout that names a pane `Id` that is not declared is rejected and triggers `LoadFailed`. See [State Management](./state-management#load-a-layout).
 
 ## Document panes and tool panes
 
-Panes are of two kinds:
+Every pane is either a document pane or a tool pane. The kind decides which panes can share a tab group, and which pane the layout protects in `Classic` mode:
 
 | Kind | How to declare | Typical use |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ In `Free` mode, these rules do not apply.
 
 ## Header template
 
-Use `HeaderTemplate` to replace the tab header text with your own markup.
+Use `HeaderTemplate` to replace the tab header text with your own markup, for example to show an icon, a badge, or formatted text. The `Title` is still used as the accessible name of the tab and in the announcements of screen readers, so set it even when a template is used.
 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
@@ -133,11 +133,11 @@ Use `HeaderTemplate` to replace the tab header text with your own markup.
     </DockingLayoutPanes>
 </SfDockingLayout>
 ```
-[Blazor Docking Layout](./images/template.webp)
+![Blazor Docking Layout with Header Template](./images/template.webp)
 
 ## Pane sizing
 
-`Size`, `MinSize`, and `MaxSize` accept `px` and `%` values. The default `Size` is `auto`, which shares the remaining space.
+`Size`, `MinSize`, and `MaxSize` accept `px` and `%` values. They apply along the direction of the split that holds the pane, which is the width for panes placed side by side and the height for stacked panes. The default `Size` is `auto`, which shares the remaining space.
 
 | Property | Description |
 | --- | --- |
@@ -153,7 +153,7 @@ The layout has `Width` and `Height` properties that accept any CSS length. Both 
 
 ## Pane permissions
 
-The following properties of `DockingLayoutPane` control what a user can do with a pane.
+Each of the following properties of `DockingLayoutPane` turns off one user action for a pane. Use `IsLocked` to block dragging and closing together.
 
 | Property | Default | Description |
 | --- | --- | --- |
@@ -163,7 +163,7 @@ The following properties of `DockingLayoutPane` control what a user can do with 
 | `AllowMaximize` | `true` | When `false`, the maximize button does nothing. |
 | `AllowAutoHide` | `true` | When `false`, the pin and auto-hide action is not shown. |
 | `IsLocked` | `false` | When `true`, the user can neither drag nor close the pane. |
-| `AllowedDropTargets` | `null` | The IDs of the panes or groups where this pane can be dropped. |
+
 
 N> These properties restrict user actions only. Methods such as `DockPaneAsync`, `ClosePaneAsync`, and `FloatPaneAsync` still work for these panes. Use the cancelable events to block code-initiated actions as well. See [Events](./events).
 

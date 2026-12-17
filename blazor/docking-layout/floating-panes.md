@@ -13,7 +13,7 @@ A floating pane is detached from the docked layout and shown in its own movable 
 
 ## Float a pane
 
-Users can float a pane in either of the following ways:
+A docked pane can be detached into a floating panel by the user or by your code. The pane stays part of the layout while it floats, and it can be docked again at any time. Floating can be turned off for the whole layout or for individual panes. See [Restrict floating and maximizing](#restrict-floating-and-maximizing). Users can float a pane in either of the following ways:
 
 * Double-click the pane tab.
 * Right-click the tab (or press the <kbd>Context Menu</kbd> key or <kbd>Shift</kbd> + <kbd>F10</kbd>) and choose **Float**.
@@ -48,13 +48,13 @@ To float a pane from code, call the `FloatPaneAsync` method with the pane `Id`. 
 }
 ```
 
-[Blazor Docking Layout](./images/float-pane.gif)
+![Floating a Pane in Blazor Docking Layout](./images/float-pane.gif)
 
 N> In the default `Classic` [layout mode](./docking-and-tabs#layout-modes), the last document pane cannot be floated.
 
 ## Floating bounds
 
-The position and size of a floating pane are described by the `FloatingBounds` class, which has the `Left`, `Top`, `Width`, and `Height` properties.
+The position and size of a floating pane are described by the `FloatingBounds` class, which has the `Left`, `Top`, `Width`, and `Height` properties. All values are in pixels, and `Left` and `Top` are measured from the top-left corner of the layout. A `Width` or `Height` of `0` lets the layout choose the size.
 
 * Use `GetFloatingBoundsAsync` to read the bounds of a pane. It returns `null` when the pane is not floating.
 * Use `SetFloatingBoundsAsync` to move or resize a floating pane.
@@ -122,13 +122,15 @@ A pane can be maximized so it fills the layout. A floating panel has a maximize 
     private SfDockingLayout dock;
 }
 ```
-[Blazor Docking Layout](./images/maximize-pane.gif)
+![Maximizing a Pane in Blazor Docking Layout](./images/maximize-pane.gif)
 
 ## Re-dock a floating pane
 
 A floating pane returns to the layout when the user chooses **Dock** from its **Properties** menu, or when the `DockPaneAsync` method is called for it. A pane can also be docked relative to another pane. See [Docking, Tabs, and Drag and Drop](./docking-and-tabs).
 
 ## Restrict floating and maximizing
+
+Floating and maximizing are available for every pane by default. Use the following settings to turn them off for the whole layout or for individual panes.
 
 | Setting | Effect |
 | --- | --- |
@@ -141,13 +143,15 @@ N> These settings restrict user actions only. The `FloatPaneAsync` and `Maximize
 
 ## Floating events
 
+The layout triggers events before and after a pane floats or maximizes, and after it is restored. The events that run before the action can cancel it.
+
 | Event | Description |
 | --- | --- |
 | `OnPaneFloat` | Triggers before a pane floats. Set `Cancel` to `true` in the event arguments to stop it. |
-| `OnPaneFloated` | Triggers after a pane floated. The arguments hold the final `Bounds`. |
+| `PaneFloated` | Triggers after a pane floated. The arguments hold the final `Bounds`. |
 | `OnPaneMaximize` | Triggers before a pane maximizes. Set `Cancel` to `true` to stop it. |
-| `OnPaneMaximized` | Triggers after a pane maximized. |
-| `OnPaneRestored` | Triggers after a pane is restored. |
+| `PaneMaximized` | Triggers after a pane maximized. |
+| `PaneRestored` | Triggers after a pane is restored. |
 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
@@ -155,7 +159,7 @@ N> These settings restrict user actions only. The `FloatPaneAsync` and `Maximize
 
 <SfDockingLayout Height="300px" ID="floating-events"
                  OnPaneFloat="@(args => args.Cancel = blockFloat)"
-                 OnPaneFloated="@(args => Log($"floated {args.PaneId}"))">
+                 PaneFloated="@(args => Log($"floated {args.PaneId}"))">
     <DockingLayoutPanes>
         <DockingLayoutPane Id="a" Title="A"><p>A</p></DockingLayoutPane>
         <DockingLayoutPane Id="b" Title="B" IsDocument="true"><p>B</p></DockingLayoutPane>

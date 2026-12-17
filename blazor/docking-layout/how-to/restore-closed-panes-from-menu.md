@@ -15,13 +15,13 @@ A closed pane is remembered by the layout and can be reopened at its previous pl
 * `GetPaneAsync` returns the `Title` of a pane for the label of the menu item.
 * `OpenPaneAsync` reopens the pane.
 
-The list is refreshed in the `OnLayoutChanged` event, so it stays current when the user closes or reopens a pane.
+The list is refreshed in the `LayoutChanged` event, so it stays current when the user closes or reopens a pane.
 
 ```cshtml
 @using Syncfusion.Blazor.Layouts
 
 <div style="height:360px;">
-    <SfDockingLayout @ref="dock" ID="restore-dock" OnLayoutChanged="@(_ => RefreshClosed())">
+    <SfDockingLayout @ref="dock" ID="restore-dock" LayoutChanged="@(_ => RefreshClosed())">
         <DockingLayoutPanes>
             <DockingLayoutPane Id="explorer" Title="Explorer" Size="200px"><p>Explorer</p></DockingLayoutPane>
             <DockingLayoutPane Id="editor" Title="Editor" Size="auto" IsDocument="true"><p>Editor</p></DockingLayoutPane>
@@ -75,9 +75,9 @@ The list is refreshed in the `OnLayoutChanged` event, so it stays current when t
     }
 }
 ```
-[Blazor Docking Layout](../images/restore-pane.gif)
+![Restoring Closed Panes in Blazor Docking Layout](../images/restore-pane.gif)
 
-After `OpenPaneAsync`, the layout triggers `OnLayoutChanged` with the `Open` kind, which refreshes the list.
+After `OpenPaneAsync`, the layout triggers `LayoutChanged` with the `Open` kind, which refreshes the list.
 
 ## See also
 
