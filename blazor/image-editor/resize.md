@@ -20,11 +20,13 @@ The Image Editor control provides the [`ImageResizeAsync`](https://help.syncfusi
 - height: Sets the target height of the image.
 
 - isAspectRatio: Indicates whether to preserve the original aspect ratio.
-  - When `true`, the image maintains its original aspect ratio. The specified width is applied, and the height adjusts automatically.
+  - When `true`, the image maintains its original aspect ratio. The specified width is applied, and the height adjusts automatically. The specified height is not applied in this case.
   - When `false`, the image resizes to the specified width and height without preserving the aspect ratio.
   - The default value is `false`.
 
 Here is an example of resizing the image using the `ImageResizeAsync` method.
+
+The `Toolbar` property is bound to an empty `customToolbarItem` collection. An empty collection hides the default toolbar, so the image is resized only with the buttons on this page.
 
 ```cshtml
 @using Syncfusion.Blazor.ImageEditor
@@ -43,17 +45,19 @@ Here is an example of resizing the image using the `ImageResizeAsync` method.
     SfImageEditor ImageEditor;
     private List<ImageEditorToolbarItemModel> customToolbarItem = new List<ImageEditorToolbarItemModel>() {};
 
-    private async void CreatedAsync()
+    private async Task CreatedAsync()
     {
         await ImageEditor.OpenAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/bridge.png");
     }
 
-    private async void AspectClick()
+    private async Task AspectClick()
     {
+        // isAspectRatio is true, so the width (300) is applied and the height is calculated from it.
+        // The height value (400) is not applied.
         await ImageEditor.ImageResizeAsync(300, 400, true);
     }
 
-    private async void NonAspectClick()
+    private async Task NonAspectClick()
     {
         await ImageEditor.ImageResizeAsync(400, 100, false);
     }
@@ -79,3 +83,33 @@ Parameters available in [ImageResizeEventArgs](https://help.syncfusion.com/cr/bl
 - [`ImageResizeEventArgs.IsAspectRatio`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.ImageResizeEventArgs.html#Syncfusion_Blazor_ImageEditor_ImageResizeEventArgs_IsAspectRatio) – Indicates whether the resizing preserved the aspect ratio.
 
 - [`ImageResizeEventArgs.Cancel`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.ImageResizeEventArgs.html#Syncfusion_Blazor_ImageEditor_ImageResizeEventArgs_Cancel) – A boolean value that cancels the resizing action when set to true.
+
+Here is an example of binding the `ImageResizing` event in `ImageEditorEvents`. The handler logs the previous and current dimensions and cancels the resize when the new width is greater than 1000 pixels. Use the resize tool in the image editor toolbar to trigger the event.
+
+```cshtml
+@using Syncfusion.Blazor.ImageEditor
+
+<SfImageEditor @ref="ImageEditor" Height="400">
+    <ImageEditorEvents Created="CreatedAsync" ImageResizing="ImageResizing"></ImageEditorEvents>
+</SfImageEditor>
+
+@code {
+    SfImageEditor ImageEditor;
+
+    private async Task CreatedAsync()
+    {
+        await ImageEditor.OpenAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/bridge.png");
+    }
+
+    private void ImageResizing(ImageResizeEventArgs args)
+    {
+        Console.WriteLine($"Resizing from {args.PreviousWidth}x{args.PreviousHeight} to {args.Width}x{args.Height}. Aspect ratio preserved: {args.IsAspectRatio}");
+
+        // Cancel resizing that would make the image wider than 1000 pixels.
+        if (args.Width > 1000)
+        {
+            args.Cancel = true;
+        }
+    }
+}
+```
