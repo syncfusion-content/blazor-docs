@@ -1,72 +1,350 @@
 ---
 layout: post
-title: Drag and Drop in Blazor Query Builder | Syncfusion
-description: Reorder rules and groups in Blazor Query Builder using drag-and-drop with hooks for start, drag, and drop events.
+title: Templates in Blazor Form Renderer | Syncfusion
+description: Learn how to display templates in the Form Renderer to display the third party components in the forms.
 platform: Blazor
-control: QueryBuilder
+control: Form Renderer
 documentation: ug
 ---
 
-# Drag and Drop in Blazor Query Builder
+# Templates in Blazor Form Renderer component
 
-The [Blazor Query Builder](https://www.syncfusion.com/blazor-components/blazor-query-builder) supports drag-and-drop reordering of rules and groups for a more intuitive query-building experience. Enable this per instance by setting the [`AllowDragAndDrop`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.QueryBuilder.SfQueryBuilder-1.html#Syncfusion_Blazor_QueryBuilder_SfQueryBuilder_1_AllowDragAndDrop) property to `true` (default is `false`). Rules and groups can be dragged within the same group or across groups; items retain their type (a rule cannot be dropped as a group and vice versa).
+Templates can be displayed in the Form Renderer control to render third-party components within a form.
 
-Drag-and-drop events provide hooks to monitor and customize behavior:
-- [`DragStart`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.QueryBuilder.QueryBuilderEvents-1.html#Syncfusion_Blazor_QueryBuilder_QueryBuilderEvents_1_RuleDragStarting): Fires when a drag begins (access the source item and cancel if needed).
-- [`Drag`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.QueryBuilder.QueryBuilderDrag.html): Fires during dragging (track current target and position).
-- [`Drop`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.QueryBuilder.QueryBuilderEvents-1.html#Syncfusion_Blazor_QueryBuilder_QueryBuilderEvents_1_RuleDropped): Fires when the item is dropped (determine target group and insert index, or cancel to enforce business rules).
+This section explains how to use templates in the Form Renderer component.
 
-Touch input is supported on mobile and tablet devices. For accessibility, consider offering parallel UI actions (such as add/remove buttons) for users who rely on keyboard navigation.
+## Adding templates
+
+Templates can be added to a form in Form Renderer using `<FormRendererCustomWidgetSetting>`.
+Use the `<FormRendererCustomWidgetSetting>` directive inside `<FormRendererCustomWidgetSettings>` to define custom templates. Set the `Type` property to target all form fields of a specific widget type.
+
+Multiple `<FormRendererCustomWidgetSetting>` entries can be added inside `<FormRendererCustomWidgetSettings>` to register templates for different widget types.
 
 ```cshtml
-@using Syncfusion.Blazor.QueryBuilder
-@using Syncfusion.Blazor.Buttons
 
-<SfQueryBuilder TValue="EmployeeDetails" @ref="QuerybuilderObj" AllowDragAndDrop="true">
-    <QueryBuilderRule Condition="or" Rules="@Rules"></QueryBuilderRule>
-    <QueryBuilderColumns>
-        <QueryBuilderColumns>
-            <QueryBuilderColumn Field="EmployeeID" Label="Employee ID" Type="ColumnType.Number"></QueryBuilderColumn>
-                <QueryBuilderColumn Field="FirstName" Label="First Name" Type="ColumnType.String"></QueryBuilderColumn>
-                <QueryBuilderColumn Field="LastName" Label="Last Name" Type="ColumnType.String"></QueryBuilderColumn>
-                <QueryBuilderColumn Field="IsDeveloper" Label="IsDeveloper" Type="ColumnType.Boolean"></QueryBuilderColumn>
-                <QueryBuilderColumn Field="Age" Label="Age" Type="ColumnType.Number"></QueryBuilderColumn>
-                <QueryBuilderColumn Field="PrimaryFramework" Label="Primary Framework" Type="ColumnType.String"></QueryBuilderColumn>
-                <QueryBuilderColumn Field="HireDate" Label="Hire Date" Type="ColumnType.Date"></QueryBuilderColumn>
-                <QueryBuilderColumn Field="Country" Label="Country" Type="ColumnType.String"></QueryBuilderColumn>
-        </QueryBuilderColumns>
-    </QueryBuilderColumns>
-</SfQueryBuilder>
+@using Syncfusion.Blazor.FormRenderer
+
+<SfFormRenderer Schema="@contactFormSchema">
+    <FormRendererCustomWidgetSettings>
+        <FormRendererCustomWidgetSetting Type="textarea" Context="fieldData">
+            <textarea id="@fieldData.Id" class="e-input custom-input" name="@fieldData.Name"
+                        rows="@(fieldData.AdditionalProperties["Rows"]?.ToString())"
+                        minlength="@(fieldData.AdditionalProperties["MinLength"]?.ToString())"
+                        maxlength="@(fieldData.AdditionalProperties["MaxLength"]?.ToString())"
+                        placeholder="@(fieldData.AdditionalProperties["Placeholder"]?.ToString())"
+                        required="@fieldData.Required" disabled="@fieldData.Disabled" aria-invalid="@fieldData.HasError"
+                        aria-describedby="@fieldData.AriaDescribedBy"
+                        @onchange="args => fieldData.SetValueAsync(args.Value)"
+                        @onblur="() => fieldData.NotifyBlurAsync()">@fieldData.ValueAsString</textarea>
+        </FormRendererCustomWidgetSetting>
+    </FormRendererCustomWidgetSettings>
+</SfFormRenderer>
 
 @code {
-    SfQueryBuilder<EmployeeDetails> QuerybuilderObj;
-    List<RuleModel> Rules = new List<RuleModel>()
+    private readonly string contactFormSchema = @"
     {
-        new RuleModel { Label="First Name", Field="FirstName", Type="String", Operator="equal", Value = "Andre" },
-        new RuleModel { Label="Last Name", Field="LastName", Type="String", Operator="equal", Value = "Davolio" },
-        new RuleModel { Label="Age", Field="Age", Type="Number", Operator="equal", Value = 29 },
-        new RuleModel {
-            Condition = "or", Rules = new List<RuleModel>() {
-                new RuleModel { Label= "Is Developer", Field = "IsDeveloper", Type = "Boolean", Operator = "equal", Value = true },
-                new RuleModel { Label= "Primary Framework", Field = "PrimaryFramework", Type = "String", Operator = "equal", Value = "React"}
+        ""version"": ""1.0.0"",
+        ""properties"": {
+            ""formHeading"": {
+                ""id"": ""formHeading"",
+                ""name"": ""formHeading"",
+                ""widget"": ""staticHtml"",
+                ""hideLabel"": true,
+                ""defaultValue"": ""<div style='text-align:center;padding:12px 0;'><h2>Contact Us</h2><p>We would love to hear from you. Please fill out the form below and our team will get back to you.</p></div>""
+            },
+            ""fullName"": {
+                ""id"": ""fullName"",
+                ""name"": ""fullName"",
+                ""type"": ""string"",
+                ""widget"": ""textbox"",
+                ""label"": ""Full Name"",
+                ""placeholder"": ""Enter your full name"",
+                ""required"": true,
+                ""minLength"": 2,
+                ""maxLength"": 100,
+                ""labelPosition"": ""top"",
+                ""templateId"": ""textboxTemplate""
+            },
+            ""email"": {
+                ""id"": ""email"",
+                ""name"": ""email"",
+                ""type"": ""string"",
+                ""widget"": ""textbox"",
+                ""label"": ""Email Address"",
+                ""placeholder"": ""Enter your email address"",
+                ""textboxType"": ""email"",
+                ""required"": true,
+                ""labelPosition"": ""top"",
+                ""templateId"": ""emailTemplate""
+            },
+            ""inquiryType"": {
+                ""id"": ""inquiryType"",
+                ""name"": ""inquiryType"",
+                ""type"": ""string"",
+                ""widget"": ""dropdown"",
+                ""label"": ""Inquiry Type"",
+                ""defaultValue"": """",
+                ""placeholder"": ""Select inquiry type"",
+                ""options"": [
+                    {
+                        ""text"": ""General Inquiry"",
+                        ""value"": ""general""
+                    },
+                    {
+                        ""text"": ""Sales"",
+                        ""value"": ""sales""
+                    },
+                    {
+                        ""text"": ""Support"",
+                        ""value"": ""support""
+                    },
+                    {
+                        ""text"": ""Partnership"",
+                        ""value"": ""partnership""
+                    },
+                    {
+                        ""text"": ""Feedback"",
+                        ""value"": ""feedback""
+                    }
+                ],
+                ""labelPosition"": ""top""
+            },
+            ""message"": {
+                ""id"": ""message"",
+                ""name"": ""message"",
+                ""type"": ""string"",
+                ""widget"": ""textarea"",
+                ""label"": ""Message"",
+                ""placeholder"": ""Enter your message"",
+                ""required"": true,
+                ""rows"": 5,
+                ""minLength"": 10,
+                ""maxLength"": 1000,
+                ""labelPosition"": ""top""
+            },
+            ""consent"": {
+                ""id"": ""consent"",
+                ""name"": ""consent"",
+                ""type"": ""boolean"",
+                ""widget"": ""checkbox"",
+                ""label"": ""I agree to be contacted regarding my inquiry."",
+                ""required"": true,
+                ""checked"": false
+            },
+            ""submit"": {
+                ""id"": ""submit"",
+                ""name"": ""submit"",
+                ""type"": ""button"",
+                ""label"": ""Submit"",
+                ""buttonType"": ""submit"",
+                ""widget"": ""button"",
+                ""style"": ""primary""
             }
+        },
+        ""layout"": [
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""formHeading""
+            },
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""fullName""
+            },
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""email""
+            },
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""inquiryType""
+            },
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""message""
+            },
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""consent""
+            },
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""submit""
+            }
+        ],
+        ""settings"": {
+            ""name"": ""Contact Us""
         }
-    };
-
-    public class EmployeeDetails
-    {
-        public int EmployeeID { get; set; }
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-        public int Age { get; set; }
-        public bool IsDeveloper { get; set; }
-        public string PrimaryFramework { get; set; }
-        public DateTime HireDate { get; set; }
-        public string Country { get; set; }
-    }
+    }";
 }
 
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/VjVntmtEVPNqOzjT?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" backgroundimage "[Dragging a rule to reorder within a group in the Blazor Query Builder](./images/drag-and-drop.webp)" %}
 
-N> You can also explore our [Blazor Query Builder example](https://blazor.syncfusion.com/demos/query-builder/default-functionalities?theme=fluent2) to know how to render and configure the query builder.
+Multiple `FormRendererCustomWidgetSetting` elements can be added inside `FormRendererCustomWidgetSettings` to register templates for different widget types.
+
+## Adding a template to a single or specific field
+
+To apply a template to a specific field rather than an entire widget type, use `FieldName` or `TemplateID` on `<FormRendererCustomWidgetSetting>` instead of `Type`:
+
+- **`FieldName`** - Matches the `name` value of the target field in the schema.
+- **`TemplateID`** - Matches the `templateId` value on the target field in the schema.
+
+> In this case, the `Type` property is not required.
+
+```cshtml
+
+@using Syncfusion.Blazor.FormRenderer
+
+<SfFormRenderer Schema="@contactFormSchema">
+    <FormRendererCustomWidgetSettings>
+        <FormRendererCustomWidgetSetting TemplateID="textboxTemplate" Context="fieldData">
+            <input id="@fieldData.Id" class="e-input custom-input" name="@fieldData.Name" type="text"
+                    value="@fieldData.ValueAsString"
+                    placeholder="@(fieldData.AdditionalProperties["Placeholder"]?.ToString())"
+                    minlength="@(fieldData.AdditionalProperties["MinLength"]?.ToString())"
+                    maxlength="@(fieldData.AdditionalProperties["MaxLength"]?.ToString())"
+                    required="@fieldData.Required" disabled="@fieldData.Disabled" readonly="@fieldData.ReadOnly"
+                    aria-invalid="@fieldData.HasError" aria-describedby="@fieldData.AriaDescribedBy"
+                    @onchange="args => fieldData.SetValueAsync(args.Value)"
+                    @onblur="() => fieldData.NotifyBlurAsync()" />
+        </FormRendererCustomWidgetSetting>
+    </FormRendererCustomWidgetSettings>
+</SfFormRenderer>
+
+@code {
+    private readonly string contactFormSchema = @"
+    {
+        ""version"": ""1.0.0"",
+        ""properties"": {
+            ""formHeading"": {
+                ""id"": ""formHeading"",
+                ""name"": ""formHeading"",
+                ""widget"": ""staticHtml"",
+                ""hideLabel"": true,
+                ""defaultValue"": ""<div style='text-align:center;padding:12px 0;'><h2>Contact Us</h2><p>We would love to hear from you. Please fill out the form below and our team will get back to you.</p></div>""
+            },
+            ""fullName"": {
+                ""id"": ""fullName"",
+                ""name"": ""fullName"",
+                ""type"": ""string"",
+                ""widget"": ""textbox"",
+                ""label"": ""Full Name"",
+                ""placeholder"": ""Enter your full name"",
+                ""required"": true,
+                ""minLength"": 2,
+                ""maxLength"": 100,
+                ""labelPosition"": ""top"",
+                ""templateId"": ""textboxTemplate""
+            },
+            ""email"": {
+                ""id"": ""email"",
+                ""name"": ""email"",
+                ""type"": ""string"",
+                ""widget"": ""textbox"",
+                ""label"": ""Email Address"",
+                ""placeholder"": ""Enter your email address"",
+                ""textboxType"": ""email"",
+                ""required"": true,
+                ""labelPosition"": ""top"",
+                ""templateId"": ""emailTemplate""
+            },
+            ""inquiryType"": {
+                ""id"": ""inquiryType"",
+                ""name"": ""inquiryType"",
+                ""type"": ""string"",
+                ""widget"": ""dropdown"",
+                ""label"": ""Inquiry Type"",
+                ""defaultValue"": """",
+                ""placeholder"": ""Select inquiry type"",
+                ""options"": [
+                    {
+                        ""text"": ""General Inquiry"",
+                        ""value"": ""general""
+                    },
+                    {
+                        ""text"": ""Sales"",
+                        ""value"": ""sales""
+                    },
+                    {
+                        ""text"": ""Support"",
+                        ""value"": ""support""
+                    },
+                    {
+                        ""text"": ""Partnership"",
+                        ""value"": ""partnership""
+                    },
+                    {
+                        ""text"": ""Feedback"",
+                        ""value"": ""feedback""
+                    }
+                ],
+                ""labelPosition"": ""top""
+            },
+            ""message"": {
+                ""id"": ""message"",
+                ""name"": ""message"",
+                ""type"": ""string"",
+                ""widget"": ""textarea"",
+                ""label"": ""Message"",
+                ""placeholder"": ""Enter your message"",
+                ""required"": true,
+                ""rows"": 5,
+                ""minLength"": 10,
+                ""maxLength"": 1000,
+                ""labelPosition"": ""top""
+            },
+            ""consent"": {
+                ""id"": ""consent"",
+                ""name"": ""consent"",
+                ""type"": ""boolean"",
+                ""widget"": ""checkbox"",
+                ""label"": ""I agree to be contacted regarding my inquiry."",
+                ""required"": true,
+                ""checked"": false
+            },
+            ""submit"": {
+                ""id"": ""submit"",
+                ""name"": ""submit"",
+                ""type"": ""button"",
+                ""label"": ""Submit"",
+                ""buttonType"": ""submit"",
+                ""widget"": ""button"",
+                ""style"": ""primary""
+            }
+        },
+        ""layout"": [
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""formHeading""
+            },
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""fullName""
+            },
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""email""
+            },
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""inquiryType""
+            },
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""message""
+            },
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""consent""
+            },
+            {
+                ""type"": ""field"",
+                ""propertyId"": ""submit""
+            }
+        ],
+        ""settings"": {
+            ""name"": ""Contact Us""
+        }
+    }";
+}
+
+```
