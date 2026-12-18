@@ -1,6 +1,7 @@
 
 @using Syncfusion.Blazor.MultiColumnComboBox
 
+<!-- TValue is the item value type (string here), independent of the int? index binding type. -->
 <SfMultiColumnComboBox TItem="Product" TValue="string" @bind-Index="@ComboIndex" DataSource="@Products" PopupWidth="600px" ValueField="Name" TextField="Name" Placeholder="Select any product"></SfMultiColumnComboBox>
 
 @code {
