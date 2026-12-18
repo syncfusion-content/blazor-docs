@@ -10,15 +10,15 @@ documentation: ug
 # Value Binding in Blazor MultiColumn ComboBox
 
 Value binding synchronizes the selected value between the Blazor MultiColumn ComboBox and the parent component. The control supports two binding approaches:
-- `@bind-Value` to bind the selected value
-- `@bind-Index` to bind by the zero-based item index
+- `@bind-Value` - Binds the selected value
+- `@bind-Index` - Binds the zero-based item index
 
 ## Value Binding
 
-Bind the selected value using the [`@bind-Value`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_Value) attribute. Supported value types include primitives (such as `string`, `int`, `bool`, `enum`) and complex types. Ensure the bound value type aligns with the configured [ValueField](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_ValueField) and [TextField](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_TextField) mapping.
+Bind the selected value using the [`@bind-Value`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_Value) attribute. Supported value types include primitives (such as `string`, `int`, `bool`, `enum`) and complex types. Ensure the bound value type aligns with the configured [ValueField](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_ValueField) and [TextField](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_TextField) mapping. The items are provided through the [DataSource](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_DataSource) property, and the [PopupWidth](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_PopupWidth) property sets the width of the dropdown popup (`600px` in the examples below).
 
-- `TValue`: Specifies the selected value type.
-- `TItem`: Specifies the data model type of each item.
+- [`TValue`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html): Specifies the selected value type.
+- [`TItem`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html): Specifies the data model type of each item.
 
 When the component value changes, all places bound with the same variable are updated.
 
@@ -32,7 +32,7 @@ When the component value changes, all places bound with the same variable are up
 
 ## Index Value Binding
 
-The index value binding is accomplished through the [@bind-Index](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_Index) attribute, which supports both integer and nullable integer types. This attribute allows you to bind values according to their corresponding zero-based index in the data source.
+The index value binding is accomplished through the [@bind-Index](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_Index) attribute, which supports both integer and nullable integer types. This attribute allows you to select an item by its zero-based position in the data source.
 
 {% highlight cshtml %}
 
@@ -54,11 +54,11 @@ In the example provided, the `Name` column is linked to the [ValueField](https:/
 
 {% endhighlight %} -->
 
-## Show or hide clear button
+## Show or Hide Clear Button
 
-Control the clear button visibility using the [ShowClearButton](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_ShowClearButton) property. When the clear button is clicked, the `Value`, `Text`, and `Index` properties reset to `null`.
+Control the clear button visibility using the [ShowClearButton](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_ShowClearButton) property. When the clear button is clicked, the [`Value`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_Value), `Text`, and [`Index`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_Index) properties reset to `null`.
 
-N> If the TValue is a non-nullable type, pressing the clear button will reset it to the default value for that data type. Conversely, if TValue is a nullable type, pressing the clear button will set it to null. For instance, if TValue is defined as `int`, clearing it will assign a value of 0 to the component, whereas if TValue is defined as `int?`, it will assign a value of null.
+N> If the `TValue` is a non-nullable type, pressing the clear button will reset it to the default value for that data type. Conversely, if `TValue` is a nullable type, pressing the clear button will set it to null. For instance, if `TValue` is defined as `int`, clearing it will assign a value of 0 to the component, whereas if `TValue` is defined as `int?`, it will assign a value of null.
 
 The following example uses `string` as the `TValue`, so clearing sets the value to `null`.
 
@@ -72,21 +72,21 @@ The following example uses `string` as the `TValue`, so clearing sets the value 
 
 ## Dynamically Change TItem
 
-`TItem` can be changed dynamically by wrapping the Blazor MultiColumn ComboBox in a generic component that declares `@typeparam` parameters for `TValue` and `TItem`, and exposes parameters for the data source and bound value. The following sample demonstrates using a generic component to switch data types.
+`TItem` can be changed dynamically by wrapping the Blazor MultiColumn ComboBox in a generic component that declares `@typeparam` parameters for `TValue` and `TItem`, and exposes parameters for the data source and bound value. The following sample demonstrates wrapping the component in a generic Razor component for use with any data model.
 
 ### Creating a Generic Blazor MultiColumn ComboBox Component
 
-Create a `MultiColumnComboBox.razor` file that defines `@typeparam` for `TValue` and `TItem`, and exposes parameters for `customData` and `ComboBoxValue`.
+Create a `MultiColumnComboBox.razor` file that defines `@typeparam` for `TValue` and `TItem`, and exposes parameters for `customData` and `ComboBoxValue`. The [Width](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html#Syncfusion_Blazor_MultiColumnComboBox_SfMultiColumnComboBox_2_Width) property sets the width of the component (`300px` in the sample below). The inner component's `ValueChanged` callback is connected to `ComboBoxValueChanged` so that value changes propagate to the parent component.
 
 {% tabs %}
 {% highlight razor %}
 
 @using Syncfusion.Blazor.MultiColumnComboBox
 
-@typeparam TValue;
-@typeparam TItem;
+@typeparam TValue
+@typeparam TItem
 
-<SfMultiColumnComboBox TValue="TValue" Width="300px" TItem="TItem" @bind-Value="@ComboBoxValue" Placeholder="Please select a value" DataSource="@customData" ValueField="ID" TextField="Text">
+<SfMultiColumnComboBox TValue="TValue" Width="300px" TItem="TItem" Value="@ComboBoxValue" ValueChanged="@ComboBoxValueChanged" Placeholder="Please select a value" DataSource="@customData" ValueField="ID" TextField="Text">
 </SfMultiColumnComboBox>
 
 @code {
@@ -102,6 +102,12 @@ Create a `MultiColumnComboBox.razor` file that defines `@typeparam` for `TValue`
 {% endhighlight %}
 {% endtabs %}
 
+## See also
+
+* [Data binding](./data-binding) - Bind local and remote data sources to the Blazor MultiColumn ComboBox.
+* [Filtering](./filtering) - Filter items in the Blazor MultiColumn ComboBox.
+* [API reference](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.MultiColumnComboBox.SfMultiColumnComboBox-2.html) - `SfMultiColumnComboBox<TValue, TItem>` members, properties, and events.
+
 ### Use the Generic Component with Different Types
 
 Render the generic component with the required `TValue` and `TItem` in the corresponding Razor page.
@@ -114,18 +120,18 @@ Example: Use `int?` for `TValue` and a `Games` model for `TItem` in `Index.razor
 {% highlight razor %}
 
 
-<MultiColumnComboBox TValue="int?" TItem="Games" @bind-ComboBoxValue="@value" customData="@LocalData" >
+<MultiColumnComboBox TValue="int?" TItem="Games" @bind-ComboBoxValue="@Value" customData="@LocalData" >
 </MultiColumnComboBox>
 
 
 @code{
-    public int? value { get; set; } = 3;
+    private int? Value { get; set; } = 3;
     public class Games
     {
         public int? ID { get; set; }
         public string Text { get; set; }
     }
-    List<Games> LocalData = new List<Games> {
+    private List<Games> LocalData = new List<Games> {
         new Games() { ID= 1, Text= "American Football" },
         new Games() { ID= 2, Text= "Badminton" },
         new Games() { ID= 3, Text= "Basketball" },
