@@ -212,7 +212,8 @@ You can use the [ActiveView](https://help.syncfusion.com/cr/blazor/Syncfusion.Bl
 }
 <style>
     .view-container {
-        height: inherit;
+        height: 100%;
+        width: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
