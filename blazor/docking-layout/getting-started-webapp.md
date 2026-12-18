@@ -249,5 +249,6 @@ dotnet run
 
 ## See also
 
-1. [Getting Started with Blazor Docking Layout in Blazor WASM App](./getting-started)
-2. [Getting Started with Blazor Web Assembly App in Visual Studio or .NET CLI](https://blazor.syncfusion.com/documentation/getting-started/blazor-webassembly-app)
+1. [Getting Started with Blazor Docking Layout in Blazor Server App](./getting-started-with-server-app)
+2. [Getting Started with Blazor Docking Layout in Blazor WASM App](./getting-started)
+3. [Getting Started with Blazor Web Assembly App in Visual Studio or .NET CLI](https://blazor.syncfusion.com/documentation/getting-started/blazor-webassembly-app)
