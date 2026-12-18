@@ -773,7 +773,7 @@ Parameters:
 
 - isSelected - Specifies whether the image is shown in the selected state.
 
-Here is an example of adding a image in a button click using `DrawImageAsync`.
+The example sets `Toolbar` to an empty collection, which hides the default toolbar so that only the sample's button controls the editor. Here is an example of adding a image in a button click using `DrawImageAsync`.
 
 ```cshtml
 @using Syncfusion.Blazor.ImageEditor
@@ -789,13 +789,16 @@ Here is an example of adding a image in a button click using `DrawImageAsync`.
 @code {
     SfImageEditor ImageEditor;
     private List<ImageEditorToolbarItemModel> customToolbarItem = new List<ImageEditorToolbarItemModel>() { };
-    private async void CreatedAsync()
+    private async Task CreatedAsync()
     {
         await ImageEditor.OpenAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/bridge.png");
     }
-    private async void DrawImageAsync()
+    private async Task DrawImageAsync()
     {
         ImageDimension Dimension = await ImageEditor.GetImageDimensionAsync();
+        // x, y: top-left corner of the inserted image, placed at the origin of the loaded image.
+        // 200, 200: width and height of the inserted image in pixels.
+        // true: keeps the aspect ratio of the inserted image.
         await ImageEditor.DrawImageAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/flower.png",
         Dimension.X.Value, Dimension.Y.Value, 200, 200, true);
     }
@@ -806,13 +809,13 @@ Here is an example of adding a image in a button click using `DrawImageAsync`.
 
 ## Show or hide the annotation options
 
-Using the [Toolbar](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.SfImageEditor.html#Syncfusion_Blazor_ImageEditor_SfImageEditor_Toolbar) property, annotation options can be shown or hidden from the annotation dropdown.
+Using the [Toolbar](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.SfImageEditor.html#Syncfusion_Blazor_ImageEditor_SfImageEditor_Toolbar) property, annotation options can be shown or hidden from the annotation dropdown. Only the items in the collection appear on the toolbar, so remove an `ImageEditorToolbarItemModel` entry to hide its option, and add one to show it.
 
 ```cshtml
 @using Syncfusion.Blazor.ImageEditor
 
 <SfImageEditor Height="400" Toolbar="CustomToolbarItem" @ref="ImageEditor">
-    <ImageEditorEvents Created="Created"></ImageEditorEvents>
+    <ImageEditorEvents Created="CreatedAsync"></ImageEditorEvents>
 </SfImageEditor>
 
 @code {
@@ -835,7 +838,7 @@ Using the [Toolbar](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Imag
         new ImageEditorToolbarItemModel { Name = "Reset"},
         new ImageEditorToolbarItemModel { Name = "Save"}
     };
-    private async void Created()
+    private async Task CreatedAsync()
     {
         await ImageEditor.OpenAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/bridge.png");
     }
