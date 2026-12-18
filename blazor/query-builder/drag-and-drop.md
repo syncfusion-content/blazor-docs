@@ -1,5 +1,3 @@
-see this file it is reference:
-
 ---
 layout: post
 title: Drag and Drop in Blazor Query Builder | Syncfusion
