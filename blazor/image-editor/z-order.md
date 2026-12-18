@@ -13,10 +13,14 @@ The Image Editor supports z-order control to manage the stacking order of annota
 
 The following z-order actions are available:
 
-- [Bring forward](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.SfImageEditor.html#Syncfusion_Blazor_ImageEditor_SfImageEditor_BringForwardAsync_System_String_) – Swap the selected annotation with the one directly above it.
-- [Send backward](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.SfImageEditor.html#Syncfusion_Blazor_ImageEditor_SfImageEditor_SendBackwardAsync_System_String_) – Swap the selected annotation with the one directly below it.
-- [Bring to front](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.SfImageEditor.html#Syncfusion_Blazor_ImageEditor_SfImageEditor_BringToFrontAsync_System_String_) – Move the selected annotation in front of all other annotations.
-- [Send to back](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.SfImageEditor.html#Syncfusion_Blazor_ImageEditor_SfImageEditor_SendToBackAsync_System_String_) – Move the selected annotation behind all other annotations.
+- [Bring forward](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.SfImageEditor.html#Syncfusion_Blazor_ImageEditor_SfImageEditor_BringForwardAsync_System_String_) – Swap the annotation identified by its ID with the one directly above it.
+- [Send backward](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.SfImageEditor.html#Syncfusion_Blazor_ImageEditor_SfImageEditor_SendBackwardAsync_System_String_) – Swap the annotation identified by its ID with the one directly below it.
+- [Bring to front](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.SfImageEditor.html#Syncfusion_Blazor_ImageEditor_SfImageEditor_BringToFrontAsync_System_String_) – Move the annotation identified by its ID in front of all other annotations.
+- [Send to back](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.SfImageEditor.html#Syncfusion_Blazor_ImageEditor_SfImageEditor_SendToBackAsync_System_String_) – Move the annotation identified by its ID behind all other annotations.
+
+Each action works on one annotation, identified by its `ID`. The Image Editor assigns IDs in the form `shape_1`, `shape_2`, and so on. In the example below, `shape_3` is the third rectangle drawn, which is the green one. To reorder an annotation that a user selects, read its ID from the [ShapeSettings](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.ImageEditor.ShapeSettings.html) objects returned by `GetShapesAsync` and pass that ID to the method.
+
+The example sets `Toolbar` to an empty collection, which hides the default toolbar so that only the sample's buttons are used.
 
 The following example demonstrates z-order support:
 
@@ -39,12 +43,12 @@ The following example demonstrates z-order support:
 @code {
     SfImageEditor ImageEditor;
     private List<ImageEditorToolbarItemModel> customToolbarItem = new List<ImageEditorToolbarItemModel>() { };
-    private async void OpenAsync()
+    private async Task OpenAsync()
     {
         await ImageEditor.OpenAsync("https://ej2.syncfusion.com/react/demos/src/image-editor/images/bridge.png");
     }
 
-    private async void DrawShapes()
+    private async Task DrawShapes()
     {
         ImageDimension Dimension = await ImageEditor.GetImageDimensionAsync();
         await ImageEditor.DrawRectangleAsync(Dimension.X.Value + 10, Dimension.Y.Value + 10, 150, 70, 2, "", "red");
@@ -53,22 +57,22 @@ The following example demonstrates z-order support:
         await ImageEditor.DrawRectangleAsync(Dimension.X.Value + 40, Dimension.Y.Value + 40, 150, 70, 2, "", "red");
     }
 
-    private async void BringForward()
+    private async Task BringForward()
     {
         await ImageEditor.BringForwardAsync("shape_3");
     }
 
-    private async void SendBackward()
+    private async Task SendBackward()
     {
         await ImageEditor.SendBackwardAsync("shape_3");
     }
 
-    private async void BringToFront()
+    private async Task BringToFront()
     {
         await ImageEditor.BringToFrontAsync("shape_3");
     }
 
-    private async void SendToBack()
+    private async Task SendToBack()
     {
         await ImageEditor.SendToBackAsync("shape_3");
     }
