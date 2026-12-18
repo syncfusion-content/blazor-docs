@@ -51,8 +51,7 @@ When the user clicks the submit button, the renderer validates the form. If vali
 
 The following example renders a Form Renderer with email, password, and remember-me fields, along with a submit button. When the user clicks **Submit**, the `OnSubmit` event is raised with the form data and the validation status:
 
-{% tabs %}
-{% highlight razor %}
+```cshtml
 
 <SfFormRenderer Schema="@ActiveSchema">
     <FormRendererEvents OnSubmit="HandleSubmit"></FormRendererEvents>
@@ -129,8 +128,7 @@ The following example renders a Form Renderer with email, password, and remember
     }";
 }
 
-{% endhighlight %}
-{% endtabs %}
+```
 
 ## Resetting the form
 
@@ -154,8 +152,7 @@ The `reset` button does not raise an event. Clicking it triggers the browser's n
 
 The following example renders a Form Renderer with email, password, and remember-me fields, along with a reset button. When the user clicks **Reset**, every field is restored to its initial state:
 
-{% tabs %}
-{% highlight razor %}
+```cshtml
 
 <SfFormRenderer Schema="@ActiveSchema"></SfFormRenderer>
 
@@ -248,8 +245,7 @@ The following example renders a Form Renderer with email, password, and remember
     }";
 }
 
-{% endhighlight %}
-{% endtabs %}
+```
 
 ## Adding custom click actions
 
@@ -279,8 +275,7 @@ When the user clicks a `buttonType: "button"` button, the renderer raises the `O
 
 The following example renders a Form Renderer with email, password, and remember-me fields, along with a custom click button. When the user clicks **Cancel**, the `OnButtonClick` event is raised with the button's name, label, and the original click event:
 
-{% tabs %}
-{% highlight razor %}
+```cshtml
 
 <SfFormRenderer Schema="@ActiveSchema">
     <FormRendererEvents OnButtonClick="HandleButtonClick"></FormRendererEvents>
@@ -377,8 +372,7 @@ The following example renders a Form Renderer with email, password, and remember
     }";
 }
 
-{% endhighlight %}
-{% endtabs %}
+```
 
 ## Detecting field changes
 
@@ -401,8 +395,7 @@ When a value changes, the renderer:
 
 The following example renders a Form Renderer with textbox and checkbox fields. Whenever the value of any field changes, the `OnChange` event is raised with the changed field's name, label, and new value:
 
-{% tabs %}
-{% highlight razor %}
+```cshtml
 
 <SfFormRenderer Schema="@ActiveSchema">
     <FormRendererEvents OnChange="HandleChange"></FormRendererEvents>
@@ -464,15 +457,13 @@ The following example renders a Form Renderer with textbox and checkbox fields. 
     }";
 }
 
-{% endhighlight %}
-{% endtabs %}
+```
 
 ## Customizing the form once the control is rendered
 
 In Blazor, use the component lifecycle method `OnAfterRender` for one-time setup after the component has rendered:
 
-{% tabs %}
-{% highlight razor %}
+```cshtml
 
 @code {
     protected override void OnAfterRender(bool firstRender)
@@ -484,5 +475,4 @@ In Blazor, use the component lifecycle method `OnAfterRender` for one-time setup
     }
 }
 
-{% endhighlight %}
-{% endtabs %}
+```
