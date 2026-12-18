@@ -22,7 +22,7 @@ The `LayoutMode` property decides how strictly the layout protects its structure
 
 Mark the panes that form the central area with `IsDocument="true"`. See [Panes](./panes#document-panes-and-tool-panes).
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
@@ -82,7 +82,7 @@ Use the following pane settings to control what the user can drag. The settings 
 
 Use the `OnDragStart` event to stop a drag and the `OnDrop` event to stop a drop. Set `Cancel` to `true` in the event arguments. `OnDragStart` runs when the drag begins and identifies the pane in `PaneId`, so use it to keep specific panes in place. `OnDrop` runs when the pointer is released and also has the `TargetId` and `Position`, so use it to refuse specific targets or positions.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <div style="height:420px;">
@@ -138,7 +138,7 @@ The layout can be rearranged from your application without user interaction. The
 
 Panes that are docked at the center of each other share one tab group. Declare a tab group in markup with `DockingLayoutTabGroup`.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
@@ -178,7 +178,7 @@ Set `TabOverflow` to decide what happens when tabs do not fit:
 | `Menu` | Tabs that do not fit are listed in a menu. |
 | `Wrap` | Tabs wrap onto additional lines. |
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
