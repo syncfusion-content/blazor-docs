@@ -13,8 +13,8 @@ The [Blazor Query Builder](https://www.syncfusion.com/blazor-components/blazor-q
 
 Locking can be done through the user interface or programmatically.
 
-* Use the [LockGroup](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.QueryBuilder.SfQueryBuilder-1.html#Syncfusion_Blazor_QueryBuilder_SfQueryBuilder_1_LockGroup_System_String_System_Boolean_) method to lock group.
-* Use [LockRule](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.QueryBuilder.SfQueryBuilder-1.html#Syncfusion_Blazor_QueryBuilder_SfQueryBuilder_1_LockRule_System_String_System_Boolean_) method to lock rule.
+* Use the [`LockGroup`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.QueryBuilder.SfQueryBuilder-1.html#Syncfusion_Blazor_QueryBuilder_SfQueryBuilder_1_LockGroup_System_String_System_Boolean_) method to lock a group.
+* Use the [`LockRule`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.QueryBuilder.SfQueryBuilder-1.html#Syncfusion_Blazor_QueryBuilder_SfQueryBuilder_1_LockRule_System_String_System_Boolean_) method to lock a rule.
 
 ```cshtml
 @using Syncfusion.Blazor.QueryBuilder
@@ -26,7 +26,7 @@ Locking can be done through the user interface or programmatically.
     <QueryBuilderColumns>
         <QueryBuilderColumn Field="EmployeeID" Label="Employee ID" Type="ColumnType.Number"></QueryBuilderColumn>
         <QueryBuilderColumn Field="FirstName" Label="First Name" Type="ColumnType.String"></QueryBuilderColumn>
-        <QueryBuilderColumn Field="TitleOfCourtesy" Label="Title Of Courtesy" Type="ColumnType.Boolean"></QueryBuilderColumn>
+        <QueryBuilderColumn Field="TitleOfCourtesy" Label="Title Of Courtesy" Type="ColumnType.String"></QueryBuilderColumn>
         <QueryBuilderColumn Field="HireDate" Label="Hire Date" Type="ColumnType.Date" Format="MM/dd/yyyy"></QueryBuilderColumn>
         <QueryBuilderColumn Field="Country" Label="Country" Type="ColumnType.String"></QueryBuilderColumn>
     </QueryBuilderColumns>
@@ -42,15 +42,6 @@ Locking can be done through the user interface or programmatically.
             new RuleModel { Field="Country", Label="Country", Type="String", Operator="equal", Value = "England" },
             new RuleModel { Field="EmployeeID", Label="EmployeeID", Type="Number", Operator="notequal", Value = 1001 }
     };
-
-    RuleModel SampRule = new RuleModel()
-        {
-            Label = "Employee ID",
-            Field = "EmployeeID",
-            Type = "Number",
-            Operator = "equal",
-            Value = 1091
-        };
 
     RuleModel SampGroup = new RuleModel()
         {
@@ -82,7 +73,7 @@ Locking can be done through the user interface or programmatically.
     {
         public int EmployeeID { get; set; }
         public string FirstName { get; set; }
-        public bool TitleOfCourtesy { get; set; }
+        public string TitleOfCourtesy { get; set; }
         public string Title { get; set; }
         public DateTime HireDate { get; set; }
         public string Country { get; set; }
@@ -94,4 +85,4 @@ Locking can be done through the user interface or programmatically.
 
 ![Lock Group/Rule in Blazor Query Builder](./images/lock-group-rule.webp)
 
-N> You can also explore our [Blazor Query Builder example](https://blazor.syncfusion.com/demos/query-builder/default-functionalities?theme=fluent2) to know how to render and configure the query builder.
+N> You can also explore our [Blazor Query Builder example](https://blazor.syncfusion.com/demos/query-builder/default-functionalities?theme=fluent2) to learn how to render and configure the Query Builder.
