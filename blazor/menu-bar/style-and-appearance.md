@@ -9,7 +9,7 @@ documentation: ug
 
 # Style and Appearance in Blazor Menu Bar
 
-To modify the Blazor Menu Bar appearance, override the default CSS of the component. The table below lists the CSS classes used by the Blazor Menu Bar and the element each class targets. You can also create a custom theme using the Syncfusion [Theme Studio](https://blazor.syncfusion.com/themestudio/?theme=material), which lets you generate a downloadable theme that overrides the default Syncfusion styles for the entire app.
+To modify the Blazor Menu Bar appearance, override the default CSS of the [`SfMenu`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.SfMenu-1.html) component. The table below lists the key CSS classes and their purposes. You can also create a custom theme using the Syncfusion [Theme Studio](https://blazor.syncfusion.com/themestudio/), which lets you generate a downloadable theme that overrides the default Syncfusion styles for the entire app. The menu structure is defined with [`MenuItem`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html) and [`MenuItems`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItems.html) tags, as in the example below.
 
 | CSS Class | Purpose of Class |
 | ----- | ----- |
@@ -20,9 +20,9 @@ To modify the Blazor Menu Bar appearance, override the default CSS of the compon
 | .e-menu-container .e-ul .e-menu-item .e-caret | To customize the menu item's caret icon |
 | .e-menu-container .e-ul .e-menu-item.e-selected | To customize the selected menu item |
 
-## Customizing the appearance of the Blazor Menu Bar
+## Customizing the Style and Appearance
 
-Use the following CSS to customize the background color of the menu container, the focus state, and the selected state.
+Use the following CSS to customize the background color, border radius, font, and padding of the menu container and its items, along with the focus and selected states.
 
 ```cshtml
 
@@ -66,6 +66,10 @@ Use the following CSS to customize the background color of the menu container, t
 <style>
     .e-menu-container {
         background-color: #bad9ff;
+        border: 1px solid #5a8fd6;
+        border-radius: 8px;
+        font-family: Georgia, serif;
+        font-size: 15px;
     }
 
     .e-menu-container .e-menu .e-menu-item.e-selected {
@@ -75,6 +79,11 @@ Use the following CSS to customize the background color of the menu container, t
     .e-menu-container .e-ul .e-menu-item.e-focused {
         background-color: #b3d9ff;
     }
+
+    .e-menu-container .e-ul .e-menu-item {
+        padding: 0 16px;
+        font-weight: 600;
+    }
 </style>
 
 ```
@@ -83,5 +92,5 @@ Use the following CSS to customize the background color of the menu container, t
 
 ## See also
 
-* [Blazor Menu Bar with Rounded Corner](how-to/menu-with-rounded-corner.md)
-* [Animation in Blazor Menu Bar Component](animation.md)
+* [Blazor Menu Bar with Rounded Corner](how-to/menu-with-rounded-corner)
+* [Animation in Blazor Menu Bar Component](animation)

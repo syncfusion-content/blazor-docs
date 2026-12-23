@@ -9,11 +9,11 @@ documentation: ug
 
 # Events in Blazor Menu Bar
 
-The Blazor Menu Bar component exposes a list of events that fire in response to user actions. The events are wired through the `MenuEvents` child tag of `SfMenu`. When using the `MenuEvents` tag, the `TValue` parameter must be supplied, and it must match the `TValue` of the parent `SfMenu`.
+The Blazor Menu Bar component raises events in response to user interactions. Wire them using the [`MenuEvents`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuEvents-1.html) child component inside [`SfMenu`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.SfMenu-1.html). When using the `MenuEvents` tag, the `TValue` parameter must be supplied, and it must match the `TValue` of the parent `SfMenu`.
 
 N> All the events should be provided in a single `MenuEvents` tag.
 
-The following table summarizes each event and when it fires. The `args` parameter passed to each handler is described in the [Event arguments](#event-arguments) section below.
+The following table summarizes each event and when it fires. The `args` parameter passed to each handler is [`MenuEventArgs`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuEventArgs-1.html), [`BeforeOpenCloseMenuEventArgs`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.BeforeOpenCloseMenuEventArgs-1.html), or [`OpenCloseMenuEventArgs`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.OpenCloseMenuEventArgs-1.html), depending on the event.
 
 | Event | When it fires |
 | --- | --- |
@@ -48,7 +48,7 @@ The following table summarizes each event and when it fires. The `args` paramete
         <MenuItem Text="View">
             <MenuItems>
                 <MenuItem Text="Toolbars"></MenuItem>
-                <MenuItem Text="Zoomr"></MenuItem>
+                <MenuItem Text="Zoom"></MenuItem>
                 <MenuItem Text="Full Screen"></MenuItem>
             </MenuItems>
         </MenuItem>
@@ -62,7 +62,7 @@ The following table summarizes each event and when it fires. The `args` paramete
         <MenuItem Text="Go"></MenuItem>
         <MenuItem Text="Help"></MenuItem>
     </MenuItems>
-    <MenuEvents TValue="MenuItem" Created="created" OnItemRender="onItemRender" OnOpen="onOpen" OnClose="onClose" Opened="opened" Closed="closed" ItemSelected="itemSelected"></MenuEvents>
+    <MenuEvents TValue="MenuItem" Created="Created" OnItemRender="OnItemRender" OnOpen="OnOpen" OnClose="OnClose" Opened="Opened" Closed="Closed" ItemSelected="ItemSelected"></MenuEvents>
 </SfMenu>
 <div id="preview">@eventName Event Triggered</div>
 
@@ -70,40 +70,38 @@ The following table summarizes each event and when it fires. The `args` paramete
 
     private string eventName = "No";
 
-    private void created()
+    private void Created()
     {
         this.eventName = "Created";
     }
 
-    private void onItemRender()
+    private void OnItemRender(MenuEventArgs<MenuItem> args)
     {
         this.eventName = "OnItemRender";
     }
 
-    private void onOpen()
+    private void OnOpen(BeforeOpenCloseMenuEventArgs<MenuItem> args)
     {
         this.eventName = "OnOpen";
     }
 
-    private void onClose()
+    private void OnClose(BeforeOpenCloseMenuEventArgs<MenuItem> args)
     {
         this.eventName = "OnClose";
     }
 
-    private void opened()
+    private void Opened(OpenCloseMenuEventArgs<MenuItem> args)
     {
         this.eventName = "Opened";
     }
 
-    private void closed()
+    private void Closed(OpenCloseMenuEventArgs<MenuItem> args)
     {
         this.eventName = "Closed";
     }
 
-    private void itemSelected(MenuEventArgs<MenuItem> args)
+    private void ItemSelected(MenuEventArgs<MenuItem> args)
     {
-        //Selected menu item
-        var selectedItem = args.Item.Text;
         this.eventName = "ItemSelected";
     }
 }
@@ -118,3 +116,10 @@ The following table summarizes each event and when it fires. The `args` paramete
 ```
 
 ![Customizing Blazor Menu Bar Items using Event](./images/blazor-menubar-events.webp)
+
+## See also
+
+* [Data source binding and custom menu items](data-source-binding-and-custom-menu-items)
+* [Icons](icons)
+* [Accessibility](accessibility)
+* [Getting Started](getting-started)

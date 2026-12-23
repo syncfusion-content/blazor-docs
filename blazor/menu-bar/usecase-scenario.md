@@ -11,7 +11,7 @@ documentation: ug
 
 ## Scrollable Blazor Menu Bar
 
-The Blazor Menu Bar component supports horizontal and vertical scrolling to render large menus in a compact, responsive way. Enable it by setting the [EnableScrolling](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.SfMenu-1.html#Syncfusion_Blazor_Navigations_SfMenu_1_EnableScrolling) property to `true` and constraining the corresponding Blazor Menu Bar or submenu size. The scroll direction follows the constrained axis: a fixed `width` produces horizontal scrolling, while a fixed `height` on a submenu produces vertical scrolling.
+The Blazor Menu Bar component supports horizontal and vertical scrolling to render large menus in a compact, responsive way. Enable it by setting the [EnableScrolling](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.SfMenu-1.html#Syncfusion_Blazor_Navigations_SfMenu_1_EnableScrolling) property to `true` and constraining the corresponding Blazor Menu Bar or submenu size. The example applies a custom class through the [CssClass](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.SfMenu-1.html#Syncfusion_Blazor_Navigations_SfMenu_1_CssClass) property. Constraining the menu bar's width enables horizontal scrolling; constraining a submenu's height enables vertical scrolling.
 
 ```cshtml
 
@@ -77,7 +77,7 @@ The Blazor Menu Bar component supports horizontal and vertical scrolling to rend
 
 ## Hamburger Menu
 
-The following example demonstrates the [Hamburger mode](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.SfMenu-1.html#Syncfusion_Blazor_Navigations_SfMenu_1_HamburgerMode) of the Blazor Menu Bar. When `HamburgerMode="true"` is set, the top-level items collapse behind a hamburger icon on narrow view ports and expand when the icon is clicked. The `ShowItemOnClick="true"` property keeps the menu open after a leaf item is selected, which is the typical mobile / responsive UX.
+The following example demonstrates the [Hamburger mode](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.SfMenu-1.html#Syncfusion_Blazor_Navigations_SfMenu_1_HamburgerMode) of the Blazor Menu Bar. When `HamburgerMode="true"` is set, the top-level items collapse behind a hamburger icon on narrow viewports and expand when the icon is clicked. Setting `ShowItemOnClick="true"` (see [ShowItemOnClick](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.SfMenu-1.html#Syncfusion_Blazor_Navigations_SfMenu_1_ShowItemOnClick)) keeps the menu open after a leaf item is selected, which is the typical mobile and responsive UX.
 
 ```cshtml
 
@@ -288,6 +288,6 @@ The following example demonstrates the Blazor Menu Bar in [hamburger mode](#hamb
 
 ## See also
 
-* [Styles and Appearances in Blazor Menu Bar Component](style-and-appearance.md)
-* [Animation in Blazor Menu Bar Component](animation.md)
-* [Menu Bar Events in Blazor](menu-events.md)
+* [Styles and Appearances in Blazor Menu Bar Component](style-and-appearance)
+* [Animation in Blazor Menu Bar Component](animation)
+* [Menu Bar Events in Blazor](menu-events)
