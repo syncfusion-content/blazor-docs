@@ -15,7 +15,7 @@ There are two ways to stop a pane from closing: turn the close option off, or ca
 
 Set `AllowClose` to `false` on the pane. The close button is removed from its tab, and the <kbd>Delete</kbd> key does nothing for it. Setting `IsLocked` to `true` also blocks closing, and blocks dragging as well.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <div style="height:300px;">
@@ -34,7 +34,7 @@ N> `AllowClose="false"` restricts the user only. `ClosePaneAsync` still closes t
 
 Handle the `OnPaneClose` event and set `Cancel` to `true`. The `Trigger` property tells whether the user or your code requested the close.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 

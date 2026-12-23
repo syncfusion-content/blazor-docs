@@ -18,7 +18,7 @@ Every pane needs a unique `Id`. The `Id` is used by the layout methods and appea
 * `Title` sets the text shown in the tab and the pane header. When it is empty, the `Id` is shown. The text is rendered as plain text.
 * `IconCss` sets a CSS class for an icon shown before the title. The icon is hidden from assistive technologies, so the `Title` remains the accessible name.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <div style="height:360px;">
@@ -55,7 +55,7 @@ The `RenderMode` property of an individual `DockingLayoutPane` overrides the lay
 
 A pane gets its content from `ChildContent`. Content written directly inside the `DockingLayoutPane` tag is the `ChildContent`, so the two panes below are equivalent.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <SfDockingLayout ID="content-dock" Height="300px">
@@ -97,7 +97,7 @@ The group of the first document pane is rendered with the ARIA `main` role, and 
 
 In `Free` mode, these rules do not apply.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
@@ -114,7 +114,7 @@ In `Free` mode, these rules do not apply.
 
 Use `HeaderTemplate` to replace the tab header text with your own markup, for example to show an icon, a badge, or formatted text. The `Title` is still used as the accessible name of the tab and in the announcements of screen readers, so set it even when a template is used.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <SfDockingLayout ID="header-dock" Height="300px">

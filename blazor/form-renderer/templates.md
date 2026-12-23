@@ -20,7 +20,8 @@ Use the `<FormRendererCustomWidgetSetting>` directive inside `<FormRendererCusto
 
 Multiple `<FormRendererCustomWidgetSetting>` entries can be added inside `<FormRendererCustomWidgetSettings>` to register templates for different widget types.
 
-```razor
+```cshtml
+
 @using Syncfusion.Blazor.FormRenderer
 
 <SfFormRenderer Schema="@contactFormSchema">
@@ -175,6 +176,7 @@ Multiple `<FormRendererCustomWidgetSetting>` entries can be added inside `<FormR
         }
     }";
 }
+
 ```
 
 Multiple `FormRendererCustomWidgetSetting` elements can be added inside `FormRendererCustomWidgetSettings` to register templates for different widget types.
@@ -188,7 +190,8 @@ To apply a template to a specific field rather than an entire widget type, use `
 
 > In this case, the `Type` property is not required.
 
-```razor
+```cshtml
+
 @using Syncfusion.Blazor.FormRenderer
 
 <SfFormRenderer Schema="@contactFormSchema">
@@ -343,4 +346,5 @@ To apply a template to a specific field rather than an entire widget type, use `
         }
     }";
 }
+
 ```

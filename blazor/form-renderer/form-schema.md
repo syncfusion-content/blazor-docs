@@ -11,8 +11,10 @@ documentation: ug
 
 The Form Renderer is a schema-driven component. Everything the form renders — fields, layout, validation, conditional logic, and expression values — is declared in a single JSON object called the **form schema**, and that schema is passed to the component through the `Schema` property of `SfFormRenderer`.
 
-```razor
+```cshtml
+
 <SfFormRenderer Schema="@FormSchema"></SfFormRenderer>
+
 ```
 
 ## Form Schema Definitions

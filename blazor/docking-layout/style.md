@@ -15,7 +15,7 @@ The following content provides the CSS structure that can be used to modify the 
 
 Use the `CssClass` property to add one or more space-separated class names to the root element. The classes are added after the built-in classes, so a custom rule can override the default styling.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <SfDockingLayout ID="styled-dock" CssClass="custom-dock" Height="300px">
@@ -37,7 +37,7 @@ Use the `CssClass` property to add one or more space-separated class names to th
 
 Any attribute that does not match a parameter, such as `data-test` or `title`, is added to the root element. Use this to add `data-*` attributes for test automation or a `title` without wrapping the layout in another element.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
@@ -85,7 +85,7 @@ The Docking Layout is styled by the theme stylesheet of Syncfusion Blazor compon
 | Tailwind 3 | `_content/Syncfusion.Blazor.Themes/tailwind3.css` |
 | Tailwind 3 dark | `_content/Syncfusion.Blazor.Themes/tailwind3-dark.css` |
 
-```html
+```
 
 <link href="_content/Syncfusion.Blazor.Themes/fluent2.css" rel="stylesheet" />
 
@@ -97,7 +97,7 @@ To customize a theme, add your own rules after the theme stylesheet, and scope t
 
 The layout follows the `EnableRtl` option of the Syncfusion Blazor service. When it is enabled, the root element gets `dir="rtl"` and the `e-rtl` class, and the splitter drag direction, tab arrow-key navigation, and tab drop indicator follow the reading direction. Enable it when registering the service:
 
-```csharp
+```
 
 builder.Services.AddSyncfusionBlazor(options => { options.EnableRtl = true; });
 
