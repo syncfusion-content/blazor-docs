@@ -11,9 +11,11 @@ documentation: ug
 
 ## Icons
 
-A menu item can show an icon to provide a visual representation of its action. To place an icon on a menu item, set the [IconCss](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html#Syncfusion_Blazor_Navigations_MenuItem_IconCss) property with the required icon CSS. By default, the icon is positioned at the left of the menu item. 
+Use the [IconCss](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html#Syncfusion_Blazor_Navigations_MenuItem_IconCss) property to display an icon on a menu item. By default, the icon is positioned to the left of the item text. To position the icon on the right, use custom CSS to override the default `e-menu-icon` flex order.
 
-In the following sample, the icons of `File` and `Edit` menu items and the `Open`, `Save`, `Cut`, `Copy`, and `Paste` submenu items are added using the [IconCss](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html#Syncfusion_Blazor_Navigations_MenuItem_IconCss) property. The `<MenuItem Separator="true">` element renders a horizontal divider between sibling items.
+In the following sample, the [SfMenu](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.SfMenu-1.html) is populated with [MenuItems](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItems.html). The icons of `File` and `Edit` menu items and the `Open`, `Save`, `Cut`, `Copy`, and `Paste` submenu items are added using the [IconCss](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html#Syncfusion_Blazor_Navigations_MenuItem_IconCss) property. Setting the [Separator](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html#Syncfusion_Blazor_Navigations_MenuItem_Separator) property of a `MenuItem` to `true` renders a horizontal divider between sibling items.
+
+N> The Unicode values in the `<style>` block (for example, `'\e7cb'`) refer to glyphs in Syncfusion's built-in icon font. See the [Icon Library](https://blazor.syncfusion.com/documentation/appearance/icons) for all available codes and their class names.
 
 ```cshtml
 @using Syncfusion.Blazor.Navigations
@@ -100,7 +102,7 @@ In the following sample, the icons of `File` and `Edit` menu items and the `Open
 
 ## Navigation
 
-Navigation in Blazor Menu Bar is used to navigate to the other web page when a Blazor Menu Bar item is clicked. It can be achieved by providing a link to the Blazor Menu Bar item using the [Url](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html#Syncfusion_Blazor_Navigations_MenuItem_Url) property. In the following sample, the Navigation URL is added to sub menu Bar items using the [Url](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html#Syncfusion_Blazor_Navigations_MenuItem_Url) property.
+The [Url](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html#Syncfusion_Blazor_Navigations_MenuItem_Url) property enables navigation to another web page when a menu item is clicked. In the following sample, navigation URLs are assigned to submenu items using the [Url](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html#Syncfusion_Blazor_Navigations_MenuItem_Url) property.
 
 ```cshtml
 
@@ -139,7 +141,7 @@ Navigation in Blazor Menu Bar is used to navigate to the other web page when a B
 
 ## Multilevel nesting
 
-The Blazor Menu Bar supports multiple level nesting, and it can be achieved by mapping the [Items](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html#Syncfusion_Blazor_Navigations_MenuItem_Items) property inside the parent `MenuItems`.
+The Blazor Menu Bar supports multiple levels of nesting, and it can be achieved by mapping the [Items](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html#Syncfusion_Blazor_Navigations_MenuItem_Items) property inside the parent `MenuItems`.
 
 ```cshtml
 
@@ -159,9 +161,9 @@ The Blazor Menu Bar supports multiple level nesting, and it can be achieved by m
                         </MenuItem>
                         <MenuItem Text="Clothing">
                             <MenuItems>
-                                <MenuItem Text="shirts"></MenuItem>
+                                <MenuItem Text="Shirts"></MenuItem>
                                 <MenuItem Text="Jackets"></MenuItem>
-                                <MenuItem Text="TrackSuits"></MenuItem>
+                                <MenuItem Text="Tracksuits"></MenuItem>
                             </MenuItems>
                         </MenuItem>
                     </MenuItems>
@@ -177,7 +179,7 @@ The Blazor Menu Bar supports multiple level nesting, and it can be achieved by m
                         </MenuItem>
                         <MenuItem Text="Jewellery">
                             <MenuItems>
-                                <MenuItem Text="Nosepin"></MenuItem>
+                                <MenuItem Text="Nose Pin"></MenuItem>
                                 <MenuItem Text="Anklets"></MenuItem>
                             </MenuItems>
                         </MenuItem>
@@ -209,3 +211,10 @@ The Blazor Menu Bar supports multiple level nesting, and it can be achieved by m
 ```
 
 ![Blazor Menu Bar with Multilevel Nesting](./images/blazor-menubar-multilevel-nesting.webp)
+
+## See also
+
+* [DataSource binding and custom menu items](https://blazor.syncfusion.com/documentation/menu-bar/data-source-binding-and-custom-menu-items)
+* [Custom Menu Items and templates](https://blazor.syncfusion.com/documentation/menu-bar/data-source-binding-and-custom-menu-items#custom-blazor-menu-bar-items)
+* [Accessibility in Blazor Menu Bar](https://blazor.syncfusion.com/documentation/menu-bar/accessibility)
+* [Getting Started with Blazor Menu Bar](https://blazor.syncfusion.com/documentation/menu-bar/getting-started)
