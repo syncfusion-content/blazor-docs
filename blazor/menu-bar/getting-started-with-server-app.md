@@ -150,6 +150,8 @@ The theme stylesheet and script can be accessed from NuGet through [Static Web A
 {% endhighlight %}
 {% endtabs %}
 
+N> The `fluent2.css` stylesheet can be replaced with another supported theme, such as `bootstrap5.css` or `material3.css`. See the [Themes](https://blazor.syncfusion.com/documentation/appearance/themes) documentation for the available themes.
+
 Include the required [script references](https://blazor.syncfusion.com/documentation/common/adding-script-references) at the end of the `<body>` section in the **App.razor** file to enable Blazor Menu Bar functionality.
 
 {% tabs %}
@@ -162,9 +164,9 @@ Include the required [script references](https://blazor.syncfusion.com/documenta
 
 ## Add Blazor Menu Bar component
 
-Open a Razor file located in the **~/Pages/*.razor** (for example, **Home.razor**) and add the [Blazor Menu Bar](https://www.syncfusion.com/blazor-components/blazor-menu-bar) component inside the razor file.
+Open a Razor file located in the **~/Pages/*.razor** (for example, **Home.razor**) and add the [SfMenu](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.SfMenu-1.html) component of the [Blazor Menu Bar](https://www.syncfusion.com/blazor-components/blazor-menu-bar) inside the razor file. Its [MenuItems](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItems.html) define the menu structure, and each [MenuItem](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html) represents a menu entry.
 
-N> If the interactivity location is set to `Per page/component`, define a render mode at the top of the razor file. (For example `InteractiveServer`). If the Interactivity is set to `Global`, the render mode is automatically configured in the `App.razor` file by default.
+N> If the interactivity location is set to `Per page/component`, define a render mode at the top of the razor file. `InteractiveServer` is the applicable render mode for a Blazor Server App. Unlike a Blazor Web App, which supports multiple interactive render modes, a Blazor Server App uses only server-side interactivity. If the Interactivity is set to `Global`, the render mode is automatically configured in the `App.razor` file by default.
 
 {% tabs %}
 {% highlight razor tabtitle="Home.razor" %}
@@ -209,7 +211,7 @@ N> If the interactivity location is set to `Per page/component`, define a render
 {% endhighlight %}
 {% endtabs %}
 
-N> `TValue` can be specified as either `MenuItemModel` or `MenuItem`. If the menu is generated using the `Items` property, then `TValue` is specified as `MenuItemModel`. However, if it is created using a tag directive, then `TValue` is specified as `MenuItem`.
+N> `TValue` can be specified as either [MenuItemModel](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItemModel.html) or `MenuItem`. If the menu is generated using the `Items` property, then `TValue` is specified as `MenuItemModel`. However, if it is created using a tag directive, then `TValue` is specified as `MenuItem`. For `Items`-based usage with `MenuItemModel`, see [DataSource binding and custom menu items](https://blazor.syncfusion.com/documentation/menu-bar/data-source-binding-and-custom-menu-items).
 
 ## Run the application
 
@@ -261,3 +263,4 @@ N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Blazor-Getting-
 2. [Getting Started with Blazor Server App](https://blazor.syncfusion.com/documentation/getting-started/blazor-server-side-visual-studio)
 3. [Getting Started with Blazor Web App](https://blazor.syncfusion.com/documentation/getting-started/blazor-web-app)
 4. [Icons and submenu Items in Blazor Menu Bar Component](https://blazor.syncfusion.com/documentation/menu-bar/icons)
+5. [Getting Started with Blazor Menu Bar in Blazor Web App](https://blazor.syncfusion.com/documentation/menu-bar/getting-started-webapp)

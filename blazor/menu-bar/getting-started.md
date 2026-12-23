@@ -55,6 +55,8 @@ cd BlazorApp
 
 {% endtabcontents %}
 
+N> For a WebAssembly Standalone App, components run entirely on the client by default. No render mode configuration is required.
+
 ## Install the required Blazor packages
 
 Install [Syncfusion.Blazor.Navigations](https://www.nuget.org/packages/Syncfusion.Blazor.Navigations/) and [Syncfusion.Blazor.Themes](https://www.nuget.org/packages/Syncfusion.Blazor.Themes/) NuGet packages. All Syncfusion Blazor packages are available on [nuget.org](https://www.nuget.org/packages?q=syncfusion.blazor). See the [NuGet packages](https://blazor.syncfusion.com/documentation/nuget-packages) topic for details.
@@ -148,6 +150,8 @@ The theme stylesheet and script can be accessed from NuGet through [Static Web A
 {% endhighlight %}
 {% endtabs %}
 
+N> The `fluent2.css` stylesheet can be replaced with another supported theme, such as `bootstrap5.css` or `material3.css`. See the [Themes](https://blazor.syncfusion.com/documentation/appearance/themes) documentation for the available themes.
+
 Include the required [script references](https://blazor.syncfusion.com/documentation/common/adding-script-references) at the end of the `<body>` section in the **~wwwroot/index.html** file to enable Blazor Menu Bar functionality.
 
 {% tabs %}
@@ -160,7 +164,7 @@ Include the required [script references](https://blazor.syncfusion.com/documenta
 
 ## Add Blazor Menu Bar component
 
-Open a Razor file located in the **~/Pages/*.razor** (for example, **Home.razor**) and add the [Blazor Menu Bar](https://www.syncfusion.com/blazor-components/blazor-menu-bar) component inside the razor file.
+Open a Razor file located in the **~/Pages/*.razor** (for example, **Home.razor**) and add the [SfMenu](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.SfMenu-1.html) component of the [Blazor Menu Bar](https://www.syncfusion.com/blazor-components/blazor-menu-bar) inside the razor file. Its [MenuItems](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItems.html) define the menu structure, and each [MenuItem](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItem.html) represents a menu entry.
 
 {% tabs %}
 {% highlight razor tabtitle="Home.razor" %}
@@ -184,7 +188,7 @@ Open a Razor file located in the **~/Pages/*.razor** (for example, **Home.razor*
         <MenuItem Text="View">
             <MenuItems>
                 <MenuItem Text="Toolbars"></MenuItem>
-                <MenuItem Text="Zoomr"></MenuItem>
+                <MenuItem Text="Zoom"></MenuItem>
                 <MenuItem Text="Full Screen"></MenuItem>
             </MenuItems>
         </MenuItem>
@@ -203,7 +207,7 @@ Open a Razor file located in the **~/Pages/*.razor** (for example, **Home.razor*
 {% endhighlight %}
 {% endtabs %}
 
-N> `TValue` can be specified as either `MenuItemModel` or `MenuItem`. If the menu is generated using the `Items` property, then `TValue` is specified as `MenuItemModel`. However, if it is created using a tag directive, then `TValue` is specified as `MenuItem`.
+N> `TValue` can be specified as either [MenuItemModel](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Navigations.MenuItemModel.html) or `MenuItem`. If the menu is generated using the `Items` property, then `TValue` is specified as `MenuItemModel`. However, if it is created using a tag directive, then `TValue` is specified as `MenuItem`. For `Items`-based usage with `MenuItemModel`, see [DataSource binding and custom menu items](https://blazor.syncfusion.com/documentation/menu-bar/data-source-binding-and-custom-menu-items).
 
 ## Run the application
 
@@ -247,7 +251,7 @@ dotnet run
 
 {% previewsample "https://blazorplayground.syncfusion.com/embed/rNBxtxgZrzAhyvDQ?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" backgroundimage "[Blazor MenuBar Component](./images/blazor-menubar.webp)" %}
 
-N> [View sample in GitHub](https://github.com/SyncfusionExamples/Blazor-Getting-Started-Examples/tree/main/MenuBar).
+N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Blazor-Getting-Started-Examples/tree/main/MenuBar).
 
 ## See also
 
@@ -255,3 +259,5 @@ N> [View sample in GitHub](https://github.com/SyncfusionExamples/Blazor-Getting-
 2. [Getting Started with Blazor Server App](https://blazor.syncfusion.com/documentation/getting-started/blazor-server-side-visual-studio)
 3. [Getting Started with Blazor Web App](https://blazor.syncfusion.com/documentation/getting-started/blazor-web-app)
 4. [Icons and submenu Items in Blazor Menu Bar Component](https://blazor.syncfusion.com/documentation/menu-bar/icons)
+5. [Getting Started with Blazor Menu Bar in Blazor Web App](https://blazor.syncfusion.com/documentation/menu-bar/getting-started-webapp)
+6. [Getting Started with Blazor Menu Bar in Blazor Server App](https://blazor.syncfusion.com/documentation/menu-bar/getting-started-with-server-app)
