@@ -1,6 +1,6 @@
 @using Syncfusion.Blazor.MultiColumnComboBox
 
-<SfMultiColumnComboBox @bind-Value="@Value" DataSource="@Products" PopupWidth="600px" ValueField="Name" TextField="Name" Placeholder="Select any product"></SfMultiColumnComboBox>
+<SfMultiColumnComboBox TItem="Product" TValue="string" @bind-Value="@Value" DataSource="@Products" PopupWidth="600px" ValueField="Name" TextField="Name" Placeholder="Select any product"></SfMultiColumnComboBox>
 
 @code {
 
