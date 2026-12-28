@@ -1,0 +1,67 @@
+@using Syncfusion.Blazor.DropDowns
+@using System.ComponentModel.DataAnnotations
+
+<EditForm EditContext="@editContext" OnValidSubmit="@Save">
+    <DataAnnotationsValidator />
+    <SfAutoComplete TValue="string" TItem="City" Placeholder="City" AllowCustom=true DataSource="@Cities" Value="@customer.City">
+        <AutoCompleteFieldSettings Value="Name" />
+        <AutoCompleteEvents TValue="string" TItem="City" ValueChange="@OnCityChange" />
+    </SfAutoComplete>
+    <ValidationMessage For="@(() => customer.City)" />
+
+</EditForm>
+
+<p>@status</p>
+
+@code {
+    public class City
+    {
+        public string Name { get; set; }
+    }
+
+    public class Customer
+    {
+        [Required(ErrorMessage = "Enter a city.")]
+        [StringLength(60)]
+        public string City { get; set; }
+    }
+
+    private Customer customer = new Customer();
+    private EditContext editContext = default!;
+    private string status;
+
+    private List<City> Cities = new List<City>
+    {
+        new City { Name = "Seattle" },
+        new City { Name = "Toronto" },
+        new City { Name = "Berlin" },
+        new City { Name = "Chennai" },
+        new City { Name = "Sydney" }
+    };
+
+    private void OnCityChange(ChangeEventArgs<string, City> args)
+    {
+        customer.City = args.Value;
+        editContext.NotifyFieldChanged(new FieldIdentifier(customer, nameof(Customer.City)));
+
+        status = string.Empty;
+        if (editContext.Validate())
+        {
+            if (args.ItemData == null)
+            {
+                status = $"New city entered: {customer.City}.";
+            }
+            else
+            {
+                Save();
+            }
+        }
+    }
+
+    private void Save() => status = $"Saved {customer.City}.";
+
+    protected override void OnInitialized()
+    {
+        editContext = new EditContext(customer);
+    }
+}
