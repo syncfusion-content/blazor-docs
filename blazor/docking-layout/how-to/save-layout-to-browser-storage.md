@@ -13,7 +13,7 @@ This article shows how to keep the arrangement of the Docking Layout in the brow
 
 The layout is saved in the [LayoutChanged](../events#active-pane-and-layout-changes) event, which is triggered after every completed layout change. It is restored with `LoadLayoutAsync` after the first render, because `localStorage` is not available during prerendering.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 @inject IJSRuntime JS
 

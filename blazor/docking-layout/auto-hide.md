@@ -15,7 +15,7 @@ Auto-hide collapses a pane to a tab on one edge of the layout to save space. Whe
 
 Users can auto-hide a pane by using the pin button in the pane header or by choosing **Auto Hide** in the tab menu. From code, call `AutoHidePaneAsync` with the pane `Id`. The optional `DockEdge` argument (`Start`, `End`, `Top`, or `Bottom`) selects the edge of the layout where the pane collapses. The method returns `true` when the pane was auto-hidden.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <button @onclick="HideOutput" class="e-btn e-primary">Auto-hide Output at the bottom</button>
@@ -90,7 +90,7 @@ The layout triggers one event before a pane is auto-hidden or pinned, and one ev
 | `OnAutoHideChanging` | Triggers before a pane is auto-hidden or pinned. `IsPinned` tells which way the pane is going. Set `Cancel` to `true` to stop the change. |
 | `AutoHideChanged` | Triggers after the change. `IsPinned` is `true` after a pin and `false` after an auto-hide. `Edge` holds the edge. |
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 

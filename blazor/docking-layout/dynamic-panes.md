@@ -15,7 +15,7 @@ Panes declared in markup form the initial layout. The Docking Layout also lets y
 
 Use the `AddPaneAsync` method to add a pane. Pass a `PaneModel` that describes the pane, the `Id` of the target pane, and a `DockPosition` that tells where to place the new pane relative to the target. The default position is `DockPosition.Center`, which adds the pane as a tab of the target. The method returns `true` when the pane is added.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <button class="e-btn" @onclick="AddNotes">Add Notes</button>
@@ -77,7 +77,7 @@ Use the following methods to read the current state of the layout, for example t
 
 Call `RefreshAsync` to re-render the layout after your own component state changed, for example when the content of a pane depends on data that changed outside the layout.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <button @onclick="Refresh">Refresh</button>

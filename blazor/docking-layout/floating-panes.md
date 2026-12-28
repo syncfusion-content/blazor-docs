@@ -20,7 +20,7 @@ A docked pane can be detached into a floating panel by the user or by your code.
 
 To float a pane from code, call the `FloatPaneAsync` method with the pane `Id`. The optional second argument sets the initial bounds. The method returns `true` when the pane floated.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <button class="e-btn" @onclick='() => dock.FloatPaneAsync("output")'>Float Output</button>
@@ -59,7 +59,7 @@ The position and size of a floating pane are described by the `FloatingBounds` c
 * Use `GetFloatingBoundsAsync` to read the bounds of a pane. It returns `null` when the pane is not floating.
 * Use `SetFloatingBoundsAsync` to move or resize a floating pane.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <button @onclick="FloatOutput">Float Output</button>
@@ -103,7 +103,7 @@ A pane can be maximized so it fills the layout. A floating panel has a maximize 
 * `MaximizePaneAsync` maximizes a pane.
 * `RestorePaneAsync` returns it to its previous size.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <button class="e-btn" @onclick='() => dock.MaximizePaneAsync("output")'>Maximize Output</button>
@@ -153,7 +153,7 @@ The layout triggers events before and after a pane floats or maximizes, and afte
 | `PaneMaximized` | Triggers after a pane maximized. |
 | `PaneRestored` | Triggers after a pane is restored. |
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 

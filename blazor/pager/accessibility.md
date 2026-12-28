@@ -48,15 +48,106 @@ The table below lists the accessibility features supported by the Blazor Pager c
 
 ## WAI-ARIA
 
-The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/)) roles and attributes to improve interoperability with assistive technologies.
+The Blazor Pager component applies Accessible Rich Internet Applications ([WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/)) roles and attributes to improve interoperability with assistive technologies. The tables below list each element by its CSS class selector, the attribute it uses, and its purpose.
 
-| **Element**         | **Purpose**                                      | **Applied Role / Attribute**       |
-|----------------------|--------------------------------------------------|-------------------------------------|
-| Pager root container | Identifies the region as page navigation        | `role="navigation"`                |
-| Pager wrapper        | Groups the collection of page selectors         | `role="pager"`                     |
-| Page selector        | Represents an interactive control for page selection | `role="button"`                |
-| Navigation region    | Provides an accessible name for the navigation area | `aria-label="<descriptive text>"` |
+### Pager container
 
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="2"><code>.e-pager</code></td>
+            <td><code>role="navigation"</code></td>
+            <td>Identifies the pager as a navigation region.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label="Pager Container"</code></td>
+            <td>Announces the name of the navigation region.</td>
+        </tr>
+        <tr>
+            <td><code>.e-pagercontainer</code></td>
+            <td><code>role="navigation"</code></td>
+            <td>Identifies the page items and navigation buttons as a navigation group.</td>
+        </tr>
+    </tbody>
+</table>
+
+### Navigation buttons
+
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="4"><code>.e-first</code>, <code>.e-prev</code>, <code>.e-next</code>, <code>.e-last</code></td>
+            <td><code>role="button"</code></td>
+            <td>Identifies the icon as a button.</td>
+        </tr>
+        <tr>
+            <td><code>title</code></td>
+            <td>Shows a tooltip describing whether the button goes to the first, previous, next, or last page.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label</code></td>
+            <td>Announces whether the button goes to the first, previous, next, or last page.</td>
+        </tr>
+        <tr>
+            <td><code>aria-disabled="true"</code> or <code>"false"</code></td>
+            <td>Indicates whether the button can be used to change pages; <code>true</code> means it is unavailable.</td>
+        </tr>
+    </tbody>
+</table>
+
+### Page navigation links
+
+The ellipsis links move the selection to the previous or next group of pages.
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-pp` (previous group) | `title`, `aria-label` | Announces that the link moves to the previous group of pages. |
+| `.e-np` (next group) | `title`, `aria-label` | Announces that the link moves to the next group of pages. |
+
+### Numeric page items
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-numericitem` | `aria-label="Page <n> of <total> Pages"` | Announces the page number and the total number of pages. |
+
+### Page size dropdown
+
+The page-size dropdown is a `SfDropDownList` inside `.e-pagesizes`. It sets `PageSize` when the user selects an item.
+
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="2"><code>.e-pagerdropdown</code></td>
+            <td><code>aria-label</code></td>
+            <td>Announces the dropdown’s accessible name.</td>
+        </tr>
+        <tr>
+            <td><code>aria-labelledby</code></td>
+            <td>Provides the dropdown’s accessible name from the referenced element.</td>
+        </tr>
+    </tbody>
+</table>
 
 ## Keyboard navigation
 
@@ -73,6 +164,8 @@ The Blazor Pager component supports keyboard interactions to ensure accessibilit
 | <kbd>End</kbd>                      | <kbd>End</kbd>                      | Navigate to the last page                |
 | <kbd>Alt</kbd> + <kbd>Page Up</kbd> | <kbd>⌥</kbd> + <kbd>Page Up</kbd>   | Navigate to the previous pager group     |
 | <kbd>Alt</kbd> + <kbd>Page Down</kbd>| <kbd>⌥</kbd> + <kbd>Page Down</kbd> | Navigate to the next pager group         |
+
+For a live demo of the keyboard interactions, see the [Pager keyboard navigation demo](https://blazor.syncfusion.com/demos/pager/keyboard-navigation?theme=fluent2).
 
 
 ## Ensuring accessibility
