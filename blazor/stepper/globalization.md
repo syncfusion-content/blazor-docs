@@ -176,7 +176,7 @@ This example updates only the app-provided strings and the Stepper's RTL setting
 
 ### Enable RTL
 
-Set `EnableRtl` to `true` on `SfStepper` to render the component with right-to-left direction. RTL changes the layout direction; it does not translate labels, descriptions, or tooltip text. The Stepper supports horizontal and vertical layouts through `Orientation`. In a horizontal Stepper, enabling RTL reverses the visual sequence of the steps. In a vertical Stepper, the steps remain vertically ordered. `EnableRtl` controls the Stepper layout, while the surrounding container's `lang` and `dir` attributes control the text direction and language metadata.
+Set `EnableRtl` to `true` on `SfStepper` to render the component with right-to-left direction. RTL changes the layout direction; it does not translate labels, descriptions, or tooltip text. The Stepper supports horizontal and vertical layouts through `Orientation`. In a horizontal Stepper, enabling RTL reverses the visual sequence of the steps. In a vertical Stepper, the steps remain vertically ordered.
 
 ```cshtml
 @using Syncfusion.Blazor.Navigations
@@ -195,11 +195,11 @@ Set `EnableRtl` to `true` on `SfStepper` to render the component with right-to-l
 </div>
 ```
 
-For a vertical Stepper, set `Orientation="StepperOrientation.Vertical"`; `EnableRtl` can remain `true` so the Stepper uses right-to-left behavior. Set the surrounding container's `lang` and `dir` attributes to keep the rendered text direction consistent. Test both orientations with the application's actual translated labels and keyboard interactions.
+For a vertical Stepper, set `Orientation="StepperOrientation.Vertical"`; `EnableRtl` can remain `true` so the Stepper uses right-to-left behavior. Test both orientations with the application's actual translated labels and keyboard interactions.
 
 ### RTL with localization
 
-For an Arabic experience, supply Arabic values for `Label` and `Text` and enable RTL. The dynamic example above sets `EnableRtl` and the surrounding `dir` attribute when Arabic is selected. Keep the document or component container's `lang` and `dir` values in sync with the selected language so assistive technologies and the rendered content use the correct language and direction.
+For an Arabic experience, provide Arabic values for Label and Text and enable RTL support. The dynamic example above sets EnableRtl when Arabic is selected, ensuring that the content is displayed in the appropriate reading direction.
 
 ## Real-world usage scenarios
 
@@ -209,11 +209,11 @@ Keep the checkout steps in a translation resource or localized model. Select the
 
 ### Arabic registration wizard
 
-Use Arabic translations for the account, personal information, and confirmation steps. Set `EnableRtl="true"` and configure the surrounding content's `lang="ar"` and `dir="rtl"`. This makes the Stepper layout and text direction match the Arabic interface while preserving the same step data and progression.
+Use Arabic translations for the account, personal information, and confirmation steps. Set `EnableRtl="true"` to ensure the Stepper layout and text direction align with the Arabic interface while maintaining the same step data and progression.
 
-### International onboarding workflow
+### International Onboarding workflow
 
-Use the dynamic culture example to switch between translated onboarding labels and descriptions without recreating the workflow at a different step. If onboarding also formats dates, numbers, or resource-backed application text, connect the selector to the app-wide culture-switching mechanism described in [Blazor localization guidance](https://blazor.syncfusion.com/documentation/common/localization#dynamically-set-the-culture).
+Use the dynamic culture example to switch between translated Onboarding labels and descriptions without recreating the workflow at a different step. If Onboarding also formats dates, numbers, or resource-backed application text, connect the selector to the app-wide culture-switching mechanism described in [Blazor localization guidance](https://blazor.syncfusion.com/documentation/common/localization#dynamically-set-the-culture).
 
 ## Globalization properties and configuration
 
