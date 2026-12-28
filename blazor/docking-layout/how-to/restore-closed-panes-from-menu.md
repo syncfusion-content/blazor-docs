@@ -17,7 +17,7 @@ A closed pane is remembered by the layout and can be reopened at its previous pl
 
 The list is refreshed in the `LayoutChanged` event, so it stays current when the user closes or reopens a pane.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <div style="height:360px;">

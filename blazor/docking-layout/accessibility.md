@@ -65,7 +65,7 @@ Pane icons and the glyphs inside buttons have `aria-hidden="true"`, so the pane 
 
 The `AriaLabel` property sets the accessible name of the layout. The default value is `Workspace Docking Layout`. Set a specific name when a page has more than one layout, so that assistive technologies can tell the layouts apart.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <SfDockingLayout ID="a11y-dock" AriaLabel="Project workspace" Height="300px">

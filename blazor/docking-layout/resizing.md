@@ -20,7 +20,7 @@ A splitter bar sits between two docked panes. Dragging the bar, or focusing it a
 
 Use `MinSize` and `MaxSize` on a pane to limit resizing. The limit applies along the direction of the split that holds the pane.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <div style="height:320px;">
@@ -43,7 +43,7 @@ Use `MinSize` and `MaxSize` on a pane to limit resizing. The limit applies along
 
 By default, panes resize while the bar is dragged. Set `EnableLiveResize` to `false` to show an outline that follows the pointer, and resize the panes when the pointer is released. Keyboard resizing is not affected.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
@@ -59,7 +59,7 @@ By default, panes resize while the bar is dragged. Set `EnableLiveResize` to `fa
 
 Use `DockingLayoutSplit` to build rows and columns inside the layout. Each split has an `Orientation`, and can hold panes, tab groups, and other splits. Set `Size`, `MinSize`, and `MaxSize` on a split to size it inside its parent.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
@@ -84,7 +84,7 @@ Use `DockingLayoutSplit` to build rows and columns inside the layout. Each split
 
 Set `AllowCollapse="true"` on a `DockingLayoutSplit` to show collapse arrows on its splitter bars. An arrow collapses the pane next to it to zero size, and selecting the arrow again restores the previous sizes.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <SfDockingLayout ID="collapse-dock" Height="300px" LayoutMode="DockingLayoutMode.Free">

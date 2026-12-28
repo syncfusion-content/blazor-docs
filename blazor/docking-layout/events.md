@@ -49,7 +49,7 @@ Events that happen before an action have a `Cancel` property in their arguments.
 
 The cancelable events are triggered for actions started by the user and for actions started with the methods of the layout. When a method call is canceled, the method returns `false`. Use the `Trigger` value to cancel only the actions of the user.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <SfDockingLayout ID="cancel-dock" Height="300px" OnPaneClose="OnPaneCloseHandler">
@@ -90,7 +90,7 @@ When the time runs out:
 
 Keep the handlers of cancelable events short, or increase `CancelableEventTimeout` when the decision needs more time.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
@@ -125,7 +125,7 @@ The lifecycle events tell your application when the Docking Layout is ready to u
 
 The `Created` event triggers once after the first interactive render. It is not triggered during prerendering.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <SfDockingLayout ID="created-dock" Created="CreatedHandler" Height="300px">
@@ -166,7 +166,7 @@ The dock events are triggered when a pane is placed relative to another pane or 
 
 For a drop on an edge of the layout, `TargetId` is empty. `DockPaneAsync` and `MovePaneAsync` trigger the same events as a drag and drop.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
@@ -249,7 +249,7 @@ These events are triggered when your application adds a pane at runtime with `Ad
 | `ActivePaneChanged` | `ActivePaneChangeEventArgs` | Triggers when another pane becomes active. Has the `PreviousPaneId`. |
 | `LayoutChanged` | `LayoutChangeEventArgs` | Triggers after every completed layout change. `Kind` tells what changed (`Dock`, `Float`, `AutoHide`, `Pin`, `Close`, `Open`, `Maximize`, `Minimize`, `Restore`, `Resize`, `Reorder`, `Add`, `Remove`, `Load`, or `Reset`). `Layout` holds the layout as JSON. |
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
@@ -277,7 +277,7 @@ These events report problems that the layout handles for you without raising an 
 | `LoadFailed` | `LayoutLoadFailedEventArgs` | Triggers when `LoadLayoutAsync` rejects a layout. Has the `Path` of the first invalid value and a `Message`. |
 | `OnCancelableEventTimeout` | `CancelableEventTimeoutEventArgs` | Triggers when a cancelable handler did not finish within `CancelableEventTimeout`. See [Cancelable event timeout](#cancelable-event-timeout). |
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 

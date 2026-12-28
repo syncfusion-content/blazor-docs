@@ -21,7 +21,7 @@ Users close a pane with the close button on its tab, by pressing <kbd>Delete</kb
 
 `ClosePaneAsync` and `OpenPaneAsync` return `true` when the operation succeeded. In `Classic` mode, the last document pane cannot be closed.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <button class="e-btn" @onclick="CloseOutput">Close Output</button>
@@ -77,7 +77,7 @@ Only the active tab of a group is visible, so `RenderMode` decides what happens 
 
 Set `RenderMode` on the layout to apply a mode to every pane. Set it on a `DockingLayoutPane` to override the layout value for that pane. A pane without its own value uses the layout value.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
@@ -110,7 +110,7 @@ Use `GetActivePaneAsync` to read the active pane, and the `ActivePaneChanged` ev
 
 `SaveLayoutAsync` returns the current layout as a JSON string. The JSON describes the arrangement of splits and tab groups, pane sizes, the active pane, floating panels, auto-hidden panes, and closed panes. It holds pane identifiers only. It does not contain pane content or .NET type names.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <button @onclick="Save">Save</button>
@@ -142,7 +142,7 @@ The layout is validated before anything changes. A layout is rejected, and the c
 
 When a layout is rejected, `LoadLayoutAsync` returns `false` and the `LoadFailed` event is triggered. Its `LayoutLoadFailedEventArgs` holds the `Path` of the first invalid value (for example `pane:missing-id`) and a `Message`.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
@@ -178,7 +178,7 @@ N> Loading triggers `LayoutChanged` with the `Load` kind. The `Trigger` of the r
 
 `ResetLayoutAsync` returns the layout to the arrangement declared in markup. Panes added with `AddPaneAsync` are removed, and closed panes are reopened. It triggers `LayoutChanged` with the `Reset` kind.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
