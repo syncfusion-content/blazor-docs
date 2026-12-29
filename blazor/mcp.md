@@ -71,7 +71,7 @@ Create a configuration file in your project folder to connect to the hosted serv
 // Create a `.vscode/mcp.json` file in your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-blazor-mcp": {
       "type": "http",
       "url": "https://mcp.syncfusion.com/mcp"
@@ -150,7 +150,7 @@ Create a configuration file in your project folder to configure the local server
 // Create a `.vscode/mcp.json` file in your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-blazor-mcp": {
       "type": "stdio",
       "command": "dnx",
@@ -264,7 +264,7 @@ You can install the [Syncfusion.Blazor.MCP](https://www.nuget.org/packages/Syncf
 
     ```json
     {
-      "servers": {
+      "mcpServers": {
         "sf-blazor-mcp": {
           "type": "stdio",
           "command": "dotnet",
