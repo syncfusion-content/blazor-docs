@@ -198,7 +198,7 @@ You can use the [TypingUsersTemplate](https://help.syncfusion.com/cr/blazor/Sync
 
 ## Suggestion template
 
-You can use the [SuggestionTemplate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfChatUI.html#Syncfusion_Blazor_InteractiveChat_SfChatUI_SuggestionTemplate) tag to customize the quick reply suggestions that appear above the input field. Templates here can help create visually appealing and functional suggestion layouts. The template context includes [Suggestion](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SuggestionTemplateContext.html#Syncfusion_Blazor_InteractiveChat_SuggestionTemplateContext_Suggestions) and [Index](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SuggestionTemplateContext.html#Syncfusion_Blazor_InteractiveChat_SuggestionTemplateContext_Index) items.
+You can use the [SuggestionTemplate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfChatUI.html#Syncfusion_Blazor_InteractiveChat_SfChatUI_SuggestionTemplate) tag to customize the quick reply suggestions that appear above the input field. Templates here can help create visually appealing and functional suggestion layouts. The template context includes [Suggestions](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SuggestionTemplateContext.html#Syncfusion_Blazor_InteractiveChat_SuggestionTemplateContext_Suggestions) and [Index](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SuggestionTemplateContext.html#Syncfusion_Blazor_InteractiveChat_SuggestionTemplateContext_Index) items.
 
 ```cshtml
 

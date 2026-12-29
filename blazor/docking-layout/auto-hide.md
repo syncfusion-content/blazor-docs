@@ -15,7 +15,7 @@ Auto-hide collapses a pane to a tab on one edge of the layout to save space. Whe
 
 Users can auto-hide a pane by using the pin button in the pane header or by choosing **Auto Hide** in the tab menu. From code, call `AutoHidePaneAsync` with the pane `Id`. The optional `DockEdge` argument (`Start`, `End`, `Top`, or `Bottom`) selects the edge of the layout where the pane collapses. The method returns `true` when the pane was auto-hidden.
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 <button @onclick="HideOutput" class="e-btn e-primary">Auto-hide Output at the bottom</button>
@@ -50,7 +50,7 @@ N> The last document pane in `Classic` [layout mode](./docking-and-tabs#layout-m
 
 ## Flyout
 
-An auto-hidden pane is shown as a tab on a rail along its edge. Selecting the tab opens the pane as a flyout.
+An auto-hidden pane is shown as a tab on a rail along its edge. Selecting the tab opens the pane as a flyout above the docked panes, so the docked panes keep their size. The flyout closes when focus leaves it or when <kbd>Escape</kbd> is pressed, so only one pane is open at a time.
 
 * `OpenFlyoutAsync(id)` opens the flyout of an auto-hidden pane.
 * `CloseFlyoutAsync()` closes the open flyout. Pressing <kbd>Escape</kbd> also closes it.
@@ -58,7 +58,7 @@ An auto-hidden pane is shown as a tab on a rail along its edge. Selecting the ta
 
 ## Open mode
 
-The `AutoHideOpenMode` property decides how the flyout opens.
+The `AutoHideOpenMode` property decides what the user must do to open a flyout from the rail. Use `Click` to avoid flyout that open by accident when the pointer crosses the rail, and `Hover` for a quick look at a pane without a click.
 
 | `AutoHideOpenMode` | Behavior |
 | --- | --- |
@@ -73,6 +73,8 @@ Pin an auto-hidden pane with the pin button in its flyout, or call `PinPaneAsync
 
 ## Restrict auto-hide
 
+Auto-hide is available for every pane by default. Use the following settings to turn it off for the whole layout or for individual panes. These settings restrict the actions of the user only. `AutoHidePaneAsync` still works for such panes.
+
 | Setting | Description |
 | --- | --- |
 | `SfDockingLayout.AllowAutoHide` | Set to `false` to disable auto-hide for all panes. The default value is `true`. |
@@ -81,18 +83,20 @@ Pin an auto-hidden pane with the pin button in its flyout, or call `PinPaneAsync
 
 ## Auto-hide events
 
+The layout triggers one event before a pane is auto-hidden or pinned, and one event after the change. Handle the first one to allow or block the change, and the second one to update your own state.
+
 | Event | Description |
 | --- | --- |
 | `OnAutoHideChanging` | Triggers before a pane is auto-hidden or pinned. `IsPinned` tells which way the pane is going. Set `Cancel` to `true` to stop the change. |
-| `OnAutoHideChanged` | Triggers after the change. `IsPinned` is `true` after a pin and `false` after an auto-hide. `Edge` holds the edge. |
+| `AutoHideChanged` | Triggers after the change. `IsPinned` is `true` after a pin and `false` after an auto-hide. `Edge` holds the edge. |
 
-```cshtml
+```
 @using Syncfusion.Blazor.Layouts
 
 
 <SfDockingLayout Height="300px" ID="autohide-events"
                  OnAutoHideChanging="@(args => args.Cancel = args.PaneId == "editor")"
-                 OnAutoHideChanged="@(args => Log($"{args.PaneId} pinned: {args.IsPinned}, edge: {args.Edge}"))">
+                 AutoHideChanged="@(args => Log($"{args.PaneId} pinned: {args.IsPinned}, edge: {args.Edge}"))">
     <DockingLayoutPanes>
         <DockingLayoutPane Id="editor" Title="Editor" IsDocument="true"><p>Editor</p></DockingLayoutPane>
         <DockingLayoutPane Id="output" Title="Output" Size="240px"><p>Output</p></DockingLayoutPane>

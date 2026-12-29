@@ -59,6 +59,15 @@ You can use the [Height](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor
 
 ![Blazor AI AssistView Height](./images/ai-assistview-height.webp)
 
+## Theme support for response elements
+
+Citation chips, the sources list, rendered math equations, the feedback reason chips, the quote button and the scroll-to-bottom button follow the active Syncfusion theme, including the light and dark variants. You can restyle them with the [CssClass](#cssclass) property by using the following element classes:
+
+| Element | CSS class |
+|---------|-----------|
+| Citation chip | `e-assist-citation` |
+| Sources button | `e-assist-sources-btn` |
+
 ## CssClass
 
 You can customize the appearance of the AI AssistView component by using the [CssClass](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.InteractiveChat.SfAIAssistView.html#Syncfusion_Blazor_InteractiveChat_SfAIAssistView_CssClass) property.
