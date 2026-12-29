@@ -31,7 +31,9 @@ The [Model Context Protocol](https://modelcontextprotocol.io/docs/2026-07-28/get
 #search_docs How do I enable paging and sorting in the Blazor Grid?
 ```
 
-The server is distributed as the [Syncfusion.Blazor.MCP](https://www.nuget.org/packages/Syncfusion.Blazor.MCP) NuGet package and requires a Syncfusion [API key](https://www.syncfusion.com/account/api-key). The tools do not access your project files, and your prompts are not stored or used to train models. For prerequisites and client configuration, see the [MCP Server documentation](https://blazor.syncfusion.com/documentation/mcp).
+The server is distributed as the [Syncfusion.Blazor.MCP](https://www.nuget.org/packages/Syncfusion.Blazor.MCP) NuGet package and requires a Syncfusion [API key](https://www.syncfusion.com/account/api-key) for the STDIO connection. The tools do not access your project files, and your prompts are not stored or used to train models. For prerequisites and client configuration, see the [MCP Server documentation](https://blazor.syncfusion.com/documentation/mcp).
+
+The remote HTTPS connection also exposes `get_upgrade_versions`, `get_upgrade_guide`, `get_license_key`, `start_trial`, and the `/upgrade_syncfusion` guided prompt. The STDIO package exposes `search_docs`. OAuth sign-in is available for interactive clients; API-key access is available for CI and headless agents.
 
 ## Available capabilities
 
